@@ -17,6 +17,18 @@
 \usepackage{xurl}
 \sloppy
 
+% --- page layout: no stretched pages, no stranded headings, boxes may break
+\raggedbottom
+\usepackage{needspace,etoolbox}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+\makeatletter\pretocmd{\subsection}{\if@nobreak\else\Needspace{5\baselineskip}\fi}{}{}\makeatother
+\makeatletter\pretocmd{\subsubsection}{\if@nobreak\else\Needspace{4\baselineskip}\fi}{}{}\makeatother
+\tcbset{breakable}
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+
 \newcommand{\Mpl}{M_{\text{Pl}}}
 \newcommand{\Sent}{S_{\text{ent}}}
 \newcommand{\Sbek}{S_{\text{Bek}}}
