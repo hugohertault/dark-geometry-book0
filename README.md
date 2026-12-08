@@ -1,4 +1,6 @@
-# Dark Geometry, Book Zero: One Field, Two Regimes
+# Behind the Horizon
+
+**Dark Geometry, Book Zero. The Dark Clock: One Field, Two Regimes**
 
 This repository holds the founding volume of the **Dark Geometry** series by Hugo Hertault: the dark clock.
 
