@@ -1,0 +1,280 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: primer1.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Gravity as Geometry}\label{pr:gr}
+
+\begin{flushright}\itshape
+``Spacetime tells matter how to move;\\
+matter tells spacetime how to curve.''\\
+\upshape--- John Archibald Wheeler
+\end{flushright}
+
+\bigskip
+
+\noindent
+The three primers that open this book are for readers who want the background the
+later chapters assume. This one introduces general relativity and the expanding
+universe, with as little formalism as the rest of the book needs. The second
+explains constraints, Lagrange multipliers and the idea of a field that is a clock.
+The third explains how cosmologists measure distances, and what the recent data say.
+Readers who know this material can go straight to Chapter~\ref{ch:problem}.
+
+% -----------------------------------------------------------------------------
+\section{The metric}
+
+\subsection{Distances in flat space}
+
+In ordinary three-dimensional space, the distance between two nearby points is given by
+Pythagoras: $d\ell^2 = dx^2 + dy^2 + dz^2$. Special relativity adds time, with an essential
+minus sign. The \emph{interval} between two nearby events is
+\begin{equation}
+  ds^2 = -c^2dt^2 + dx^2 + dy^2 + dz^2 .
+\end{equation}
+All inertial observers agree on $ds^2$, even though they disagree about $dt$ and $dx$ separately.
+The sign of $ds^2$ classifies the separation. If $ds^2<0$ the events are \emph{timelike}
+separated: a massive body can travel from one to the other, and $d\tau = \sqrt{-ds^2}/c$ is the
+time its clock records, the \emph{proper time}. If $ds^2 = 0$ they are \emph{lightlike} and can be
+joined by a light ray. If $ds^2>0$ they are \emph{spacelike} and cannot influence each other.
+
+From now on we set $c = 1$, so that times and distances are measured in the same units, and write
+the interval compactly as
+\begin{equation}
+  ds^2 = \eta_{\mu\nu}\,dx^\mu dx^\nu,\qquad \eta_{\mu\nu} = {\rm diag}(-1,1,1,1),
+\end{equation}
+with $x^0 = t$, $(x^1,x^2,x^3) = (x,y,z)$, and a sum implied over repeated indices.
+
+\subsection{Curved spacetime}
+
+General relativity replaces the fixed $\eta_{\mu\nu}$ by a \emph{metric} $g_{\mu\nu}(x)$ that can vary
+from point to point:
+\begin{equation}
+  ds^2 = g_{\mu\nu}(x)\,dx^\mu dx^\nu .
+\end{equation}
+The metric is a symmetric $4\times4$ matrix of functions, ten functions in all. It tells us the
+proper time along any path and the proper distance between any two nearby events. Its inverse
+is written $g^{\mu\nu}$, and its determinant $g$; the volume of a small region is
+$\sqrt{-g}\,d^4x$.
+
+Two metrics that differ only by a change of coordinates describe the same spacetime. Of the ten
+functions, four can be changed at will by relabelling points, so a metric carries six physical
+functions, and only two of those propagate as gravitational waves. The remaining ones are
+fixed by the matter present, through constraints. This counting will matter: the dark clock
+works by changing which of the metric's functions are constrained.
+
+\subsection{Shape and scale}
+
+A particularly useful split writes the metric as a positive factor times a metric with unit
+determinant,
+\begin{equation}
+  g_{\mu\nu} = \Omega^2(x)\,\hat g_{\mu\nu}(x),\qquad \det\hat g = -1.
+\end{equation}
+The factor $\Omega$ is the \emph{conformal factor}. Multiplying a metric by $\Omega^2$ changes every
+length and time by the same factor at a given point, but leaves light rays and angles unchanged:
+$ds^2 = 0$ is unaffected. One can think of $\hat g$ as the \emph{shape} of spacetime and of $\Omega$
+as its \emph{scale}. The part of the metric carried by $\Omega$ is called the \emph{conformal mode}.
+It is the protagonist of this book.
+
+% -----------------------------------------------------------------------------
+\section{Free fall}
+
+\subsection{Geodesics}
+
+In general relativity a body on which no force acts follows a \emph{geodesic}: the path between two
+events that makes its proper time stationary (for timelike paths, maximal). Gravity is not a force
+in this description; it is the curvature that bends the geodesics. In coordinates, a geodesic
+$x^\mu(\tau)$ satisfies
+\begin{equation}
+  \frac{d^2x^\mu}{d\tau^2} + \Gamma^\mu_{\nu\rho}\,\frac{dx^\nu}{d\tau}\frac{dx^\rho}{d\tau} = 0,
+\end{equation}
+where the Christoffel symbols
+$\Gamma^\mu_{\nu\rho} = \frac12g^{\mu\sigma}(\partial_\nu g_{\sigma\rho} + \partial_\rho g_{\sigma\nu} - \partial_\sigma g_{\nu\rho})$
+are built from first derivatives of the metric. In flat space with Cartesian coordinates they
+vanish, and the geodesics are straight lines at constant velocity.
+
+\subsection{The Newtonian limit}
+
+For slow motion in a weak, static field, the metric can be written
+$ds^2 = -(1 + 2\Phi)dt^2 + (1 - 2\Phi)d\vec x^{\,2}$ with $|\Phi|\ll1$. The geodesic equation then
+reduces to $d^2\vec x/dt^2 = -\nabla\Phi$, which is Newton's law with gravitational potential $\Phi$.
+Near the Earth $\Phi\approx-7\times10^{-10}$: the curvature of spacetime that holds us on the ground
+is a part in a billion.
+
+\subsection{Families of free-falling observers}
+
+It will be important in this book to consider not one geodesic but a \emph{family} of them, filling
+a region of spacetime: a cloud of dust particles, each falling freely. Such a family is described by
+its four-velocity field $u^\mu(x)$, normalised so that $u^\mu u_\mu = -1$. How neighbouring geodesics
+converge or diverge is measured by the \emph{expansion} $\theta = \nabla_\mu u^\mu$, and its evolution
+is governed by Raychaudhuri's equation (Section~\ref{app:focusing}). Because gravity attracts,
+nearby geodesics tend to converge, and if nothing stops them they eventually cross. Where they
+cross, the dust is no longer described by a single velocity at each point. Chapter~\ref{ch:haloes}
+shows that this simple fact sets the limits of the dark clock.
+
+% -----------------------------------------------------------------------------
+\section{Curvature and Einstein's equations}
+
+\subsection{Curvature}
+
+Curvature is the failure of geodesics that start parallel to stay parallel. It is measured by the
+Riemann tensor, built from the Christoffel symbols and their derivatives, that is, from up to two
+derivatives of the metric. Two contractions of it appear in Einstein's equations: the Ricci tensor
+$R_{\mu\nu}$ and the Ricci scalar $R = g^{\mu\nu}R_{\mu\nu}$. Their combination
+\begin{equation}
+  G_{\mu\nu} = R_{\mu\nu} - \tfrac12R\,g_{\mu\nu}
+\end{equation}
+is the Einstein tensor. It satisfies an identity, the contracted Bianchi identity,
+$\nabla^\mu G_{\mu\nu} = 0$, which holds for \emph{every} metric.
+
+\subsection{Matter}
+
+Matter is described by its energy--momentum tensor $T_{\mu\nu}$. For a perfect fluid with energy
+density $\rho$, pressure $p$ and four-velocity $u^\mu$,
+\begin{equation}
+  T_{\mu\nu} = (\rho + p)\,u_\mu u_\nu + p\,g_{\mu\nu}.
+\end{equation}
+Dust has $p = 0$: it is a cloud of particles with no random motion. Radiation has $p = \rho/3$. A
+vacuum energy, or cosmological constant, has $p = -\rho$: its energy--momentum tensor is
+proportional to the metric, $T_{\mu\nu} = -\rho\,g_{\mu\nu}$, and it looks the same to every observer.
+The \emph{trace} $T = g^{\mu\nu}T_{\mu\nu} = -\rho + 3p$ vanishes for radiation, equals $-\rho$ for dust and
+$-4\rho$ for vacuum energy.
+
+\subsection{The field equations}
+
+Einstein's equations relate the two:
+\begin{equation}
+  G_{\mu\nu} + \Lambda\,g_{\mu\nu} = 8\pi G\,T_{\mu\nu}.
+\end{equation}
+The Bianchi identity makes the left-hand side divergence-free, so the equations require
+$\nabla^\mu T_{\mu\nu} = 0$: energy and momentum are conserved. $\Lambda$ is the cosmological constant,
+which can be moved to the right-hand side as a vacuum energy $\rho_\Lambda = \Lambda/(8\pi G)$. In the
+rest of the book we choose units with $8\pi G = 1$.
+
+Taking the trace of Einstein's equations (without $\Lambda$) gives $-R = T$. This single equation,
+the \emph{trace equation}, is special: it is the one that fixes the conformal mode. Chapter~\ref{ch:clock}
+shows that any construction in which the conformal mode is freed from it replaces it by a constant
+(the cosmological constant) or by a function (a dark-matter dust).
+
+\subsection{The action}
+
+Einstein's equations follow from varying an action, the Einstein--Hilbert action plus the action of
+matter:
+\begin{equation}
+  S = \frac{1}{16\pi G}\int d^4x\,\sqrt{-g}\,R + S_{\rm m}.
+\end{equation}
+Requiring $S$ to be stationary under small changes of $g^{\mu\nu}$ gives $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$, with
+$T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\,\delta S_{\rm m}/\delta g^{\mu\nu}$. The whole of this book's physics is
+obtained by adding one term to this action and asking what changes.
+
+% -----------------------------------------------------------------------------
+\section{The expanding universe}
+
+\subsection{The cosmological principle}
+
+On scales larger than a few hundred million light years, the universe looks the same in every
+direction and, as far as we can tell, from every place. A spacetime that is homogeneous and
+isotropic in space has, up to coordinate choices, the Friedmann--Lema\^itre--Robertson--Walker
+(FLRW) metric. For flat spatial sections, which the data favour,
+\begin{equation}
+  ds^2 = -dt^2 + a^2(t)\,d\vec x^{\,2}.
+\end{equation}
+The coordinates $\vec x$ are \emph{comoving}: galaxies at rest in them stay at fixed $\vec x$, and the
+physical distance between two of them grows in proportion to the \emph{scale factor} $a(t)$, normalised
+to $a = 1$ today. The coordinate $t$ is \emph{cosmic time}: the proper time of comoving observers.
+
+\subsection{Redshift}
+
+Light emitted when the scale factor was $a$ is stretched in wavelength by the expansion, and arrives
+with its wavelength increased by the factor $1/a$. Astronomers define the redshift $z$ by
+\begin{equation}
+  1 + z = \frac{1}{a}.
+\end{equation}
+Light from a galaxy at $z = 1$ left it when the universe was half its present size. Redshift is
+directly measured from spectra, and it is the natural clock of observational cosmology.
+
+\subsection{The Friedmann equations}
+
+The rate of expansion is the Hubble rate $H = \dot a/a$; its present value is the Hubble constant
+$H_0\approx70$\,km/s/Mpc. For a universe filled with fluids of total density $\rho$ and pressure $p$,
+Einstein's equations reduce to two:
+\begin{align}
+  3H^2 &= 8\pi G\,\rho,\\
+  \frac{\ddot a}{a} &= -\frac{4\pi G}{3}\,(\rho + 3p).
+\end{align}
+The first relates the expansion rate to the content. The second says that ordinary matter
+($\rho + 3p>0$) decelerates the expansion, and that only a component with $p<-\rho/3$ can accelerate
+it. Each component that does not exchange energy with the others obeys
+$\dot\rho + 3H(\rho + p) = 0$, so that for constant $w = p/\rho$,
+\begin{equation}
+  \rho\propto a^{-3(1+w)}:\qquad
+  \rho_{\rm rad}\propto a^{-4},\quad \rho_{\rm dust}\propto a^{-3},\quad \rho_\Lambda = {\rm const}.
+\end{equation}
+
+\subsection{Density parameters}
+
+The density that makes the universe spatially flat is the critical density
+$\rho_{\rm crit} = 3H_0^2/(8\pi G)\approx8.7\times10^{-27}$\,kg/m$^3$ for $H_0 = 68$\,km/s/Mpc, about five
+proton masses per cubic metre. Each component is described by its fraction of it today,
+$\Omega_i = \rho_{i,0}/\rho_{\rm crit}$, and the Friedmann equation becomes
+\begin{equation}
+  \frac{H^2(z)}{H_0^2} = \Omega_r(1+z)^4 + \Omega_m(1+z)^3 + \Omega_\Lambda .
+\end{equation}
+Because each component dilutes at its own rate, each dominates in turn (Figure~\ref{fig:pr-fractions}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fig11_fractions}
+\caption{Fractions of the total density in radiation, matter (baryons and dark matter) and dark energy as
+functions of the scale factor, for the $\Lambda$CDM best fit of this book.}
+\label{fig:pr-fractions}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{The standard model of cosmology}
+
+
+\subsection{$\Lambda$CDM}
+
+The model that fits almost all cosmological data has six parameters and is called $\Lambda$CDM, after
+its two dark ingredients: a cosmological constant $\Lambda$ and cold dark matter. Its approximate
+content today is
+\begin{center}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lcl}
+\toprule
+Component & $\Omega$ & Evidence\\
+\midrule
+baryons (ordinary matter) & $0.049$ & nucleosynthesis, CMB peaks\\
+cold dark matter & $0.26$ & galaxy dynamics, lensing, CMB, structure\\
+dark energy ($\Lambda$) & $0.69$ & supernovae, BAO, CMB distance\\
+radiation & $9\times10^{-5}$ & CMB temperature\\
+\bottomrule
+\end{tabular}}
+\end{center}
+Ninety-five per cent of the energy of the universe is in two components whose nature is unknown.
+Chapter~\ref{ch:problem} describes the evidence and the tensions that have appeared in it.
+
+\subsection{A brief history}
+
+Read backwards, the Friedmann equations give a history. Radiation, diluting fastest, dominated
+until about $50\,000$ years after the Big Bang ($z\approx3400$). The universe then became
+matter-dominated, and decelerated. At $z\approx1100$, $380\,000$ years after the Big Bang, it cooled
+enough for atoms to form, and light decoupled: this is the cosmic microwave background (CMB) we see
+today. Small density fluctuations, visible in the CMB at a level of $10^{-5}$, grew by gravity into
+galaxies and clusters. About six billion years ago ($z\approx0.6$) dark energy became important
+enough to make the expansion accelerate. The universe today is $13.8$ billion years old.
+
+\subsection{Dark matter and dark energy in this language}
+
+In the language of this primer, cold dark matter is a dust, $p = 0$, that interacts only by gravity:
+a family of free-falling geodesics with a density. Dark energy, in its simplest form, is a vacuum
+energy with $p = -\rho$, a term proportional to the metric. The dark clock of Chapter~\ref{ch:clock}
+produces both: a dust that follows geodesics, and a vacuum energy that depends on proper time. The
+next primer explains the tools needed to see how a single field can do that.
+
+\begin{keyresult}
+\textbf{What to retain.} The metric has a shape and a scale; the scale is the conformal mode. Free
+bodies follow geodesics. Einstein's equations relate curvature to energy, and their trace is the one
+equation that fixes the conformal mode. In an expanding universe, the content is measured by density
+parameters and its history by the redshift.
+\end{keyresult}

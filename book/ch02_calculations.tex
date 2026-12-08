@@ -1,0 +1,390 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch02_calculations.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\section{The calculations}\label{app:clock}
+
+\noindent\textit{This section can be skipped without losing the thread of the argument.}
+
+\medskip
+
+\noindent
+This section gives, line by line, the calculations that this chapter summarises. Conventions are those of the book: signature $(-,+,+,+)$, $c = 1$,
+$8\pi G = 1$, Greek indices from $0$ to $3$, Latin indices from $1$ to $3$, and
+$R^\rho{}_{\sigma\mu\nu} = \partial_\mu\Gamma^\rho_{\nu\sigma} - \partial_\nu\Gamma^\rho_{\mu\sigma}
++ \Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma} - \Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}$,
+$R_{\mu\nu} = R^\rho{}_{\mu\rho\nu}$. Every identity marked ``(checked)'' has been
+verified with computer algebra; the scripts are listed in Appendix~\ref{app:methods}.
+
+% -----------------------------------------------------------------------------
+\subsection{The conformal mode of the Einstein--Hilbert action}\label{app:conf}
+
+\subsubsection{Curvature of a conformally flat metric}
+
+Let $g_{\mu\nu} = \Omega^2\eta_{\mu\nu}$ and write $\omega = \ln\Omega$. The
+Christoffel symbols are
+\begin{equation}
+  \Gamma^\rho_{\mu\nu} = \delta^\rho_\mu\,\partial_\nu\omega
+  + \delta^\rho_\nu\,\partial_\mu\omega - \eta_{\mu\nu}\,\eta^{\rho\sigma}\partial_\sigma\omega .
+\end{equation}
+For a general conformal rescaling $g = e^{2\omega}\hat g$ in $D$ dimensions one has the
+standard result
+\begin{equation}
+  R = e^{-2\omega}\Big[\hat R - 2(D-1)\,\hat\Box\omega
+  - (D-2)(D-1)\,\hat g^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega\Big].
+  \label{eq:app-Rconf}
+\end{equation}
+With $\hat g = \eta$, $\hat R = 0$ and $D = 4$,
+\[
+  R = -6\,e^{-2\omega}\big(\Box_\eta\omega + \eta^{\mu\nu}\partial_\mu\omega\,\partial_\nu\omega\big).
+\]
+Since $\Box_\eta\Omega = \Box_\eta e^\omega = e^\omega\big(\Box_\eta\omega +
+\eta^{\mu\nu}\partial_\mu\omega\partial_\nu\omega\big)$, this is
+$R = -6\,\Omega^{-3}\Box_\eta\Omega$. Multiplying by $\sqrt{-g} = \Omega^4$,
+\begin{equation}
+  \sqrt{-g}\,R = -6\,\Omega\,\Box_\eta\Omega \qquad\text{(checked).}
+\end{equation}
+
+\subsubsection{The wrong-sign kinetic term}
+
+Integrating by parts and dropping the boundary term,
+\[
+  \frac12\int d^4x\,\sqrt{-g}\,R = -3\int d^4x\,\Omega\,\Box_\eta\Omega
+  = +3\int d^4x\,\eta^{\mu\nu}\partial_\mu\Omega\,\partial_\nu\Omega .
+\]
+In components, $3\eta^{\mu\nu}\partial_\mu\Omega\partial_\nu\Omega = -3\dot\Omega^2 + 3(\nabla\Omega)^2$.
+A canonical scalar has $+\frac12\dot\chi^2 - \frac12(\nabla\chi)^2$. Setting $\chi = \sqrt6\,\Omega$
+shows that the conformal mode enters with the opposite overall sign. This is exact in
+$\Omega$: no expansion has been made.
+
+\subsubsection{The general case}
+
+For a general metric $g = \Omega^2\hat g$, equation~\eqref{eq:app-Rconf} with $D = 4$ gives,
+after the same integration by parts,
+\begin{equation}
+  \frac12\int\sqrt{-g}\,R = \frac12\int\sqrt{-\hat g}\,\Big(\Omega^2\hat R
+  + 6\,\hat g^{\mu\nu}\partial_\mu\Omega\,\partial_\nu\Omega\Big).
+\end{equation}
+The conformal mode is a scalar with negative kinetic energy coupled to the curvature of
+$\hat g$. In Einstein's theory it does not propagate, because its equation of motion,
+obtained by varying $\Omega$, is the trace equation.
+
+\subsubsection{The trace equation fixes the conformal mode}
+
+Vary the action $\frac12\int\sqrt{-g}R + S_{\rm m}$ with respect to $\Omega$ at fixed
+$\hat g$. Since $\delta g_{\mu\nu} = 2\,g_{\mu\nu}\,\delta\Omega/\Omega$,
+\[
+\begin{aligned}
+  \delta S &= \int d^4x\,\sqrt{-g}\,\Big(-\tfrac12 G^{\mu\nu} + \tfrac12 T^{\mu\nu}\Big)
+  \,2g_{\mu\nu}\frac{\delta\Omega}{\Omega}\\
+  &= \int d^4x\,\sqrt{-g}\,\big(R + T\big)\frac{\delta\Omega}{\Omega},
+\end{aligned}
+\]
+using $g_{\mu\nu}G^{\mu\nu} = -R$. The equation of motion of the conformal mode is
+exactly the trace of Einstein's equations, $R + T = 0$. This is the precise sense in which
+the conformal mode is \emph{slaved to the trace}: removing $\Omega$ from the variables
+removes this one equation and nothing else.
+
+% -----------------------------------------------------------------------------
+\subsection{Unimodular gravity in detail}\label{app:unimodular}
+
+\subsubsection{Restricted variations}
+
+If $\sqrt{-g} = 1$ is imposed, the allowed variations satisfy
+$\delta\sqrt{-g} = -\frac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu} = 0$, i.e.\ they are traceless.
+The variation of the action is $\int(G_{\mu\nu} - T_{\mu\nu})\delta g^{\mu\nu}$, and its
+vanishing for all traceless $\delta g^{\mu\nu}$ means only that the traceless part of
+$G_{\mu\nu} - T_{\mu\nu}$ vanishes:
+\[
+  G_{\mu\nu} - T_{\mu\nu} = \tfrac14 g_{\mu\nu}\,(G - T),\qquad G \equiv g^{\mu\nu}G_{\mu\nu} = -R .
+\]
+This is equation~\eqref{eq:traceless} of Chapter~\ref{ch:clock}.
+
+\subsubsection{The Henneaux--Teitelboim form}
+
+Henneaux and Teitelboim restored full diffeomorphism invariance by adding a vector
+density $\mathcal{T}^\mu$ and a scalar $\Lambda(x)$~\cite{HT1989}:
+\begin{equation}
+  S_{\rm HT} = \int d^4x\,\Big[\sqrt{-g}\,\Big(\frac R2 - \Lambda\Big)
+  + \Lambda\,\partial_\mu\mathcal{T}^\mu\Big] + S_{\rm m}.
+\end{equation}
+Varying $\mathcal{T}^\mu$ gives $\partial_\mu\Lambda = 0$: $\Lambda$ is a constant, but
+not a fixed one. Varying $g^{\mu\nu}$ gives $G_{\mu\nu} + \Lambda g_{\mu\nu} = T_{\mu\nu}$.
+Varying $\Lambda$ gives $\sqrt{-g} = \partial_\mu\mathcal{T}^\mu$, which says that the
+spacetime volume of a region is a boundary term, $\int\sqrt{-g} = \oint\mathcal{T}^\mu
+d\Sigma_\mu$: the cosmological time $\mathcal{T}^0$ is conjugate to $\Lambda$.
+This form makes visible that the global release of the conformal mode introduces a
+clock as well: a single, global one, the four-volume of the past.
+
+% -----------------------------------------------------------------------------
+\subsection{The mimetic construction in detail}\label{app:mimetic}
+
+\subsubsection{Varying with respect to the auxiliary metric}
+
+In the original formulation~\cite{CM2013}, the action is the Einstein--Hilbert action of
+$g_{\mu\nu}(\tilde g,\varphi)$, and the independent variables are $\tilde g_{\mu\nu}$ and
+$\varphi$. Write $P \equiv \tilde g^{\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi$,
+so $g_{\mu\nu} = -P\,\tilde g_{\mu\nu}$. Under $\delta\tilde g^{\alpha\beta}$,
+\[
+  \delta g_{\mu\nu} = -\delta P\,\tilde g_{\mu\nu} - P\,\delta\tilde g_{\mu\nu}
+  = -\partial_\alpha\varphi\partial_\beta\varphi\,\delta\tilde g^{\alpha\beta}\,\tilde g_{\mu\nu}
+  + P\,\tilde g_{\mu\alpha}\tilde g_{\nu\beta}\,\delta\tilde g^{\alpha\beta}.
+\]
+Inserting this into $\delta S = -\frac12\int\sqrt{-g}\,(G^{\mu\nu} - T^{\mu\nu})\,\delta g_{\mu\nu}$
+and using $g^{\mu\nu} = -P^{-1}\tilde g^{\mu\nu}$ gives, after contraction,
+\begin{equation}
+  G_{\mu\nu} - T_{\mu\nu} = -(G - T)\,u_\mu u_\nu ,\qquad u_\mu = -\partial_\mu\varphi .
+  \label{eq:app-mim}
+\end{equation}
+Its trace is an identity: since $u^\mu u_\mu = -1$, the trace of the right-hand side is $+(G - T)$, equal to the trace of the left-hand side.
+Once again exactly one equation, the trace, has been lost; in its place the right-hand side
+carries the free function $\varepsilon \equiv -(G - T) = R + T$ along the flow $u^\mu$:
+\[
+  G_{\mu\nu} = T_{\mu\nu} + \varepsilon\,u_\mu u_\nu .
+\]
+
+\subsubsection{Equivalence with the Lagrange-multiplier form}
+
+In the formulation of equation~\eqref{eq:action}, the variation with respect to $g^{\mu\nu}$ of
+$\sqrt{-g}\,\lambda\,(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi + 1)$ gives
+\[
+  \frac{\delta}{\delta g^{\mu\nu}}:\quad \sqrt{-g}\,\Big[\lambda\,\partial_\mu\varphi\,\partial_\nu\varphi
+  - \tfrac12 g_{\mu\nu}\,\lambda\,(g^{\alpha\beta}\partial_\alpha\varphi\partial_\beta\varphi + 1)\Big].
+\]
+The second term vanishes on the constraint surface. The contribution to the
+energy--momentum tensor, $T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S}{\delta g^{\mu\nu}}$,
+is therefore $-2\lambda\,\partial_\mu\varphi\partial_\nu\varphi = \varepsilon\,u_\mu u_\nu$ with
+$\varepsilon = -2\lambda$, and the potential contributes $-V g_{\mu\nu}$. The two formulations
+give the same equations, with the identification $\varepsilon = -2\lambda$
+(Golovnev~\cite{Golovnev2014}, Barvinsky~\cite{Barvinsky2014}).
+
+\subsubsection{Conservation and the exchange equation}
+
+Take the divergence of $G_{\mu\nu} = T^{(\rm m)}_{\mu\nu} + \varepsilon u_\mu u_\nu - V g_{\mu\nu}$.
+The left-hand side and $T^{(\rm m)}$ are divergence-free, so
+\[
+  \nabla^\mu(\varepsilon u_\mu u_\nu) = \partial_\nu V .
+\]
+Expand the left-hand side: $u_\nu\nabla^\mu(\varepsilon u_\mu) + \varepsilon\,u^\mu\nabla_\mu u_\nu$.
+The second term vanishes because the flow is geodesic. Contract with $u^\nu$. On the left,
+$u^\nu u_\nu = -1$ gives $-\nabla^\mu(\varepsilon u_\mu)$. On the right,
+$u^\nu\partial_\nu V = V'(\varphi)\,u^\nu\partial_\nu\varphi = V'$, because
+$u^\nu\partial_\nu\varphi = -u^\nu u_\nu = 1$. Hence
+\begin{equation}
+  \nabla_\mu(\varepsilon u^\mu) = -V'(\varphi),
+\end{equation}
+which is the equation of motion of $\varphi$. The components orthogonal to $u^\nu$ give $0 = (\delta^\nu_\lambda + u^\nu u_\lambda)\partial_\nu V$, which holds identically because $\partial_\nu V = -V' u_\nu$. The Bianchi identity therefore contains the whole dynamics of the
+clock: it is not an extra assumption.
+
+\subsubsection{Geodesic flow, explicitly}
+
+The argument of Chapter~\ref{ch:clock} uses only the symmetry of second covariant derivatives
+of a scalar, $\nabla_\mu\nabla_\nu\varphi = \nabla_\nu\nabla_\mu\varphi$. As a check, in a
+perturbed FLRW metric in synchronous gauge, $ds^2 = -dt^2 + a^2(\delta_{ij} + h_{ij})dx^idx^j$
+with arbitrary $h_{ij}(t,\vec x)$ and $\varphi = t$, the acceleration $u^\nu\nabla_\nu u_\mu$
+vanishes component by component (checked). The expansion of the flow is
+$\theta = \nabla_\mu u^\mu = -\Box\varphi$, which in the background equals $3H$.
+
+% -----------------------------------------------------------------------------
+\subsection{Cosmological equations from the action}\label{app:flrw}
+
+\subsubsection{Minisuperspace Lagrangian}
+
+For $ds^2 = -N^2dt^2 + a^2 d\vec x^{\,2}$, $\sqrt{-g} = Na^3$ and, up to a total derivative,
+$\frac12\sqrt{-g}R = -3a\dot a^2/N$. With $\varphi(t)$, $\lambda(t)$ and pressureless matter
+$\rho_{\rm m} = \rho_0/a^3$ (Lagrangian $-N\rho_0$ per unit comoving volume),
+\begin{equation}
+  L = -\frac{3a\dot a^2}{N} + Na^3\Big[\lambda\Big(1 - \frac{\dot\varphi^2}{N^2}\Big) - V(\varphi)\Big]
+  - N\rho_0 .
+\end{equation}
+
+\subsubsection{The four equations}
+
+\paragraph{$\lambda$:} $\partial L/\partial\lambda = Na^3(1 - \dot\varphi^2/N^2) = 0$, so
+$\dot\varphi = \pm N$. Choosing the future-directed sign and the gauge $N = 1$, $\varphi = t$.
+
+\paragraph{$N$:} $\partial L/\partial N = 3a\dot a^2/N^2 + a^3[\lambda(1 + \dot\varphi^2/N^2) - V] - \rho_0$.
+At $N = 1$, $\dot\varphi = 1$:
+$3a\dot a^2 + a^3(2\lambda - V) - \rho_0 = 0$. Dividing by $a^3$ and writing $\varepsilon = -2\lambda$,
+\[
+  3H^2 = \varepsilon + V + \rho_{\rm m}.
+\]
+
+\paragraph{$\varphi$:} $\partial L/\partial\varphi = -Na^3V'$ and
+$\partial L/\partial\dot\varphi = -2a^3\lambda\dot\varphi/N$. The Euler--Lagrange equation
+$\frac{d}{dt}(-2a^3\lambda\dot\varphi/N) = -Na^3V'$ becomes, at $N = 1$, $\varphi = t$,
+\[
+  \frac{d}{dt}\big(a^3\varepsilon\big) = -a^3\,\dot V
+  \quad\Longleftrightarrow\quad \dot\varepsilon + 3H\varepsilon = -\dot V .
+\]
+
+\paragraph{$a$:} $\partial L/\partial a = -3\dot a^2/N + 3Na^2[\lambda(1 - \dot\varphi^2/N^2) - V]$ and
+$\frac{d}{dt}\partial L/\partial\dot a = -6\frac{d}{dt}(a\dot a/N)$. On the constraint surface the
+$\lambda$ term drops and
+\[
+  2\frac{\ddot a}{a} + H^2 = V .
+\]
+The dust contributes no pressure: $\lambda$ has disappeared from the spatial equation.
+(All four equations checked.)
+
+\subsubsection{Consistency}
+
+Differentiate the Friedmann equation: $6H\dot H = \dot\varepsilon + \dot V + \dot\rho_{\rm m}$.
+Substitute $\dot\varepsilon + \dot V = -3H\varepsilon$ and $\dot\rho_{\rm m} = -3H\rho_{\rm m}$:
+$2\dot H = -(\varepsilon + \rho_{\rm m})$. With $\dot H = \ddot a/a - H^2$ and
+$3H^2 = \varepsilon + V + \rho_{\rm m}$, this is $2\ddot a/a + H^2 = V$. The four equations are
+consistent, and only three are independent, as expected from time-reparametrisation invariance.
+
+\subsubsection{Exact integral and two closed-form solutions}
+
+Multiplying the exchange equation by $a^3$ gives $\frac{d}{dt}(a^3\varepsilon) = -a^3\dot V$, hence
+\[
+  a^3\varepsilon(t) = \mathcal{C} - \int_{t_i}^t a^3(t')\,\dot V(t')\,dt' .
+\]
+
+\paragraph{Constant potential.} With $V = V_0$ and no baryons, $\varepsilon = \mathcal{C}/a^3$ and
+the Friedmann equation is that of $\Lambda$CDM. Its solution is
+\begin{equation}
+  a(t) = \Big(\frac{\mathcal{C}}{V_0}\Big)^{1/3}\sinh^{2/3}\!\Big(\frac32\sqrt{\frac{V_0}{3}}\;t\Big)
+  \qquad\text{(checked).}
+\end{equation}
+The clock reading $\varphi = t$ is the age of the universe, and the integration constant
+$\mathcal{C}$ is the dark-matter abundance.
+
+\paragraph{Linear potential in a matter era.} With $a\propto t^{2/3}$ and $V = V_0 + v_1 t$,
+$a^3\propto t^2$ and
+\[
+  \varepsilon(t) = \frac{\mathcal{C}}{t^2} - \frac{v_1 t}{3}.
+\]
+A growing potential ($v_1 > 0$) drains the dust linearly in time; a decreasing one feeds it.
+This simple case already shows how a potential that rises and then falls produces a reversal of
+the energy flow.
+
+% -----------------------------------------------------------------------------
+\subsection{The apparent equation of state}\label{app:wapp}
+
+An observer fits the data with cold dark matter $\rho_c = \mathcal{C}'a^{-3}$ and a dark energy
+$\rho_{\rm DE} = \varepsilon + V - \rho_c$. Since $\dot\rho_c = -3H\rho_c$ and
+$\frac{d}{dt}(\varepsilon + V) = -3H\varepsilon$,
+\[
+  \dot\rho_{\rm DE} = -3H(\varepsilon - \rho_c).
+\]
+Defining $w_{\rm DE}$ by $\dot\rho_{\rm DE} = -3H(1 + w_{\rm DE})\rho_{\rm DE}$,
+\begin{equation}
+  1 + w_{\rm DE} = \frac{\varepsilon - \rho_c}{\rho_{\rm DE}} .
+\end{equation}
+The sign of $1 + w_{\rm DE}$ is the sign of $\varepsilon - \rho_c$: whether the clock's dust today
+holds more or less energy than a conserved dust with the same normalisation. A crossing of
+$w_{\rm DE} = -1$ occurs exactly when $\varepsilon = \rho_c$. Nothing in the total fluid crosses
+anything: its own equation of state, $w_\varphi = -V/(\varepsilon + V)$, stays in $[-1,0]$ as long
+as $\varepsilon\ge0$ and $V\ge0$.
+
+% -----------------------------------------------------------------------------
+\subsection{Reconstruction theorem}\label{app:reconstruction}
+
+\begin{proposition}
+Let $H(t)$ be any expansion history with $3H^2 = \rho_b + \rho_c + \rho_{\rm DE}$, where
+$\rho_b,\rho_c\propto a^{-3}$ and $\rho_{\rm DE}$ obeys
+$\dot\rho_{\rm DE} = -3H(1 + w)\rho_{\rm DE}$ for some function $w(t)$. Then the dark clock with
+\[
+  V(t) = -w\,\rho_{\rm DE},\qquad \varepsilon(t) = \rho_c + (1 + w)\,\rho_{\rm DE}
+\]
+reproduces $H(t)$ exactly.
+\end{proposition}
+
+\begin{proof}
+$\varepsilon + V = \rho_c + \rho_{\rm DE}$, so the Friedmann equation holds. It remains to check
+the exchange equation:
+\[
+\begin{aligned}
+  \dot\varepsilon + 3H\varepsilon + \dot V
+  &= \dot\rho_c + 3H\rho_c\\
+  &\quad + \frac{d}{dt}\big[(1 + w)\rho_{\rm DE} - w\rho_{\rm DE}\big] + 3H(1 + w)\rho_{\rm DE}\\
+  &= 0 + \dot\rho_{\rm DE} + 3H(1 + w)\rho_{\rm DE} = 0 .
+\end{aligned}
+\]
+The acceleration equation then follows from the consistency argument above.
+\end{proof}
+
+\noindent
+Two conditions keep the reconstruction physical: $\varepsilon\ge0$ (no negative dust) and
+$V\ge0$. The second is $w\le0$; the first is $(1 + w)\rho_{\rm DE}\ge-\rho_c$, which allows
+apparent phantom behaviour as long as the dust can pay for it. For the DESI best fit both hold
+at all redshifts (Chapter~\ref{ch:expansion}).
+
+% -----------------------------------------------------------------------------
+\subsection{Linear perturbations}\label{app:perturbations}
+
+\subsubsection{Covariant equations along the flow}
+
+Use the flow $u^\mu$ itself as the time direction: a dot means $u^\mu\nabla_\mu$, and
+$\theta = \nabla_\mu u^\mu$. Three exact equations hold.
+\begin{enumerate}
+\item The exchange equation, $\dot\varepsilon + \theta\varepsilon = -\dot V$.
+\item Baryon conservation after decoupling, $\dot\rho_b + \theta_b\rho_b = 0$.
+\item The Raychaudhuri equation for a geodesic, irrotational flow,
+\[
+  \dot\theta + \tfrac13\theta^2 + \sigma_{\mu\nu}\sigma^{\mu\nu} = -R_{\mu\nu}u^\mu u^\nu
+  = -\tfrac12\textstyle\sum_i(\rho_i + 3p_i),
+\]
+where the last step uses Einstein's equations. For the clock and baryons,
+$\sum(\rho + 3p) = \varepsilon + \rho_b + V - 3V = \varepsilon + \rho_b - 2V$.
+\end{enumerate}
+
+\subsubsection{Linearisation}
+
+On sub-horizon scales, after decoupling, the baryons share the flow ($\theta_b = \theta$).
+Write $\varepsilon = \bar\varepsilon(1 + \delta_c)$, $\rho_b = \bar\rho_b(1 + \delta_b)$,
+$\theta = 3H + \delta\theta$, and drop the shear, which is second order. In the gauge
+$\varphi = t$ the potential is unperturbed, $\delta V = 0$. Using the background equations
+$\dot{\bar\varepsilon} = -3H\bar\varepsilon - \dot V$, $\dot{\bar\rho}_b = -3H\bar\rho_b$ and
+$\dot H + H^2 = -\frac16(\bar\varepsilon + \bar\rho_b - 2V)$, the first-order terms give
+\begin{align}
+  \dot\delta_c &= -\delta\theta + \frac{\dot V}{\bar\varepsilon}\,\delta_c ,\\
+  \dot\delta_b &= -\delta\theta ,\\
+  \dot{\delta\theta} + 2H\,\delta\theta &= -\tfrac12\big(\bar\varepsilon\,\delta_c + \bar\rho_b\,\delta_b\big)
+  \qquad\text{(checked).}
+\end{align}
+
+\subsubsection{Second-order form}
+
+Define the absolute perturbation $\delta\rho_c = \bar\varepsilon\delta_c$. From the first equation
+and the background,
+\[
+  \frac{d}{dt}\big(a^3\delta\rho_c\big) = -a^3\bar\varepsilon\,\delta\theta .
+\]
+For the baryons, $\frac{d}{dt}(a^3\bar\rho_b\delta_b) = -a^3\bar\rho_b\,\delta\theta$. Adding the two,
+the total dark-plus-baryon perturbation $\delta\rho = \delta\rho_c + \bar\rho_b\delta_b$ obeys
+\[
+  \frac{d}{dt}\big(a^3\delta\rho\big) = -a^3\big(\bar\varepsilon + \bar\rho_b\big)\,\delta\theta,
+  \qquad \dot{\delta\theta} + 2H\delta\theta = -\tfrac12\,\delta\rho .
+\]
+This closed pair is the whole linear dynamics. In $\Lambda$CDM, $\bar\varepsilon = \bar\rho_c$ and
+the pair reduces to the familiar $\ddot\delta + 2H\dot\delta = \frac12\bar\rho\,\delta$. The dark clock
+differs only through the background coefficient $\bar\varepsilon$ in front of $\delta\theta$: there is
+no new force, no scale dependence and no sound speed. Since $\bar\varepsilon\neq\bar\rho_c$ only
+for $z\lesssim1$, the differences in growth are at the per-cent level (Chapter~\ref{ch:growth}).
+
+\subsubsection{Gravitational waves}
+
+The tensor perturbations $h_{ij}^{\rm TT}$ do not couple to $\varphi$ at linear order: the
+clock sector contributes $\varepsilon u_\mu u_\nu - Vg_{\mu\nu}$, whose transverse--traceless part
+is $-V\,\delta g_{ij}^{\rm TT}$, exactly as for a cosmological constant. The wave equation is
+$\ddot h + 3H\dot h + k^2h/a^2 = 0$, with propagation speed $c$.
+
+% -----------------------------------------------------------------------------
+\subsection{The higher-derivative term}\label{app:gamma}
+
+Adding $\frac{\gamma}{2}(\Box\varphi)^2$ to the action, with
+$\Box\varphi = -\frac{1}{Na^3}\frac{d}{dt}\big(a^3\dot\varphi/N\big)$ in FLRW, and repeating the
+minisuperspace variation (the Lagrangian now contains $\ddot\varphi$ and $\ddot a$, so the
+Euler--Lagrange equations acquire second-derivative terms) gives, at $N = 1$, $\varphi = t$,
+\begin{align}
+  \Big(1 - \frac{3\gamma}{2}\Big)\Big(2\frac{\ddot a}{a} + H^2\Big) &= V ,\\
+  3H^2 &= \varepsilon + V - 3\gamma\Big(\dot H - \frac32H^2\Big)
+  \qquad\text{(checked).}
+\end{align}
+The spatial equation is the one of the minimal theory with Newton's constant rescaled by
+$(1 - 3\gamma/2)^{-1}$; for $\gamma\sim10^{-10}$ (Chapter~\ref{ch:cutoff}) this is utterly
+negligible in the background. Its only relevant effect is on perturbations, where it gives the
+dust the sound speed $c_s^2 = \gamma/(2 - 3\gamma)$~\cite{CMV2014}.

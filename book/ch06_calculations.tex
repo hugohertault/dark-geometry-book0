@@ -1,0 +1,180 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch06_calculations.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\section{The calculations}\label{app:caustics}
+
+\noindent\textit{This section can be skipped without losing the thread of the argument.}
+
+\medskip
+
+\noindent
+This section derives the results of this chapter: why the clock must become
+multivalued, when a spherical region collapses, where the outer caustic of a growing halo
+lies, and how the fraction of multi-stream dark matter is estimated.
+
+% -----------------------------------------------------------------------------
+\subsection{The focusing theorem for the clock}\label{app:focusing}
+
+For a congruence of timelike geodesics with tangent $u^\mu$, the expansion
+$\theta = \nabla_\mu u^\mu$, shear $\sigma_{\mu\nu}$ and vorticity $\omega_{\mu\nu}$ obey the
+Raychaudhuri equation
+\[
+  \dot\theta = -\tfrac13\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} + \omega_{\mu\nu}\omega^{\mu\nu}
+  - R_{\mu\nu}u^\mu u^\nu .
+\]
+For the clock, $u_\mu = -\partial_\mu\varphi$ is a gradient, so $\omega_{\mu\nu} = 0$ identically.
+The shear term is non-negative. Einstein's equations give
+$R_{\mu\nu}u^\mu u^\nu = T_{\mu\nu}u^\mu u^\nu + \frac12 T$, which equals $\frac12(\rho + 3p)$ for a
+fluid at rest relative to $u$; for dust, baryons and a positive potential,
+$\frac12(\varepsilon + \rho_b - 2V)$. In a halo the potential is negligible against the local
+density ($V\sim\rho_{\rm crit}$, $\varepsilon\gtrsim200\rho_{\rm crit}$), so the strong energy
+condition holds and
+\[
+  \dot\theta\le-\tfrac13\theta^2 \quad\Longrightarrow\quad
+  \frac{d}{d\tau}\Big(\frac1\theta\Big)\ge\frac13 .
+\]
+If $\theta(\tau_0) = \theta_0<0$, integrating gives $1/\theta(\tau)\ge1/\theta_0 + (\tau - \tau_0)/3$.
+The right-hand side reaches $0$ at $\tau = \tau_0 + 3/|\theta_0|$, so $1/\theta$ must reach $0$
+from below no later than that: $\theta\to-\infty$ in finite proper time. Since
+$\Box\varphi = -\theta$, the clock's d'Alembertian diverges, and neighbouring flow lines intersect.
+Any initially converging region of the clock develops a caustic.
+
+% -----------------------------------------------------------------------------
+\subsection{Spherical collapse}\label{app:tophat}
+
+\subsubsection{The cycloid}
+
+Before shells cross, a spherical shell of the clock's dust moves exactly like a CDM shell:
+$\ddot r = -GM/r^2$ with constant enclosed mass $M$. For a bound shell, the solution is the
+cycloid
+\begin{equation}
+  r = A(1 - \cos\vartheta),\qquad t = B(\vartheta - \sin\vartheta),\qquad GM = \frac{A^3}{B^2}
+\end{equation}
+(checked).
+The shell turns around at $\vartheta = \pi$ (radius $r_{\rm ta} = 2A$, time $t_{\rm ta} = \pi B$) and
+reaches the centre at $\vartheta = 2\pi$ ($t = 2t_{\rm ta}$).
+
+\subsubsection{Overdensities}
+
+In an Einstein--de Sitter background, $\bar\rho = 1/(6\pi Gt^2)$. The density inside the shell is
+$3M/(4\pi r^3)$, so
+\[
+  1 + \delta = \frac{9}{2}\,\frac{(\vartheta - \sin\vartheta)^2}{(1 - \cos\vartheta)^3}.
+\]
+At turnaround $1 + \delta = 9\pi^2/16\approx5.55$. Expanding for small $\vartheta$ gives
+$\delta = \frac{3}{20}\vartheta^2 + \dots$, which grows as $t^{2/3}$; the linear extrapolation is
+therefore
+\[
+  \delta_{\rm lin} = \frac35\Big(\frac34\Big)^{2/3}(\vartheta - \sin\vartheta)^{2/3}
+  \qquad\text{(checked)},
+\]
+equal to $1.062$ at turnaround and
+\begin{equation}
+  \delta_c = \frac{3}{20}(12\pi)^{2/3}\approx1.686
+\end{equation}
+at collapse. When the linear density contrast of a region reaches $\delta_c$, its centre has
+formed a caustic. This is the threshold quoted in Chapter~\ref{ch:haloes}. For the clock it means
+more than in CDM: it is the moment the single-clock description fails at that point.
+
+% -----------------------------------------------------------------------------
+\subsection{Secondary infall and the outer caustic}\label{app:bertschinger}
+
+\subsubsection{Self-similar infall}
+
+Real haloes grow by accreting surrounding matter. Bertschinger~\cite{Bertschinger1985} solved
+the collisionless infall onto an initial overdensity $\delta M/M\propto M^{-1}$ in an
+Einstein--de Sitter universe. Each shell turns around at a time set by its initial overdensity.
+Because the problem has no scale, the turnaround radius grows as a power of time,
+\[
+  r_{\rm ta}(t)\propto t^{8/9},
+\]
+and all profiles are self-similar in $r/r_{\rm ta}(t)$. After turnaround, a shell falls through
+the centre and rises again to a first apocentre, which is smaller than $r_{\rm ta}$ because the
+mass inside has grown in the meantime. The outermost apocentre at any time marks a caustic:
+the density formally diverges there because shells pile up with zero radial velocity. Bertschinger
+found it at $0.364\,r_{\rm ta}$.
+
+\subsubsection{Numerical check}
+
+The calculation of Chapter~\ref{ch:haloes} follows $3000$ shells on radial orbits, with the enclosed
+mass recomputed at every step and a small softening at the centre. Shells start on the
+Hubble flow with the perturbation $\delta M/M\propto M^{-1}$. The outer caustic is located as the
+radius of the first apocentre of each shell, divided by its turnaround radius. The median over
+the $656$ shells that have completed one orbit by the end of the run is $0.359$, within $1.5\%$ of
+the self-similar value. The interior density profile has slope between $-2.2$ and $-2.3$ over
+$0.03$--$0.2\,r_{\rm ta}$, close to the self-similar $-9/4$.
+
+\subsubsection{Splashback}
+
+The mean density inside the caustic is $73\bar\rho$. Since the self-similar profile is close to
+$\rho\propto r^{-9/4}$, the mean enclosed density scales as $r^{-9/4}$, and the radius enclosing
+$200\bar\rho$ is
+\[
+  \frac{R_{200m}}{r_{\rm caustic}} = \Big(\frac{73}{200}\Big)^{4/9}\approx0.64,
+\]
+in agreement with the measured $0.65$. Hence $r_{\rm caustic}\approx1.5R_{200m}$, the splashback
+radius measured in simulations and in the outskirts of real clusters~\cite{More2015}. For the clock,
+this is the boundary of the region where a single time can be defined.
+
+% -----------------------------------------------------------------------------
+\subsection{The multi-stream fraction}\label{app:zeldovich}
+
+\subsubsection{The Zel'dovich approximation}
+
+In the Zel'dovich approximation, a fluid element starting at Lagrangian position $\vec q$ moves to
+$\vec x = \vec q - D(t)\nabla_q\psi(\vec q)$, where $\psi$ is the linear displacement potential
+and $D$ the growth factor. The density is
+\[
+  \rho = \frac{\bar\rho}{(1 - D\lambda_1)(1 - D\lambda_2)(1 - D\lambda_3)},
+\]
+where $\lambda_1\ge\lambda_2\ge\lambda_3$ are the eigenvalues of the deformation tensor
+$\partial_i\partial_j\psi$. The element first crosses a caustic when $D\lambda_1 = 1$. For the
+clock, this is where the map $\vec q\to\vec x$ ceases to be one-to-one, and $\varphi$ ceases to be
+a single-valued function of $\vec x$.
+
+\subsubsection{The Doroshkevich distribution}
+
+For a Gaussian random field, the joint distribution of the ordered eigenvalues is~\cite{Doroshkevich1970}
+\[
+\begin{aligned}
+  p(\lambda_1,\lambda_2,\lambda_3) &= \frac{15^3}{8\pi\sqrt5\,\sigma^6}
+  \exp\Big(-\frac{3I_1^2}{\sigma^2} + \frac{15I_2}{2\sigma^2}\Big)\\
+  &\quad\times(\lambda_1 - \lambda_2)(\lambda_2 - \lambda_3)(\lambda_1 - \lambda_3),
+\end{aligned}
+\]
+with $I_1 = \lambda_1 + \lambda_2 + \lambda_3$, $I_2 = \lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_1\lambda_3$,
+and $\sigma$ the r.m.s.\ linear density contrast at the smoothing scale. A classic result is
+$P(\lambda_1>0) = 0.92$: $92\%$ of the matter eventually collapses along at least one axis. The
+fraction of matter that is multi-stream at redshift $z$ is then $P(\lambda_1>1/D(z))$, with
+$\sigma$ computed from the linear power spectrum up to the cutoff $k_{\max}$. Sampling $2\times10^6$
+elements reproduces $P(\lambda_1>0) = 0.920$ and gives Table~\ref{tab:multistream}.
+
+\subsubsection{Why the cutoff matters so much}
+
+Without a cutoff, $\sigma$ grows logarithmically as $k_{\max}\to\infty$ (the CDM power spectrum
+falls as $k^{-3}\ln^2k$ at large $k$). The smallest structures therefore collapse first, and the
+redshift of first crossing depends on how far the spectrum extends. Thermal relics have a
+free-streaming cutoff; the clock, which has no velocity dispersion, has none except the scale of
+the end of inflation. This is why the minimal clock is multivalued for half of the dark matter
+already at $z\gtrsim25$ for $k_{\max} = 10^9$\,Mpc$^{-1}$, and why a higher-derivative term,
+which provides a Jeans scale (Chapter~\ref{ch:cutoff}), is the natural regulator.
+
+% -----------------------------------------------------------------------------
+\subsection{The higher-derivative term in a homogeneous region}\label{app:gamma-collapse}
+
+For a homogeneous region with scale factor $a(t)$ and spatial curvature $k$, the expansion of the
+flow is $\theta = 3H$. The term $\frac\gamma2(\Box\varphi)^2 = \frac\gamma2\theta^2$ contributes the
+pressure
+\[
+  p_\gamma = -\gamma\Big(\dot\theta + \frac{\theta^2}{2}\Big),
+\]
+which follows from the minisuperspace variation of Section~\ref{app:gamma} with curvature included.
+The spatial equation $2\ddot a/a + H^2 + k/a^2 = -p_{\rm tot}$ becomes
+\[
+  \Big(2\frac{\ddot a}{a} + H^2\Big)\Big(1 - \frac{3\gamma}{2}\Big) + \frac{k}{a^2} = 0,
+\]
+the equation of a dust universe with curvature $k/(1 - 3\gamma/2)$. A closed region ($k>0$)
+still collapses to $a = 0$ for any $0<\gamma<2/3$. The term only resists \emph{gradients}, which is
+why it delays caustics for perturbations smaller than its Jeans length but cannot prevent the
+collapse of a halo.

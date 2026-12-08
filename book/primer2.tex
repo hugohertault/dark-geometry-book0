@@ -1,0 +1,189 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: primer2.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Constraints, Multipliers and Clocks}\label{pr:constraints}
+
+\begin{flushright}\itshape
+``A constraint is a force you never have to write down,\\
+until you ask what it costs.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The dark clock is built from a single idea: a field whose gradient is forced to have unit
+length. This primer explains, with elementary examples, what such a constraint does, why
+the multiplier that enforces it turns out to be a density of matter, and why a field of this
+kind is literally a clock carried by free-falling dust.
+
+% -----------------------------------------------------------------------------
+\section{Lagrange multipliers in mechanics}
+
+\subsection{The pendulum}
+
+A mass $m$ hangs on a rigid rod of length $\ell$ in a gravitational field $g$. One can describe it
+by the angle alone, but it is instructive to use both Cartesian coordinates $(x,y)$ and to impose
+the constraint $x^2 + y^2 = \ell^2$ with a \emph{Lagrange multiplier} $\lambda$:
+\begin{equation}
+  L = \tfrac12m(\dot x^2 + \dot y^2) - mgy + \lambda\,(x^2 + y^2 - \ell^2).
+\end{equation}
+Varying $\lambda$ returns the constraint. Varying $x$ and $y$ gives
+\[
+  m\ddot x = 2\lambda x,\qquad m\ddot y = -mg + 2\lambda y .
+\]
+The terms $2\lambda x$ and $2\lambda y$ are the components of a force along the rod: $\lambda$ is, up to
+a factor, the \emph{tension}. It is not a new degree of freedom; its value is determined by the motion,
+and it is exactly what is needed to keep the constraint satisfied. If the pendulum swings faster, the
+tension is larger.
+
+\subsection{Two lessons}
+
+The example carries two lessons that apply unchanged to the dark clock.
+\begin{enumerate}
+\item \textbf{The multiplier has a physical meaning.} It is the force the constraint exerts. One never
+  has to specify it in advance, but once the motion is known, it can be measured.
+\item \textbf{A constraint removes some equations and adds others.} The pendulum has one degree of
+  freedom instead of two, but its multiplier is a new quantity with its own equation. Which equations
+  are lost and which are gained is the whole content of the construction.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{The Hamilton--Jacobi function of a free particle}
+
+\subsection{Action as a function of position}
+
+In classical mechanics, the action accumulated along the true trajectory that ends at a point
+defines a function $S(x)$, the Hamilton--Jacobi function. Its gradient is the momentum:
+$p_\mu = \partial_\mu S$. For a free relativistic particle of mass $m$, the momentum obeys
+$g^{\mu\nu}p_\mu p_\nu = -m^2$, so $S$ obeys the relativistic Hamilton--Jacobi equation
+\begin{equation}
+  g^{\mu\nu}\,\partial_\mu S\,\partial_\nu S = -m^2 .
+\end{equation}
+Define $\varphi = S/m$ (up to a sign chosen so that $\varphi$ increases to the future). Then
+\begin{equation}
+  g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi = -1 .
+\end{equation}
+This is the mimetic constraint of Chapter~\ref{ch:clock}. It is nothing exotic: it is the equation
+satisfied by the action of free particles, per unit mass.
+
+\subsection{Why the field is a clock}
+
+Along a trajectory, the four-velocity is $u^\mu = -g^{\mu\nu}\partial_\nu\varphi$ (with our sign
+conventions). The rate of change of $\varphi$ along it is
+\[
+  \frac{d\varphi}{d\tau} = u^\mu\partial_\mu\varphi = -g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = 1 .
+\]
+The field advances by exactly one unit per unit of proper time: it is the proper time of the particle
+passing through each point, up to a constant. A single function $\varphi(x)$ that satisfies the
+constraint everywhere describes a whole family of free particles, one through each point, and assigns
+to each point the reading of the clock carried by the particle that is there. This is why the
+constraint describes a \emph{dust} and why the field is a \emph{clock}.
+
+\subsection{Examples in flat spacetime}
+
+\paragraph{Dust at rest.} $\varphi = t$. Then $\partial_\mu\varphi = (1,0,0,0)$ and the constraint holds.
+All particles are at rest and their clocks agree with coordinate time.
+
+\paragraph{Moving dust.} $\varphi = \gamma\,(t - vx)$ with $\gamma = 1/\sqrt{1 - v^2}$. The constraint gives
+$-\gamma^2 + \gamma^2v^2 = -1$. All particles move with velocity $v$ along $x$; their clocks show
+their own proper time, which runs slow by the factor $\gamma$ compared with $t$.
+
+\paragraph{Dust expanding from a point.} $\varphi = \sqrt{t^2 - r^2}$, defined inside the light cone
+$t>r$. Then $\partial_t\varphi = t/\varphi$ and $\partial_r\varphi = -r/\varphi$, so the constraint reads
+$-(t^2 - r^2)/\varphi^2 = -1$. The particles fly out from the origin at all velocities, each at constant
+speed $r/t$, and the clock reading $\varphi$ is the proper time elapsed since they left. The surfaces of
+constant $\varphi$ are hyperboloids. This is the Milne universe: an empty expanding universe viewed in
+flat spacetime. It is a first hint that a constrained clock field naturally describes cosmology.
+
+\paragraph{Two crossing streams.} Take one stream moving right and one moving left. At points where
+both are present, two particles with different clocks are at the same place, and no single function
+$\varphi(x)$ can describe both. The constraint can only describe a \emph{single-stream} flow. When
+streams cross, which gravity makes inevitable inside every galaxy, the description breaks down. This is
+the subject of Chapter~\ref{ch:haloes}.
+
+% -----------------------------------------------------------------------------
+\section{The multiplier is the density}
+
+\subsection{Imposing the constraint in an action}
+
+To build a field theory in which $\varphi$ obeys the constraint, add to the action a multiplier
+$\lambda(x)$, just as for the pendulum:
+\begin{equation}
+  S_\varphi = \int d^4x\,\sqrt{-g}\,\lambda\,\big(g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi + 1\big).
+\end{equation}
+Varying $\lambda$ returns the constraint. Varying $\varphi$ gives a conservation law,
+$\nabla_\mu(\lambda\,\partial^\mu\varphi) = 0$. And varying the metric gives an energy--momentum tensor,
+$T_{\mu\nu} = -2\lambda\,\partial_\mu\varphi\,\partial_\nu\varphi$ on the constraint surface.
+
+\subsection{Reading the result}
+
+Write $\varepsilon = -2\lambda$ and $u_\mu = -\partial_\mu\varphi$. Then
+\[
+  T_{\mu\nu} = \varepsilon\,u_\mu u_\nu,\qquad \nabla_\mu(\varepsilon u^\mu) = 0 .
+\]
+This is precisely the energy--momentum tensor of dust with density $\varepsilon$ and four-velocity $u^\mu$,
+and the conservation law of its particle number. The multiplier, like the tension of the pendulum, is
+determined by the motion and has a physical meaning: it is the energy density of the dust. Its value is
+set by initial conditions, which is why the amount of dark matter in the dark clock is an integration
+constant rather than a parameter of the theory.
+
+\subsection{Adding a potential}
+
+If a potential $V(\varphi)$ is added, $-\int\sqrt{-g}\,V(\varphi)$, two things change. The energy--momentum
+tensor acquires a term $-V\,g_{\mu\nu}$, which is a vacuum energy. And the conservation law acquires a
+source, $\nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)$. Since $\varphi$ is the proper time of the dust, $V(\varphi)$ is
+a vacuum energy that depends on the time shown by the dust's clocks. When it changes, energy flows
+between the vacuum and the dust. This is the mechanism behind every result of Chapters~\ref{ch:expansion}
+to~\ref{ch:clusters}.
+
+% -----------------------------------------------------------------------------
+\section{Constants and functions of integration}
+
+\subsection{A toy model}
+
+Consider a system whose equations are $\dot x = y$ and $\dot y = 0$. The second equation says that
+$y$ is a constant, but does not say which: its value is set by initial conditions. Suppose instead
+we had a theory in which only the combination $\ddot x = 0$ is imposed. The solutions are the same,
+$x = x_0 + y_0t$, but now $y_0$ appears as a constant of integration rather than as a variable with
+its own equation.
+
+In field theory the same thing happens with more structure. If an equation is removed from a system
+but an identity relates its derivative to the others, the identity guarantees that the removed
+quantity is conserved. It reappears as a constant if it is a number, or as a function transported
+along a flow if it depends on position.
+
+\subsection{Applied to gravity}
+
+In general relativity, the identity is the contracted Bianchi identity, and the equation that can be
+removed is the trace equation. Chapter~\ref{ch:clock} shows the two cases:
+\begin{itemize}
+\item if the spacetime volume is fixed globally (unimodular gravity), the trace returns as a
+  \emph{constant}, the cosmological constant;
+\item if the conformal mode is tied to a clock field (mimetic gravity), the trace returns as a
+  \emph{function} carried along the clock's flow, the dust density $\varepsilon$.
+\end{itemize}
+The dark matter and dark energy of this book are, in this sense, the integration constants and
+functions of the trace equation.
+
+% -----------------------------------------------------------------------------
+\section{Counting degrees of freedom}
+
+General relativity has two propagating degrees of freedom: the two polarisations of gravitational
+waves. The mimetic construction adds one. It is not a wave, because the constraint removes the
+kinetic term of $\varphi$ that would make it propagate: perturbations of the dust have zero sound speed
+and simply fall. It is a degree of freedom in the sense of the initial data: one must specify the
+dust density everywhere at the start, as for any cold dark matter.
+
+The construction has no ghost in the usual sense. A ghost is a field with negative kinetic energy that
+can radiate without limit. The clock field has no kinetic term at all, and the energy density of its
+dust, $\varepsilon$, is positive if it is positive initially and $V$ does not drain it below zero. The
+conditions $\varepsilon\ge0$ and $V\ge0$ are checked in every fit of this book.
+
+\begin{keyresult}
+\textbf{What to retain.} A Lagrange multiplier enforces a constraint and measures the force it exerts.
+The constraint $g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi = -1$ is the Hamilton--Jacobi equation of free
+particles, so its solutions are clocks carried by free-falling dust, and its multiplier is that dust's
+density. A potential turns the clock into a time-dependent vacuum energy that exchanges energy with the
+dust. The description holds as long as the dust moves in a single stream.
+\end{keyresult}

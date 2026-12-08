@@ -1,0 +1,232 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch03.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{The Expansion History}\label{ch:expansion}
+
+\begin{flushright}\itshape
+``A model that can fit anything has not yet said anything.\\
+It speaks when its freedom is taken away.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+This chapter confronts the dark clock with the expansion history of the universe:
+the distances to supernovae, the baryon acoustic scale measured by DESI, and the
+acoustic scale of the CMB. It answers three questions in turn. Does the dark
+clock reproduce what $\Lambda$CDM reproduces? Can it account for the dynamical
+dark energy preferred by DESI, and how? And which potentials, chosen in advance
+rather than reconstructed, actually do so?
+
+% -----------------------------------------------------------------------------
+\section{Data and method}\label{sec:exp-method}
+
+\paragraph{The likelihood.} All background fits in this book use the same
+likelihood, implemented in the open code that accompanies it~\cite{Hertault2026c}.
+\begin{itemize}
+\item \textbf{BAO}: DESI DR2~\cite{DESI2025}, the ratios $D_V/r_d$, $D_M/r_d$ and
+  $D_H/r_d$ at seven effective redshifts, with their full covariance.
+\item \textbf{Supernovae}: the Pantheon+ compilation~\cite{Brout2022} at $z>0.01$,
+  without the SH0ES Cepheid calibrators, with the absolute magnitude marginalised
+  analytically.
+\item \textbf{CMB}: Planck 2018 distance priors on the shift parameter $R$, the
+  acoustic multipole $\ell_A$ and $\omega_b$~\cite{Chen2019}, with $n_s$
+  marginalised.
+\end{itemize}
+The reference fits are $\Lambda$CDM, $\chi^2 = 1422.03$ ($h = 0.683$,
+$\omega_c = 0.1197$), and $w_0w_a$, $\chi^2 = 1413.50$ ($w_0 = -0.849\pm0.054$,
+$w_a = -0.56\pm0.20$), in agreement with the DESI DR2 analysis.
+
+\paragraph{Why distance priors suffice.} Compressed CMB likelihoods are reliable
+when a model changes only the late-time background and leaves pre-recombination
+physics and early perturbations untouched. Both hold for the dark clock as used
+here. Every potential fitted in this chapter has $V\lesssim\rho_{\rm crit,0}$, so
+$V/\rho_{\rm tot}\lesssim2\times10^{-9}$ at recombination; and before the energy
+exchange becomes active, the dust has zero sound speed and $\delta V = 0$, so its
+perturbations obey the CDM equations exactly. The CMB then constrains the model only
+through the acoustic scale and the distance to last scattering, which is what
+$(R,\ell_A,\omega_b)$ encode. The approximation would fail for an early-time
+potential; Chapter~\ref{ch:limits} treats that case with a full Boltzmann code.
+
+\paragraph{Integration.} The background is integrated in $\ln a$ with the exact
+solution of the exchange equation, $a^3\varepsilon = \mathcal{C} - \int a^3\dot V\,dt$
+(Chapter~\ref{ch:clock}). Checks: a constant potential gives $\chi^2 = 1422.01$, the
+$\Lambda$CDM value; the exact integral is reproduced to $2\times10^{-3}$ for a
+potential linear in $t$; the growth rate of $\Lambda$CDM is recovered to $1\%$.
+
+% -----------------------------------------------------------------------------
+\section{$\Lambda$CDM is contained}\label{sec:exp-lcdm}
+
+With $V = V_0$, the dark clock is $\Lambda$CDM exactly: the dust dilutes as $a^{-3}$
+with an amplitude set by the integration constant $\mathcal{C}$, and $V_0$ is the
+cosmological constant. The fit returns $\chi^2 = 1422.01$, indistinguishable from
+the $\Lambda$CDM reference. Whatever else the dark clock does, it starts from the
+best simple model of cosmology and loses nothing.
+
+% -----------------------------------------------------------------------------
+\section{The DESI signal as an energy exchange}\label{sec:exp-desi}
+
+\subsection{Reconstruction: a consistency check}
+
+Because $\varphi = t$, any expansion history can be realised by a suitable $V(t)$
+(Chapter~\ref{ch:clock}, consequence~4). Reproducing the best-fit $w_0w_a$ history,
+$\chi^2 = 1413.50$, is therefore true by construction, and it is \emph{not} by itself
+evidence for the dark clock. The non-trivial content of the reconstruction lies
+elsewhere: the dust density required stays \emph{positive} at all times, so the DESI
+expansion is realised by a single field with $w_\varphi>-1$, free of ghosts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_reconstruction_desi}
+\caption{The dark-clock reading of the DESI DR2 best fit. (a) The potential rises
+until $z\approx0.79$ by drawing energy from the dust, then decreases and returns it.
+(b) The dust density relative to standard CDM. (c) The $w_0w_a$ dark energy, taken
+alone, crosses $w=-1$; the total dark fluid of the dark clock stays above it.}
+\label{fig:exp-recon}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Potential and dust in the dark-clock reading of DESI DR2. The dust density
+stays positive everywhere (minimum $0.956\,\rho_c^{\rm std}$), so $w_\varphi>-1$ at
+all times.}
+\label{tab:exp-recon}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{cccc}
+\toprule
+$z$ & $V/\rho_{\rm crit,0}$ & $\varepsilon/\rho_c^{\rm std}$ & energy flow\\
+\midrule
+3    & 0.56 & 0.993 & dust $\to$ potential\\
+1    & 0.77 & 0.958 & dust $\to$ potential\\
+0.79 & 0.77 & 0.956 & reversal\\
+0.5  & 0.76 & 0.970 & potential $\to$ dust\\
+0.2  & 0.69 & 1.09  & potential $\to$ dust\\
+0    & 0.58 & 1.39  & potential $\to$ dust\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Reading the reconstruction}
+
+Figure~\ref{fig:exp-recon} and Table~\ref{tab:exp-recon} show the two regimes.
+Before $z\approx0.8$ the potential grows by drawing on the dust: an observer who
+assumes standard CDM sees a dark energy that grows, that is, a phantom
+($w_{\rm DE}<-1$, Eq.~\eqref{eq:wDE-apparent}). After $z\approx0.8$ the potential
+decreases and returns energy to the dust: the same observer sees a dark energy with
+$w_{\rm DE}>-1$. The apparent crossing of the phantom divide is a reversal of the
+energy flow inside one healthy field.
+
+This is a genuine advantage over the simplest alternative. A single quintessence
+field cannot cross $w=-1$ without a pathology; the dark clock never needs to,
+because no single component of it crosses. The physical reading was proposed for a
+unified dark fluid with vanishing sound speed~\cite{KouLewis2025,SilentDark2026}, and
+the reversal of the energy flow has been reconstructed from DESI
+DR2~\cite{LiZhang2025}. What the dark clock adds is an explicit Lagrangian
+realisation --- the mimetic action with a potential --- fitted directly to the data.
+
+\paragraph{The price.} The reconstructed potential has an amplitude of order the
+critical density today and a time scale of about $7$\,Gyr. These are exactly the
+scales of the coincidence problem. The dark clock reorganises the coincidence; it
+does not remove it.
+
+% -----------------------------------------------------------------------------
+\section{Potentials chosen in advance}\label{sec:exp-potentials}
+
+The genuine test is to fix the \emph{form} of the potential before looking at the
+data, and to ask how well each family fits. Table~\ref{tab:exp-pot} and
+Figure~\ref{fig:exp-pot} summarise the results.
+
+\begin{table}[t]
+\centering\small
+\caption{Fits of potential families to DESI DR2 + Pantheon+ + Planck distance
+priors.}
+\label{tab:exp-pot}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llcc}
+\toprule
+Potential & Added scale & $\Delta\chi^2$ vs $\Lambda$CDM & $w(z=0)$\\
+\midrule
+$V = 0$ & none & $+11\,433$ & no acceleration\\
+$V = \alpha/\varphi^2$ (scale-free) & none & $+7215$ ($\alpha\to0$) & --\\
+$V = m^2\varphi^2/2$ & $m\approx2.2H_0$ & $+986$, $\varepsilon<0$ & $-1.7$\\
+$V = V_0$ & $V_0\sim\rho_{\rm crit}$ & $0$ & $-1$\\
+$V = V_0(\varphi/t_0)^n$ & $V_0\sim\rho_{\rm crit}$ & $-0.1$ & $-0.99$\\
+$V = V_0 e^{-\varphi/\tau}$ & $V_0\sim\rho_{\rm crit}$, $\tau\approx9/H_0$ & $-1.0$ & $-0.97$\\
+$V = V_0[1+\cos(\varphi/f+\theta)]$ & $V_0\approx0.38\rho_{\rm crit}$, $f\approx0.39/H_0$ & $-6.7$ & --\\
+free reconstruction & free function & $-8.5$ & $-0.85$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figs/fig2_potentiels}
+\caption{$\Delta\chi^2$ of the dark-clock potential families relative to
+$\Lambda$CDM (symmetric logarithmic scale).}
+\label{fig:exp-pot}
+\end{figure}
+
+\paragraph{No potential, no acceleration.} Without a potential the dark clock is pure
+dust, and the universe decelerates; this is excluded by $\Delta\chi^2>10^4$. Some
+vacuum energy is needed, as in every model.
+
+\paragraph{The only scale-free potential is excluded.} $V = \alpha/\varphi^2$ is the
+only potential that introduces no new scale: since $\varphi = t$, it is
+$V\propto1/t^2\propto H^2$. It keeps $V/\rho_{\rm crit}$ constant at every epoch,
+which the data exclude ($\Delta\chi^2 = +7215$; the fit drives $\alpha\to0$). This is
+the dark-clock analogue of a vacuum energy that tracks the Hubble rate, and it fails
+for the same reason (Chapter~\ref{ch:limits}).
+
+\paragraph{The benchmark: an oscillating potential.} The axion-like potential
+\begin{equation}
+  \begin{gathered}
+  V(\varphi) = V_0\Big[1+\cos\Big(\frac{\varphi}{f}+\theta\Big)\Big],\\
+  V_0 = 0.38\,\rho_{\rm crit,0},\quad f = 0.39\,H_0^{-1},\quad \theta = -1.38,
+  \end{gathered}
+  \label{eq:cosine}
+\end{equation}
+captures most of the DESI preference: $\Delta\chi^2 = -6.7$, against $-8.5$ for the
+free reconstruction. It has two parameters beyond $\Lambda$CDM ($f$ and $\theta$; $V_0$
+replaces $\Lambda$), so $\Delta{\rm AIC} = -2.7$: a mild preference, comparable to that
+for $w_0w_a$ itself.
+
+\paragraph{A warning about over-fitting.} A narrow Gaussian bump in $V$ does even
+better, $\Delta\chi^2 = -13$ for a free width of about $30$\,Myr. A feature that sharp
+has no physical motivation and is almost certainly fitting noise. We do not use it.
+
+\begin{keyresult}
+Every potential that fits the data contains an amplitude of order $\rho_{\rm crit,0}$
+and a duration of order $t_0$. The dark clock \emph{unifies} dark matter and dark
+energy and gives a ghost-free reading of the DESI signal; it does not \emph{explain}
+the dark-energy scale.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Density and curvature}\label{sec:exp-density}
+
+The critical density today is $\rho_{\rm crit}\simeq8.8\times10^{-27}$\,kg\,m$^{-3}$,
+about five protons per cubic metre, of which $4.8\%$ are baryons. How the rest is
+split between dark matter and dark energy is a matter of convention: $26\%/70\%$ in
+$\Lambda$CDM and $37\%/58\%$ in the dark-clock reading of DESI --- for \emph{the same
+universe}, with the same $H(z)$. This is the dark degeneracy at the level of the
+background: gravity measures only the total.
+
+With free spatial curvature, the full DESI DR2 + CMB analysis finds
+$\Omega_k = 0.0023\pm0.0011$. The dark clock makes no prediction for curvature; it
+reappears in Chapter~\ref{ch:limits} as the only scale that could make a relation
+between the two integration constants testable.
+
+% -----------------------------------------------------------------------------
+\section{Summary}
+
+\begin{itemize}
+\item With a constant potential the dark clock is $\Lambda$CDM ($\chi^2 = 1422.01$).
+\item It can realise the DESI expansion with a single ghost-free field: the dust feeds
+  the potential until $z\approx0.8$ and is fed by it afterwards, and the total dark
+  fluid never crosses $w=-1$.
+\item Among potentials chosen in advance, a two-parameter oscillating potential
+  captures most of the DESI preference ($\Delta\chi^2 = -6.7$); the only scale-free
+  potential is excluded.
+\item The dark-energy scale is an input of the potential, not an output.
+\end{itemize}

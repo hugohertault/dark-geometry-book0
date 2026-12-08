@@ -1,0 +1,242 @@
+\documentclass[12pt]{article}
+% ============================================================
+%  FULL COVER — Dark Geometry, Book Zero (second version): One Field, Two Regimes
+%  158 pages, KDP colour interior (0.002347 in/page) => spine 0.3708"
+%  Total width = 0.125 + 6 + 0.3708 + 6 + 0.125 = 12.6208"
+%  Total height = 9 + 2*0.125 = 9.25"
+% ============================================================
+\usepackage[paperwidth=12.6208in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{mathpazo}
+\usepackage{xcolor}
+
+% Colors — warm background, dark blue + gold accents
+\definecolor{deepblue}{RGB}{13,27,42}
+\definecolor{midblue}{RGB}{26,58,107}
+\definecolor{gold}{RGB}{198,140,60}
+\definecolor{lightgold}{RGB}{210,155,75}
+\definecolor{dimgold}{RGB}{160,110,45}
+\definecolor{silver}{RGB}{100,95,88}
+\definecolor{lightsilver}{RGB}{150,142,132}
+\definecolor{bgwarm}{RGB}{255,241,228}
+\definecolor{faintblue}{RGB}{255,238,222}
+\definecolor{ruleblue}{RGB}{200,175,148}
+
+\pagestyle{empty}
+
+\begin{document}
+\noindent%
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+% ---- Dimensions (inches -> cm) ----
+\pgfmathsetmacro{\PW}{12.6208*2.54}
+\pgfmathsetmacro{\PH}{9.25*2.54}
+\pgfmathsetmacro{\spW}{0.3708*2.54}
+\pgfmathsetmacro{\pgW}{6*2.54}
+\pgfmathsetmacro{\bl}{0.125*2.54}
+
+% ---- Key coordinates ----
+\pgfmathsetmacro{\BCX}{\bl + \pgW/2}
+\pgfmathsetmacro{\SCX}{\bl + \pgW + \spW/2}
+\pgfmathsetmacro{\FCX}{\bl + \pgW + \spW + \pgW/2}
+\pgfmathsetmacro{\BL}{\bl + 1.3}
+\pgfmathsetmacro{\BR}{\bl + \pgW - 1.3}
+\pgfmathsetmacro{\FL}{\bl + \pgW + \spW + 1.3}
+\pgfmathsetmacro{\FR}{\bl + \pgW + \spW + \pgW - 1.3}
+
+% ==========================================================================
+% BACKGROUND — warm white
+% ==========================================================================
+\fill[bgwarm] (0,0) rectangle (\PW,\PH);
+
+% ==========================================================================
+% FRONT COVER
+% ==========================================================================
+
+% Top double rule
+\draw[deepblue, line width=1.4pt] (\FL,{0.925*\PH}) -- (\FR,{0.925*\PH});
+\draw[gold, line width=0.5pt]     (\FL,{0.918*\PH}) -- (\FR,{0.918*\PH});
+
+% Series tag
+\node[text=silver, font=\fontsize{8}{10}\selectfont\scshape\itshape]
+  at (\FCX, {0.895*\PH}) {The Dark Geometry Series};
+
+% ---- TITLE ----
+\node[text=deepblue, font=\fontsize{38}{44}\selectfont\bfseries,
+      text width=13cm, align=center]
+  at (\FCX, {0.80*\PH}) {\textsc{Dark Geometry}};
+
+% Subtitle line
+\draw[gold, line width=0.5pt] ({\FCX-3.8},{0.758*\PH}) -- ({\FCX+3.8},{0.758*\PH});
+\node[text=midblue, font=\fontsize{17}{20}\selectfont\itshape]
+  at (\FCX, {0.732*\PH}) {One Field, Two Regimes};
+\draw[gold, line width=0.5pt] ({\FCX-3.8},{0.705*\PH}) -- ({\FCX+3.8},{0.705*\PH});
+
+% Book Zero label
+\node[text=silver, font=\fontsize{9}{11}\selectfont\scshape]
+  at (\FCX, {0.680*\PH}) {Book Zero $\cdot$ The Dark Clock};
+
+% ---- Central equation ----
+\node[text=deepblue, font=\fontsize{22}{26}\selectfont]
+  at (\FCX, {0.575*\PH})
+  {$\displaystyle g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi = -1$};
+
+% Derivation chain
+\node[text=midblue, font=\fontsize{11}{14}\selectfont]
+  at (\FCX, {0.484*\PH})
+  {$\varphi = t \;\longrightarrow\; \text{a dust} \;+\; \text{a vacuum}
+    \;\longrightarrow\; \text{one field for the dark sector}$};
+
+% Thin rule
+\draw[ruleblue, line width=0.4pt]
+  ({\FCX-4.2},{0.435*\PH}) -- ({\FCX+4.2},{0.435*\PH});
+
+% Tagline
+\node[text=silver, font=\fontsize{9.5}{12}\selectfont\itshape,
+      text width=11cm, align=center]
+  at (\FCX, {0.390*\PH})
+  {The conformal mode of spacetime, released from Einstein's equations,\\[2pt]
+   becomes a cosmic clock that weighs as dark matter and dark energy};
+
+% Thin rule
+\draw[ruleblue, line width=0.4pt]
+  ({\FCX-4.2},{0.345*\PH}) -- ({\FCX+4.2},{0.345*\PH});
+
+% Key numbers
+\node[text=dimgold, font=\fontsize{8.5}{11}\selectfont\itshape,
+      text width=10.5cm, align=center]
+  at (\FCX, {0.285*\PH})
+  {$\Lambda$CDM contained exactly $\cdot$ DESI without a phantom $\cdot$ clusters $-3\%$\\[2pt]
+   every claim derived, tested, or marked for what it is};
+
+% ---- Author ----
+\draw[gold, line width=0.5pt]
+  ({\FCX-2.8},{0.195*\PH}) -- ({\FCX+2.8},{0.195*\PH});
+\node[text=deepblue, font=\fontsize{16}{19}\selectfont\bfseries]
+  at (\FCX, {0.148*\PH}) {Hugo Hertault};
+\node[text=silver, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\FCX, {0.113*\PH}) {Tahiti, French Polynesia};
+
+% Bottom double rule
+\draw[gold, line width=0.5pt]  (\FL,{0.068*\PH}) -- (\FR,{0.068*\PH});
+\draw[deepblue, line width=1.4pt] (\FL,{0.060*\PH}) -- (\FR,{0.060*\PH});
+
+% ==========================================================================
+% SPINE
+% ==========================================================================
+\pgfmathsetmacro{\SL}{\bl + \pgW}
+\pgfmathsetmacro{\SR}{\bl + \pgW + \spW}
+
+% Spine rules (inset from the fold lines)
+\draw[deepblue, line width=0.6pt] ({\SL+0.08},{0.04*\PH}) -- ({\SL+0.08},{0.96*\PH});
+\draw[deepblue, line width=0.6pt] ({\SR-0.08},{0.04*\PH}) -- ({\SR-0.08},{0.96*\PH});
+\draw[gold, line width=0.3pt]     ({\SL+0.13},{0.04*\PH}) -- ({\SL+0.13},{0.96*\PH});
+\draw[gold, line width=0.3pt]     ({\SR-0.13},{0.04*\PH}) -- ({\SR-0.13},{0.96*\PH});
+
+% Spine title
+\node[text=deepblue, font=\fontsize{11}{13}\selectfont\bfseries\scshape, rotate=90]
+  at (\SCX, {0.62*\PH}) {Dark Geometry};
+
+\node[text=midblue, font=\fontsize{8}{10}\selectfont\itshape, rotate=90]
+  at (\SCX, {0.33*\PH}) {One Field, Two Regimes};
+
+\node[text=silver, font=\fontsize{8}{10}\selectfont, rotate=90]
+  at (\SCX, {0.13*\PH}) {Hugo Hertault};
+
+% Book Zero on spine top
+\node[text=gold, font=\fontsize{11}{13}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.91*\PH}) {0};
+
+% ==========================================================================
+% BACK COVER
+% ==========================================================================
+
+% Top double rule
+\draw[deepblue, line width=1.4pt] (\BL,{0.925*\PH}) -- (\BR,{0.925*\PH});
+\draw[gold, line width=0.5pt]     (\BL,{0.918*\PH}) -- (\BR,{0.918*\PH});
+
+% Back title block
+\node[text=deepblue, font=\fontsize{13}{16}\selectfont\bfseries\scshape,
+      text width=11cm, align=center]
+  at (\BCX, {0.876*\PH}) {Dark Geometry: One Field, Two Regimes};
+
+\node[text=silver, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\BCX, {0.848*\PH}) {Book Zero $\cdot$ The Dark Clock};
+
+\draw[gold, line width=0.4pt] ({\BCX-3.5},{0.828*\PH}) -- ({\BCX+3.5},{0.828*\PH});
+
+% ---- Back cover text ----
+\node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
+      text width=11.8cm, align=justify]
+  at (\BCX, {0.745*\PH}) {%
+Ninety-five per cent of the universe is dark. We call one part dark matter,
+because it clusters, and the other dark energy, because it pushes. What if
+they were not two substances at all, but one piece of spacetime geometry
+that general relativity had always contained and never used?
+  };
+
+\node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
+      text width=11.8cm, align=justify]
+  at (\BCX, {0.612*\PH}) {%
+That piece is the conformal mode of the metric, the overall scale of space
+and time. Released from the trace of Einstein's equations, it becomes a
+field that ticks at exactly one second per second: \textbf{the dark clock}.
+Its constraint makes it a pressureless dust; its potential makes it a
+dark energy; and the energy they exchange explains the evolving dark energy
+seen by DESI without any phantom instability.
+  };
+
+\node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
+      text width=11.8cm, align=justify]
+  at (\BCX, {0.462*\PH}) {%
+This book builds the dark clock from first principles, confronts it with the
+expansion of the universe, the growth of structure and the abundance of
+galaxy clusters, follows it into galactic haloes, and states plainly what it
+cannot do: it does not explain the value of the cosmological constant, and it
+does not resolve the Hubble tension. Three primers make it accessible;
+every derivation is given in full, and every number can be reproduced with
+open code. Conjectures and numerical coincidences are marked as such.
+  };
+
+% Key results line
+\draw[ruleblue, line width=0.4pt]
+  ({\BCX-4.2},{0.360*\PH}) -- ({\BCX+4.2},{0.360*\PH});
+
+\node[text=midblue, font=\fontsize{8.5}{12}\selectfont,
+      text width=12cm, align=center]
+  at (\BCX, {0.318*\PH}) {%
+$\rho = \varepsilon + V,\ \ p = -V\ \ \cdot\ \
+\nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)\ \ \cdot\ \
+\gamma \lesssim 2\times10^{-10}$
+  };
+
+\draw[ruleblue, line width=0.4pt]
+  ({\BCX-4.2},{0.276*\PH}) -- ({\BCX+4.2},{0.276*\PH});
+
+\node[text=silver, font=\fontsize{7.5}{10.5}\selectfont\itshape,
+      text width=12cm, align=center]
+  at (\BCX, {0.228*\PH}) {%
+``A theory is worth something only if it can be broken.\\
+The dark clock can be broken in several places, and this book names them.''
+  };
+
+% Separator (left half only — right half reserved for barcode)
+\draw[ruleblue, line width=0.3pt]
+  ({\BL},{0.148*\PH}) -- ({\BCX-1.8},{0.148*\PH});
+
+\node[text=dimgold, font=\fontsize{7.5}{9}\selectfont\itshape, anchor=west]
+  at ({\BL}, {0.108*\PH}) {Book Zero of the Dark Geometry series $\cdot$ second version};
+
+\node[text=silver, font=\fontsize{7.5}{9}\selectfont\itshape, anchor=west]
+  at ({\BL}, {0.080*\PH}) {Hugo Hertault --- Tahiti, French Polynesia --- 2026};
+
+% Bottom double rule (left half only)
+\draw[gold, line width=0.5pt]
+  (\BL,{0.056*\PH}) -- ({\BCX-1.8},{0.056*\PH});
+\draw[deepblue, line width=1.4pt]
+  (\BL,{0.046*\PH}) -- ({\BCX-1.8},{0.046*\PH});
+
+\end{tikzpicture}
+\end{document}

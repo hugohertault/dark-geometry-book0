@@ -1,0 +1,103 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch05.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Clusters: the Distinctive Signature}\label{ch:clusters}
+
+\begin{flushright}\itshape
+``The energy arrives everywhere at once.\\
+The places that have already collapsed receive less of it.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Linear theory cannot tell the dark clock from a standard dynamical dark energy
+(Chapter~\ref{ch:growth}). Collapsed objects can. This chapter derives the one
+prediction of the dark clock that differs from an uncoupled dark energy with the same
+expansion history: massive galaxy clusters are about $3\%$ less abundant.
+
+% -----------------------------------------------------------------------------
+\section{The mechanism}\label{sec:clusters-mechanism}
+
+The local form of the exchange equation, $\nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)$,
+says that the potential gives energy to (or takes it from) the dust \emph{at the same
+rate per unit proper volume everywhere}, because $V$ depends only on the clock. A region
+that has contracted has less proper volume per unit of mass, and so receives less of
+the injected dust per unit of mass than the cosmic average. A proto-cluster that has
+already turned around and begun to collapse is precisely such a region.
+
+In the dark-clock reading of DESI, the dust density goes from $4\%$ below to $39\%$
+above standard CDM between $z\approx0.8$ and today (Table~\ref{tab:exp-recon}). An observer who
+assumes CDM attributes this to dark energy. The universe as a whole gains it as dust;
+clusters, already collapsed, gain almost none. Before $z\approx0.8$ the flow went the other way:
+the potential drained dust everywhere, at a time when proto-clusters were still large.
+Clusters therefore lose more than they later regain (Section~\ref{app:clusters}).
+
+% -----------------------------------------------------------------------------
+\section{Spherical collapse with injection}\label{sec:clusters-collapse}
+
+We follow a spherical shell of radius $r$ enclosing an initial mass $m_{\rm old}$ and
+an injected mass $m_{\rm inj}$, in units where densities are measured as
+$8\pi G\rho/3$ and $m = \rho r^3$:
+\begin{align}
+  \ddot r &= -\frac{m_{\rm old}+m_{\rm inj}}{2r^2} + V\,r - \rho_r\,r,\\
+  \dot m_{\rm inj} &= -\dot V\,r^3 .
+\end{align}
+The second equation is the local exchange law: the injected mass grows in proportion to
+the proper volume $r^3$. Integrating from the linear regime to collapse, for the
+dark-clock reading of DESI and for $w_0w_a$ with the same $H(z)$, gives three results.
+
+\begin{itemize}
+\item \textbf{Cluster masses} change by only $-0.5$ to $-1.4\%$: collapsed regions
+  capture almost none of the dust added since $z\approx0.8$.
+\item \textbf{The baryon fraction} of clusters stays primordial to within $1\%$, as
+  observed.
+\item \textbf{The counts} of massive clusters, computed with the Sheth--Tormen mass
+  function, are about $3\%$ \emph{lower} than for $w_0w_a$ at the same $H(z)$
+  (Figure~\ref{fig:clusters}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\linewidth]{figs/fig7_amas}
+\caption{Counts of clusters with $M>3\times10^{14}\,M_\odot/h$ relative to $\Lambda$CDM,
+for $w_0w_a$ and for the dark clock with the same expansion history.}
+\label{fig:clusters}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Robustness}\label{sec:clusters-robust}
+
+Two objections must be answered.
+
+\paragraph{Clusters are multi-stream.} Inside a halo the clock becomes multivalued
+(Chapter~\ref{ch:haloes}), so ``uniform injection per proper volume'' must be
+reconsidered. In a multi-stream completion each stream carries its own clock. The
+offset between the clocks of different streams is set by the gravitational potential
+and the velocity dispersion, $\Delta\varphi/t\sim|\Phi|/c^2 - v^2/2c^2$, which is
+$10^{-6}$ for galaxies and $10^{-5}$ for clusters. The exchange with $V(\varphi)$ then
+differs between streams by $\dot V\,\Delta\varphi$, a negligible amount. Uniform
+injection holds to this order.
+
+\paragraph{Spherical collapse is an approximation.} It is. The $3\%$ figure is the
+output of a semi-analytic calculation, and simulations that follow the injection inside
+haloes are needed to turn it into a calibrated prediction (Chapter~\ref{ch:limits},
+research directions).
+
+% -----------------------------------------------------------------------------
+\section{Observability}\label{sec:clusters-obs}
+
+A $3\%$ shift in the abundance of massive clusters is below the current uncertainty of
+cluster cosmology (about $\pm7\%$ for eROSITA~\cite{eROSITA2024}), but within reach of
+surveys that calibrate cluster masses at the per-cent level through weak lensing, such
+as Euclid and LSST. The test is clean in principle: fix $H(z)$ from BAO and supernovae,
+then compare the measured counts with those of an uncoupled dark energy with the same
+history.
+
+\begin{keyresult}
+\textbf{Prediction.} At fixed expansion history, the abundance of clusters with
+$M\gtrsim3\times10^{14}\,M_\odot/h$ is about $3\%$ lower in the dark clock than for an
+uncoupled dark energy. This is the one signature that separates the dark clock from a
+standard dynamical dark energy with current and near-future data.
+\end{keyresult}

@@ -1,0 +1,259 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: frontmatter.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter*{Author's Note}
+\addcontentsline{toc}{chapter}{Author's Note}
+\markboth{Author's Note}{Author's Note}
+
+\noindent
+This book defends one idea: that the dark sector of the universe --- the
+ninety-five percent of its energy that we cannot see --- may be described by a
+single degree of freedom of spacetime geometry, the conformal mode of the metric.
+It is the founding volume of the Dark Geometry series.
+
+\medskip
+\noindent
+The idea is old in spirit and precise in its modern form. In the \emph{mimetic}
+construction, the conformal factor of the metric becomes a field constrained to
+tick as a cosmic clock. This one mode then behaves as cold dark matter and as a
+dynamical dark energy at the same time, and the exchange of energy between the
+two reproduces the latest measurements of the cosmic expansion. I call it
+\textbf{the dark clock}.
+
+\medskip
+\noindent
+I have tried to write the book I would want to read as a sceptic. For every claim
+I have asked three questions: is it derived, is it tested, and does it survive the
+data? What passes is developed in full. What does not pass is either left out or,
+when the failure is instructive, reported as a negative result. Numerical
+agreements that no equation forces are flagged as coincidences, with the
+convention explained on the next page. Where a result belongs to others --- and
+the mimetic framework belongs, first of all, to Chamseddine and Mukhanov, and
+before them to Lim, Sawicki and Vikman --- I say so, and I say exactly what is
+new.
+
+\medskip
+\noindent
+A theory is worth something only if it can be broken. The dark clock can be
+broken in several places, and the last section of the Opening Essay names them.
+It also has limits that are already known: it does not explain the value of the
+cosmological constant, it does not resolve the Hubble tension, and inside
+galactic haloes it ceases to be a single-valued clock. These limits are stated
+plainly, not hidden in an appendix. A framework that is honest about where it
+stops is one that others can build on. Whether it survives is not mine to
+decide. It is the universe's.
+
+\vspace{1.5em}
+\begin{flushright}
+\itshape Hugo Hertault\\
+Papeete, Tahiti, 2026
+\end{flushright}
+
+\cleardoublepage
+
+% ---------- READING CONVENTIONS ----------
+\chapter*{How to Read the Claims in This Book}
+\addcontentsline{toc}{chapter}{How to Read the Claims in This Book}
+\markboth{Reading Conventions}{Reading Conventions}
+
+\noindent
+Every statement of substance in this book carries, explicitly or by default, one
+of three statuses.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}cp{0.78\textwidth}@{}}
+\toprule
+\textbf{Mark} & \textbf{Meaning}\\
+\midrule
+(none) & \textbf{Established.} Derived in the text from stated assumptions, and,
+where it concerns observations, checked against the data quoted.\\
+$^{\dag}$ & \textbf{Conjecture.} Physically motivated and consistent with what
+is known, but not derived. Stated because it may guide future work. Nothing
+established in this book depends on it.\\
+$^{\ast}$ & \textbf{Numerical coincidence.} A numerical agreement that no
+equation in this book forces. It is reported for the reader's interest, and
+because coincidences are sometimes the first sign of a law --- but more often
+they are not. It carries no evidential weight.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Two examples fix the idea. ``The Lagrange multiplier of the mimetic constraint
+behaves as pressureless dust'' is established: it follows in three lines from the
+action, and Chapter~2 derives it. ``The ratio $\cos^{2}(\arcsin 1/\sqrt{3}) = 2/3$
+is close to the measured dark-energy fraction $0.685$''$^{\ast}$ is a numerical
+coincidence --- and, at the precision of current data, not even a good one.
+
+\medskip
+\noindent
+Numbers quoted from fits refer, unless stated otherwise, to the combination of
+DESI DR2 baryon acoustic oscillations, the Pantheon+ supernova compilation, and
+Planck 2018 distance priors, analysed with the open code that accompanies this
+book (Appendix~\ref{app:methods}).
+
+\cleardoublepage
+
+% ---------- OPENING ESSAY ----------
+\chapter*{Opening Essay: One Field, Two Regimes}
+\addcontentsline{toc}{chapter}{Opening Essay: One Field, Two Regimes}
+\markboth{Opening Essay}{Opening Essay}
+
+\begin{flushright}\itshape
+``The dark sector may not be two substances,\\
+but one clock and the energy it keeps.''
+\end{flushright}
+
+\bigskip
+
+\section*{The claim}
+
+About ninety-five percent of the energy in the universe is invisible to us. We
+call one part of it dark matter, because it clusters and pulls; the other dark
+energy, because it is smooth and pushes. The standard cosmological model,
+$\Lambda$CDM, describes both with remarkable economy --- a cold, collisionless
+substance and a cosmological constant --- but it says nothing about what either
+of them is, and it treats them as unrelated.
+
+The claim of this book is deliberately narrow: \textbf{a single degree of freedom of spacetime geometry can play both
+roles at once.} That degree of freedom is the conformal mode of the metric --- the
+overall scale of lengths and times at each point --- once it is promoted from a
+gauge redundancy to a constrained field.
+
+\section*{The dark clock}
+
+The construction is due to Chamseddine and Mukhanov~\cite{CM2013}. One writes the
+physical metric as a conformal rescaling of an auxiliary metric $\tilde g_{\mu\nu}$,
+\[
+  g_{\mu\nu} \;=\; -\big(\tilde g^{\alpha\beta}\,\partial_\alpha\varphi\,
+  \partial_\beta\varphi\big)\,\tilde g_{\mu\nu},
+\]
+so that the conformal factor is carried entirely by a scalar $\varphi$. The
+physical metric then automatically satisfies
+\[
+  g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi \;=\; -1 .
+\]
+This constraint says that $\varphi$ advances at exactly one second per second along
+the worldlines orthogonal to its level surfaces. In a homogeneous universe,
+$\varphi = t$: the conformal mode \emph{is} cosmic time. This is the clock.
+
+Two consequences follow, both established in Chapter~2. The Lagrange multiplier
+that enforces the constraint carries an energy density that dilutes as $a^{-3}$
+and exerts no pressure --- it is, to every cosmological test, cold dark matter.
+And any potential $V(\varphi)$ written for the clock is a potential written in
+time: it acts as a dark energy whose history is set by the shape of $V$. The two
+are not independent. When $V$ changes with time, energy flows between the
+potential and the dust, and the total dark fluid can mimic an equation of state
+below $w=-1$ without any phantom instability, because no single component ever
+crosses it.
+
+\section*{What it achieves}
+
+Confronted with DESI DR2, Pantheon+ and Planck, the dark clock does three things
+(Chapters~3--5).
+\begin{itemize}
+\item With a constant potential it is $\Lambda$CDM exactly ($\chi^{2} = 1422.01$):
+  nothing is lost.
+\item It can reproduce the dynamical dark energy preferred by DESI with a single,
+  ghost-free field, the potential drawing energy from the dust until
+  $z \approx 0.8$ and returning it afterwards, and the total dark fluid never
+  crossing $w=-1$. Since any expansion history can be realised by some potential,
+  the genuine test is a potential with few parameters: a two-parameter
+  oscillating potential captures most of the DESI preference
+  ($\Delta\chi^{2} = -6.7$, against $-8.5$ for a free $w_{0}w_{a}$ fit).
+\item It passes the growth and lensing tests (agreeing with $w_{0}w_{a}$ to 1--2\%)
+  and makes one new prediction at the level of current surveys: massive cluster
+  counts about 3\% below those of $w_{0}w_{a}$ at fixed expansion history, within
+  reach of Euclid and LSST.
+\end{itemize}
+
+\section*{What it does not do}
+
+Three limits are known, and each has its own chapter.
+\begin{itemize}
+\item \textbf{The value of $\Lambda$.} The potential contains the cosmological
+  constant; it does not explain it. Every attempt explored for this book ---
+  global constraints linking $\Lambda$ to the mimetic dust, everpresent-$\Lambda$
+  models from causal sets, curvature invariants, quantum-cosmological
+  measures --- either fails against the data or reduces to a tautology. These
+  negative results are reported, because they close doors that others might
+  otherwise spend years opening.
+\item \textbf{The Hubble tension.} The dark clock does not resolve it: late- and
+  early-time modifications of the potential give $H_{0} \lesssim 69$\,km/s/Mpc. A
+  non-minimal coupling $F(\varphi)R$ reduces the tension to about $2.6\sigma$, at the
+  price of a new function.
+\item \textbf{Inside haloes.} A clock that is single-valued in the smooth universe
+  becomes multivalued where dark matter streams cross --- at the splashback radius
+  of haloes. There the dark clock is an effective description of cold dark matter,
+  not a microscopic one. Higher-derivative regularisations exist; the data
+  bound the simplest of them to $\gamma \lesssim 1$--$2\times 10^{-10}$.
+\end{itemize}
+
+\section*{Ideas held at arm's length}
+
+Two further ideas run through the book, and both are marked for what they are.
+\begin{itemize}
+\item That the conformal mode is fixed, at the scale of the cosmic horizon, by the
+  entanglement of causal diamonds is a conjecture$^{\dag}$ (Chapter~10). In its
+  careful form it gives $e^{2\sigma} = I$, where $I$ is the entanglement saturation
+  of a diamond, and for the Hubble diamond $I = (1-3w_{\rm tot})/10$. Its naive
+  pointwise form, $e^{4\sigma} = \Sent/\Sbek$, fails for reasons the chapter
+  explains. If $I$ obeys a second law, the thawing of dark energy suggested by DESI
+  must stop now: a sharp prediction from an idea that remains a conjecture.
+\item Simple numbers built from the dimension of space, such as
+  $\cos^{2}(\arcsin 1/\sqrt{3}) = 2/3$, appear close to some measured quantities.
+  Where they do, they are reported as numerical coincidences$^{\ast}$, and where
+  the data have moved away from them --- the dark-energy fraction $0.685 \pm 0.007$
+  is not $2/3$ --- this is said.
+\end{itemize}
+
+\section*{What would break it}
+
+The dark clock is a falsifiable description, and it is worth naming in advance
+the observations that would end it.
+\begin{itemize}
+\item \textbf{Dark energy turns out to be a cosmological constant} with
+  increasing precision. The dark clock survives --- it contains $\Lambda$CDM --- but
+  its main achievement, a natural account of the DESI signal, would evaporate.
+\item \textbf{Cluster counts} from Euclid or LSST, at fixed expansion history,
+  differ from the predicted $\approx 3\%$ deficit relative to $w_{0}w_{a}$.
+\item \textbf{Dark matter has a sound speed} above the bound
+  $c_{s} \lesssim 3$\,km/s of the regularised clock, or measurable
+  self-interactions, which the clock's dust cannot have.
+\item \textbf{A dark-matter particle is detected} in the laboratory with the
+  abundance needed to make up the cosmological dark matter. The dark clock would
+  then be, at best, a description of the remaining dark energy.
+\item \textbf{The total equation of state rises} at late times. This would not
+  touch the dark clock itself, but it would falsify the second law$^{\dag}$ of
+  Chapter~10.
+\end{itemize}
+
+\section*{How to read this book}
+
+The book reads as a single argument. Three primers come first, for readers who want
+the background: general relativity and the expanding universe (Primer~P1), constraints,
+Lagrange multipliers and clock fields (Primer~P2), and how cosmological data are read
+(Primer~P3). Readers who know this material can start at Chapter~1.
+Chapter~1 states the problem. Chapters~2--5 build the dark clock and confront it
+with the expansion history, structure growth and clusters. Chapters~6--8 follow it
+into haloes and state its limits. Chapter~9 collects the negative results on the
+value of $\Lambda$ and on the Hubble tension. Chapter~10 returns to the
+informational and holographic ideas behind the programme, marked for what they
+are. The closing chapter, \emph{The Vision}, asks what it would mean for time
+itself to be the dark sector, and it is the only place in the book where
+imagination is allowed to run ahead of the equations.
+
+Most chapters end with a section called \emph{The calculations}, which gives the
+derivations line by line and can be skipped on a first reading. A single appendix
+describes the data, the likelihood and the code needed to reproduce every number.
+Each identity marked ``checked'' has
+been verified with computer algebra.
+
+\vspace{1em}
+\begin{flushright}
+\itshape Hugo Hertault\\
+Papeete, Tahiti, 2026
+\end{flushright}

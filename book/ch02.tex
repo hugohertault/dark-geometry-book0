@@ -1,0 +1,464 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch02.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{The Dark Clock}\label{ch:clock}
+
+\begin{flushright}\itshape
+``Release one equation of general relativity,\\
+and a dust and a vacuum appear in its place.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+This chapter builds the dark clock from the conformal mode of the metric and
+derives everything that follows from its action: the clock itself, its dark
+matter, its dark energy, the exchange of energy between them, and the behaviour
+of its perturbations. The construction is not ours: it is the mimetic gravity of
+Chamseddine and Mukhanov~\cite{CM2013}, anticipated as ``dust of dark energy'' by
+Lim, Sawicki and Vikman~\cite{LSV2010}. What this chapter adds is a reading of it
+--- the dark clock as the conformal mode released from the trace equation --- and
+the specific consequences used in the rest of the book. Section~\ref{sec:clock-new}
+states precisely what is new.
+
+% -----------------------------------------------------------------------------
+\section{The conformal mode in general relativity}\label{sec:conformal-mode}
+
+\subsection{What the conformal mode carries}
+
+Any metric can be written as a conformal factor times a metric with the same
+light cones,
+\begin{equation}
+  g_{\mu\nu}(x) = \Omega^2(x)\,\hat g_{\mu\nu}(x).
+  \label{eq:conf-split}
+\end{equation}
+The decomposition is not unique until one fixes how much of the scale is carried
+by $\hat g$; a common choice is $\det\hat g = -1$, so that the whole spacetime
+volume is carried by the conformal factor, $\sqrt{-g} = \Omega^4$. Null curves and
+angles depend on $\hat g$ only. Proper times, lengths and volumes depend on
+$\Omega$. In this sense the conformal mode is the \emph{scale} of spacetime at each
+point, while $\hat g$ is its \emph{shape}.
+
+\subsection{Its kinetic term has the wrong sign}
+
+Consider the simplest case, a conformally flat metric $g_{\mu\nu} = \Omega^2\eta_{\mu\nu}$
+in four dimensions. A direct computation of the Christoffel symbols gives the
+exact identity
+\begin{equation}
+  \sqrt{-g}\,R = -6\,\Omega\,\Box_\eta\Omega ,
+  \label{eq:R-conf}
+\end{equation}
+where $\Box_\eta = \eta^{\mu\nu}\partial_\mu\partial_\nu$. Inserting this into the
+Einstein--Hilbert action and integrating by parts,
+\begin{equation}
+  \begin{split}
+  S_{\rm EH} &= \frac{1}{2}\int d^4x\,\sqrt{-g}\,R
+  = \int d^4x\;3\,\eta^{\mu\nu}\partial_\mu\Omega\,\partial_\nu\Omega\\
+  &= \int d^4x\,\Big(-3\dot\Omega^2 + 3(\nabla\Omega)^2\Big).
+  \end{split}
+  \label{eq:EH-conf}
+\end{equation}
+An ordinary scalar field $\chi$ has $\mathcal{L} = -\tfrac12\eta^{\mu\nu}
+\partial_\mu\chi\partial_\nu\chi = +\tfrac12\dot\chi^2 - \tfrac12(\nabla\chi)^2$.
+With $\chi = \sqrt6\,\Omega$, the conformal mode has exactly the opposite sign: its
+kinetic energy is negative. This is the \emph{conformal-factor problem}, first
+met in the Euclidean path integral for gravity~\cite{GHP1978}. Note that
+\eqref{eq:EH-conf} is exact in $\Omega$; if one writes $\Omega = e^{\sigma}$, the
+kinetic term becomes $-3e^{2\sigma}\dot\sigma^2+\dots$, and the familiar form
+$-3(\partial\sigma)^2$ holds only near $\sigma = 0$.
+
+A field with negative kinetic energy would be a disaster if it propagated: it
+could radiate without limit, and the vacuum would be unstable. General relativity
+avoids this because the conformal mode does not propagate at all.
+
+\subsection{It is fixed by the trace}
+
+Einstein's equations, $G_{\mu\nu} = T_{\mu\nu}$, have a trace,
+\begin{equation}
+  -R = T \equiv g^{\mu\nu}T_{\mu\nu}.
+  \label{eq:trace}
+\end{equation}
+For $g = \Omega^2\eta$, \eqref{eq:R-conf} gives $R = -6\,\Omega^{-3}\Box_\eta\Omega$,
+so the trace equation reads $6\,\Box_\eta\Omega = \Omega^3\,T$. This is not a wave
+equation for a free mode; it is a constraint that fixes $\Omega$ in terms of the
+matter present. The conformal mode is \emph{slaved to the trace}. This leads to the
+observation that organises the whole chapter.
+
+\begin{keyresult}
+\textbf{Releasing the conformal mode releases the trace.} Any construction that
+removes the conformal mode from the list of ordinary dynamical variables removes
+the trace equation \eqref{eq:trace}, and the Bianchi identity puts back in its place
+an \emph{integration constant} (if the mode is released globally) or an
+\emph{integration function} (if it is released locally).
+\end{keyresult}
+
+\noindent
+The two cases are worked out in the next two sections. The first gives a
+cosmological constant. The second gives a dust.
+
+% -----------------------------------------------------------------------------
+\section{Global release: unimodular gravity and $\Lambda$}\label{sec:unimodular}
+
+Suppose the spacetime volume element is fixed once and for all, $\sqrt{-g} = 1$,
+as in unimodular gravity~\cite{HT1989,Unruh1989}. The variations of the metric
+are then restricted to those that preserve the volume, and the action yields only
+the traceless part of Einstein's equations:
+\begin{equation}
+  R_{\mu\nu} - \tfrac14 R\,g_{\mu\nu} = T_{\mu\nu} - \tfrac14 T\,g_{\mu\nu}.
+  \label{eq:traceless}
+\end{equation}
+Take the divergence of both sides. The contracted Bianchi identity gives
+$\nabla^\mu R_{\mu\nu} = \tfrac12\partial_\nu R$, and matter is conserved,
+$\nabla^\mu T_{\mu\nu} = 0$. Hence
+\begin{equation}
+  \tfrac12\partial_\nu R - \tfrac14\partial_\nu R = -\tfrac14\partial_\nu T
+  \quad\Longrightarrow\quad
+  \partial_\nu\,(R + T) = 0 .
+\end{equation}
+So $R + T = 4\Lambda$ with $\Lambda$ a constant of integration, and
+\eqref{eq:traceless} becomes
+\begin{equation}
+  G_{\mu\nu} + \Lambda\,g_{\mu\nu} = T_{\mu\nu}.
+\end{equation}
+Einstein's equations return, with a cosmological constant that is not a parameter
+of the action but a \emph{constant of integration}: a property of the solution, set
+by initial conditions. Releasing the conformal mode globally has produced a dark
+energy --- but not its value.
+
+% -----------------------------------------------------------------------------
+\section{Local release: the mimetic construction}\label{sec:mimetic}
+
+\subsection{The mimetic metric}
+
+Instead of fixing the conformal mode, Chamseddine and Mukhanov~\cite{CM2013} make it
+a function of a scalar field. Write the physical metric $g_{\mu\nu}$ in terms of an
+auxiliary metric $\tilde g_{\mu\nu}$ and a scalar $\varphi$:
+\begin{equation}
+  g_{\mu\nu} = -\big(\tilde g^{\alpha\beta}\,\partial_\alpha\varphi\,
+  \partial_\beta\varphi\big)\,\tilde g_{\mu\nu}.
+  \label{eq:mimetic}
+\end{equation}
+Three properties follow at once.
+
+\begin{enumerate}
+\item[(i)] \textbf{The clock condition is an identity.} The inverse metric is
+  $g^{\mu\nu} = -(\tilde g^{\alpha\beta}\partial_\alpha\varphi\partial_\beta\varphi)^{-1}
+  \tilde g^{\mu\nu}$, so
+  \begin{equation}
+    g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi = -1
+    \label{eq:clock-condition}
+  \end{equation}
+  holds for every $\tilde g$ and every $\varphi$.
+\item[(ii)] \textbf{The conformal mode of $g$ is carried by $\varphi$.} Under
+  $\tilde g_{\mu\nu}\to\omega^2(x)\tilde g_{\mu\nu}$ the bracket in \eqref{eq:mimetic}
+  scales as $\omega^{-2}$, so $g_{\mu\nu}$ is unchanged. The conformal factor of the
+  auxiliary metric is pure gauge; the conformal factor of the physical metric is
+  determined entirely by the gradient of $\varphi$.
+\item[(iii)] \textbf{The flow is geodesic.} Define $u_\mu \equiv -\partial_\mu\varphi$.
+  By \eqref{eq:clock-condition}, $u^\mu u_\mu = -1$: $u^\mu$ is a unit timelike vector
+  field. It is geodesic and irrotational,
+  \begin{equation}
+    \begin{split}
+    u^\nu\nabla_\nu u_\mu &= -u^\nu\nabla_\nu\nabla_\mu\varphi
+    = -u^\nu\nabla_\mu\nabla_\nu\varphi\\
+    &= u^\nu\nabla_\mu u_\nu
+    = \tfrac12\,\partial_\mu(u^\nu u_\nu) = 0 .
+    \end{split}
+  \end{equation}
+\end{enumerate}
+
+\noindent
+Property (i) says what the field \emph{is}. Along the integral curves of $u^\mu$,
+$d\varphi/d\tau = u^\mu\partial_\mu\varphi = 1$: the field advances by exactly one
+unit of proper time per unit of proper time. In a homogeneous universe the
+integral curves are the comoving observers and $\varphi = t$, cosmic time. The
+conformal mode has become a clock.
+
+The transformation \eqref{eq:mimetic} is a disformal transformation that cannot be
+inverted (one cannot recover $\tilde g$ from $g$), and it is precisely this
+non-invertibility that adds a degree of freedom to general relativity~\cite{DeruelleRua2014}.
+
+\subsection{The action}
+
+An equivalent and more convenient formulation imposes \eqref{eq:clock-condition}
+with a Lagrange multiplier $\lambda$~\cite{Golovnev2014,Barvinsky2014}, and adds a
+potential for the clock~\cite{CMV2014}:
+\begin{equation}
+  S = \int d^4x\,\sqrt{-g}\,\Big[\frac{R}{2}
+  + \lambda\big(g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi + 1\big)
+  - V(\varphi)\Big] + S_{\rm m}[g,\psi].
+  \label{eq:action}
+\end{equation}
+Ordinary matter, collectively $\psi$, couples to $g_{\mu\nu}$ only. There is no
+direct coupling between $\varphi$ and matter, and hence no fifth force.
+
+\subsection{Field equations}
+
+\paragraph{Variation with respect to $\lambda$} returns the clock condition
+\eqref{eq:clock-condition}.
+
+\paragraph{Variation with respect to $g^{\mu\nu}$.} The energy--momentum tensor of
+the clock sector, $T^{(\varphi)}_{\mu\nu} = -2\,\partial\mathcal{L}_\varphi/\partial
+g^{\mu\nu} + g_{\mu\nu}\mathcal{L}_\varphi$ with
+$\mathcal{L}_\varphi = \lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1) - V$,
+is, on the constraint surface where the bracket vanishes,
+\begin{equation}
+  T^{(\varphi)}_{\mu\nu} = -2\lambda\,\partial_\mu\varphi\,\partial_\nu\varphi
+  - V\,g_{\mu\nu}
+  = \varepsilon\,u_\mu u_\nu - V\,g_{\mu\nu},
+  \qquad \varepsilon \equiv -2\lambda .
+  \label{eq:Tphi}
+\end{equation}
+Einstein's equations become
+\begin{equation}
+  G_{\mu\nu} = T^{(\rm m)}_{\mu\nu} + \varepsilon\,u_\mu u_\nu - V(\varphi)\,g_{\mu\nu}.
+  \label{eq:einstein-mimetic}
+\end{equation}
+The first new term is the energy--momentum tensor of a pressureless fluid of
+density $\varepsilon$ moving with four-velocity $u^\mu$. The second is a vacuum
+energy $V$.
+
+\paragraph{The multiplier is the released trace.} Taking the trace of
+\eqref{eq:einstein-mimetic} and using $u^\mu u_\mu = -1$,
+\begin{equation}
+  \varepsilon = R + T^{(\rm m)} - 4V .
+\end{equation}
+In general relativity the combination $R + T$ is forced to vanish (or to equal
+$4\Lambda$). Here it is free, and its value is the density of the dust. The mimetic
+dark matter is exactly \emph{what the trace equation no longer enforces}.
+
+\paragraph{Variation with respect to $\varphi$.} The Euler--Lagrange equation is
+$\nabla_\mu(2\lambda\,\partial^\mu\varphi) = -V'(\varphi)$. Since
+$2\lambda\,\partial^\mu\varphi = \varepsilon\,u^\mu$,
+\begin{equation}
+  \nabla_\mu\big(\varepsilon\,u^\mu\big) = -V'(\varphi).
+  \label{eq:exchange-cov}
+\end{equation}
+This is the continuity equation of the dust, with a source. When $V$ is constant
+the dust is conserved and follows geodesics: it is cold dark matter. When $V$
+changes along the flow, energy passes between the potential and the dust.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
+  title={\bfseries The dark clock in one box}]
+\textbf{Action} ($8\pi G = 1$, signature $-+++$):
+\[
+  S = \int d^4x\sqrt{-g}\Big[\tfrac{R}{2}
+  + \lambda\big(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi + 1\big)
+  - V(\varphi)\Big] + S_{\rm m}[g,\psi].
+\]
+\textbf{Field equations} ($u_\mu = -\partial_\mu\varphi$, $\varepsilon = -2\lambda$):
+\begin{align*}
+  &g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1
+  && \text{the clock: $\varphi$ is proper time,}\\
+  &G_{\mu\nu} = T^{(\rm m)}_{\mu\nu} + \varepsilon\,u_\mu u_\nu - V g_{\mu\nu}
+  && \text{dust plus vacuum,}\\
+  &\nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)
+  && \text{energy exchange.}
+\end{align*}
+\textbf{As a fluid:} $\rho_\varphi = \varepsilon + V$, $\;p_\varphi = -V$,
+$\;w_\varphi = -V/(\varepsilon+V)$; the flow is geodesic and irrotational.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{The dark clock in cosmology}\label{sec:clock-flrw}
+
+\subsection{Background equations}
+
+In a flat Friedmann--Lema\^itre--Robertson--Walker (FLRW) universe,
+$ds^2 = -N^2dt^2 + a^2 d\vec x^{\,2}$, varying \eqref{eq:action} with respect to
+$\lambda$, $N$, $\varphi$ and $a$ gives
+\begin{align}
+  \delta\lambda:&\quad \dot\varphi^2 = N^2
+  \;\Rightarrow\; \varphi = t \quad (N = 1),\label{eq:flrw-clock}\\
+  \delta N:&\quad 3H^2 = \varepsilon + V + \rho_{\rm m},\label{eq:flrw-friedmann}\\
+  \delta\varphi:&\quad \dot\varepsilon + 3H\varepsilon = -\dot V,\label{eq:flrw-exchange}\\
+  \delta a:&\quad 2\frac{\ddot a}{a} + H^2 = V - p_{\rm m}.\label{eq:flrw-accel}
+\end{align}
+Differentiating \eqref{eq:flrw-friedmann} and using \eqref{eq:flrw-exchange}
+reproduces \eqref{eq:flrw-accel}: the system is consistent. Because $\varphi = t$,
+a potential $V(\varphi)$ is simply a function of cosmic time, and $V' = \dot V$.
+The exchange equation integrates exactly:
+\begin{equation}
+  a^3\,\varepsilon(t) = \mathcal{C} - \int^t a^3\,\dot V\,dt' .
+  \label{eq:exact}
+\end{equation}
+
+\subsection{Four immediate consequences}
+
+\paragraph{1. $\Lambda$CDM is contained exactly.} If $V = V_0$ is constant,
+\eqref{eq:exact} gives $\varepsilon = \mathcal{C}a^{-3}$: a cold dark matter whose
+abundance is set by the integration constant $\mathcal{C}$, plus a cosmological
+constant $V_0$. The dark clock is never worse than $\Lambda$CDM.
+
+\paragraph{2. One field, two regimes, exchanging energy.} When $V$ grows, the
+dust gives energy to the potential; when $V$ decreases, the dust receives it. The
+dark matter and the dark energy are not two substances but two components of one
+field's energy--momentum tensor, $\varepsilon\,u_\mu u_\nu$ and $-Vg_{\mu\nu}$,
+connected by \eqref{eq:flrw-exchange}.
+
+\paragraph{3. No phantom, yet an apparent phantom crossing.} If $\varepsilon\ge0$
+and $V\ge0$, the total dark fluid has $-1\le w_\varphi\le0$: it never crosses the
+phantom divide, and it contains no field with negative kinetic energy. Yet an
+observer who assumes that dark matter is standard CDM, $\rho_c = \mathcal{C}'a^{-3}$,
+and attributes the rest to dark energy, $\rho_{\rm DE}\equiv\varepsilon+V-\rho_c$,
+infers from $\dot\rho_\varphi = -3H\varepsilon$ the equation of state
+\begin{equation}
+  w_{\rm DE} = -1 + \frac{\varepsilon - \rho_c}{\rho_{\rm DE}} .
+  \label{eq:wDE-apparent}
+\end{equation}
+Whenever the dust has given energy to the potential ($\varepsilon < \rho_c$), the
+inferred dark energy looks phantom ($w_{\rm DE} < -1$); when the flow reverses
+($\varepsilon > \rho_c$), it looks like quintessence. An apparent crossing of
+$w = -1$ is therefore simply a reversal of the energy flow inside a single,
+healthy field. This is the physical reading of the DESI signal that the dark clock
+offers (Chapter~3).
+
+\paragraph{4. Any expansion history can be realised.} For any history
+$(\rho_c, \rho_{\rm DE}, w)$, the choice
+\begin{equation}
+  V = -w\,\rho_{\rm DE},\qquad \varepsilon = \rho_c + (1+w)\,\rho_{\rm DE}
+\end{equation}
+gives $\varepsilon + V = \rho_c + \rho_{\rm DE}$ and $p_\varphi = w\rho_{\rm DE}$, and
+it satisfies \eqref{eq:flrw-exchange} identically. This is both a strength and a
+warning. The dark clock can reproduce any measured $H(z)$ --- so reproducing one is,
+by itself, no evidence for it. It becomes predictive only once $V$ is fixed by a
+principle, or restricted to a family with few parameters. Chapter~3 does the
+latter; the search for the former is the subject of Chapters~9 and~10.
+
+% -----------------------------------------------------------------------------
+\section{Perturbations: a dust without sound}\label{sec:clock-perturbations}
+
+Work in the gauge where $\varphi = t$ everywhere ($\delta\varphi = 0$). This is the
+synchronous gauge comoving with the dust. Because $V$ depends on $\varphi$ only,
+$\delta V = 0$: the dark-energy part of the clock is \emph{exactly homogeneous} on
+these slices. Linearising the local conservation law
+$\dot\varepsilon + \theta\varepsilon = -\dot V$ and the Raychaudhuri equation around
+the background expansion $\theta = 3H$ gives, for the dust contrast $\delta_c$, the
+baryon contrast $\delta_b$ and the perturbed expansion $\delta\theta$,
+\begin{align}
+  \dot\delta_c &= -\delta\theta + \Gamma\,\delta_c,
+  \qquad \Gamma \equiv \dot V/\bar\varepsilon,\\
+  \dot\delta_b &= -\delta\theta,\\
+  \dot{\delta\theta} + 2H\,\delta\theta &= -\tfrac12\big(\bar\varepsilon\,\delta_c
+  + \bar\rho_b\,\delta_b\big).
+\end{align}
+Three facts follow.
+\begin{itemize}
+\item The clock perturbations have \emph{zero sound speed}: there is no pressure
+  gradient term, and the dust clusters on all scales exactly like CDM. There is no
+  Jeans scale and no scale-dependent modification of gravity.
+\item The absolute density perturbation obeys
+  $\frac{d}{dt}\big(a^3\bar\varepsilon\,\delta_c\big) = -a^3\bar\varepsilon\,\delta\theta$,
+  from which $\dot V$ has dropped out. The energy exchange affects clustering only
+  through the background density $\bar\varepsilon$. This is the linear form of the
+  \emph{dark degeneracy}~\cite{Kunz2009}: gravity responds only to the total dark
+  energy--momentum tensor, not to how it is split.
+\item Gravitational waves are untouched: the minimal dark clock does not modify
+  the tensor sector, and gravitational waves travel at the speed of light, in
+  agreement with GW170817~\cite{Langlois2018,Casalino2018}.
+\end{itemize}
+
+\noindent
+Around a cosmological background the clock thus carries exactly one scalar degree
+of freedom, and it is that of a pressureless dust. It has no wave-like
+excitations, no quanta to produce or detect, and no direct coupling to matter.
+
+% -----------------------------------------------------------------------------
+\section{What the dark clock is, and where it stops}\label{sec:clock-identity}
+
+We can now say precisely what kind of object the dark clock is.
+
+\begin{enumerate}
+\item \textbf{A clock, not a particle.} The constraint fixes $\varphi$ to be the
+  proper time along a geodesic congruence. There are no quanta, no collider signal
+  and no direct-detection signal.
+\item \textbf{Its dark matter is the released trace.} The dust density $\varepsilon$
+  is the part of the trace of Einstein's equations that the conformal mode no longer
+  enforces. It follows geodesics, has no pressure and no collisions, and therefore
+  passes every large-scale test that cold dark matter passes: the CMB, the matter
+  power spectrum, lensing, the Bullet Cluster.
+\item \textbf{Its dark energy is a vacuum that depends on proper time.} $V(\varphi)
+  = V(t)$ is homogeneous by construction.
+\item \textbf{Global and local release are two faces of one mechanism.} Releasing
+  the conformal mode globally gives an integration constant, $\Lambda$; releasing it
+  locally gives an integration function, the dust. The link between mimetic and
+  unimodular gravity is established in the literature~\cite{NOO2016,JV2018,HJV2020},
+  including a construction in which a single conformal factor produces
+  both~\cite{JSVY2023}.
+\item \textbf{Its domain of validity.} ``$\varphi$ is cosmic time'' holds wherever
+  the geodesic flow $u^\mu$ is single-valued. When dust streams cross --- in the
+  collapse of every halo --- the flow develops caustics and the clock becomes
+  multivalued~\cite{CapelaRamazanov2015}. Chapter~6 shows that this happens at the
+  splashback radius. The dark clock is therefore an \emph{effective description of
+  cold dark matter outside haloes}. Inside them it is, at best, ordinary
+  multi-stream CDM, and a more complete description is needed.
+\end{enumerate}
+
+\noindent
+And there is one thing the dark clock does not do: it does not fix $V$. Every
+potential that fits the data contains an amplitude of order the critical density
+and a time scale of order the age of the universe. The dark clock \emph{unifies}
+dark matter and dark energy; it does not \emph{explain} the dark-energy scale.
+
+% -----------------------------------------------------------------------------
+\section{What is known and what is new}\label{sec:clock-new}
+
+\paragraph{Known.} The Lagrangian $\lambda(X-1) + V(\varphi)$, with
+$X = -g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$, was proposed as ``dust of dark
+energy''~\cite{LSV2010,CMNO2010} before it was recognised as the isolated conformal
+mode of the metric~\cite{CM2013,Golovnev2014,Barvinsky2014} and endowed with a
+potential~\cite{CMV2014}; see the reviews~\cite{SVM2017,Malaeb2026}. Dark matter as
+an integration function goes back to projectable Ho\v{r}ava--Lifshitz
+gravity~\cite{Mukohyama2009}. A unified dark fluid with vanishing sound speed that
+reproduces the DESI expansion without a phantom was proposed
+in~\cite{KouLewis2025,SilentDark2026}, and a reversal of the energy flow between the
+dark components has been reconstructed from DESI DR2~\cite{LiZhang2025}.
+
+\paragraph{New in this book.} The formulation of the dark clock as the conformal mode
+released from the trace equation, with the global (unimodular) and local (mimetic)
+cases as two instances of one statement; the explicit mimetic fit to DESI DR2,
+Pantheon+ and Planck and the comparison of potential families (Chapter~3); the
+$\approx 3\%$ deficit of massive clusters relative to an uncoupled dark energy with
+the same expansion history (Chapter~5); the location of the clock's caustics at the
+splashback radius, the exact transfer function of its regularised form and the bound
+that follows (Chapters~6--8); the negative results on the value of $\Lambda$ and on
+the Hubble tension (Chapter~9); and, as a conjecture$^\dag$, an entanglement trace law
+that fixes the potential in terms of the total equation of state, with a second law
+tested against DESI (Chapter~10).
+
+% -----------------------------------------------------------------------------
+\begin{tcolorbox}[colback=yellow!4,colframe=orange!60!black,boxrule=0.6pt,
+  title={\bfseries Box $^\ast$ --- Numbers from the dimension of space}]
+It is tempting to look for the parameters of the dark sector in simple numbers
+built from the dimension of space, $d = 3$. Some of these numbers come
+strikingly close to measured quantities. We report three, marked as numerical
+coincidences, and explain why none of them is a prediction.
+
+\begin{itemize}
+\item $\cos^2\!\big(\arcsin 1/\sqrt{d}\,\big) = (d-1)/d = 2/3$ is close to the
+  dark-energy fraction$^\ast$. But Planck measures $\Omega_\Lambda = 0.685\pm0.007$,
+  and DESI DR2 combined with the CMB gives $\Omega_m \simeq 0.303\pm0.004$, i.e.\
+  $\Omega_\Lambda \simeq 0.697$: the value $2/3$ is excluded by many standard
+  deviations. Moreover $\Omega_\Lambda$ changes with time, so a fixed number could
+  match it only at one epoch.
+\item $\sqrt{2}/(6\pi) \simeq 0.0750$ can be related to the dimensionless Newton
+  coupling at the ultraviolet fixed point of asymptotically safe gravity$^\ast$. But
+  that coupling depends on the regularisation scheme; published values range from
+  about $0.3$ to $1.1$. A scheme-dependent quantity cannot be matched to a number.
+\item $N = \tfrac32\times 3^{256}$ gives, through $H_0 = \sqrt{\pi/N}/t_{\rm Pl}$, a
+  Hubble constant of $70.3$\,km/s/Mpc$^\ast$. But neither the exponent $4^4 = 256$
+  nor the prefactor $3/2$ follows from any equation, and a formula that contains a
+  tower of exponents can be tuned to almost any value.
+\end{itemize}
+
+\noindent
+Why do such coincidences arise? With a handful of small integers, $\pi$, square
+roots and powers, one can build thousands of distinct expressions in a few lines;
+some of them will match any given number to within a percent. A numerical match
+becomes evidence only when an equation \emph{forces} it before the measurement is
+known. None of the dark clock's results in this book depend on any number in this
+box.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------

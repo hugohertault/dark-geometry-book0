@@ -1,0 +1,219 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch10_calculations.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\section{The calculations$^\dag$}\label{app:trace}
+
+\noindent\textit{This section can be skipped without losing the thread of the argument.}
+
+\medskip
+
+\noindent
+This section fills in the steps of this chapter. The principle of conformal
+equilibrium is a conjecture, and so is everything that depends on it; the algebra that leads from
+the principle to its consequences is exact, and is what is shown here.
+
+% -----------------------------------------------------------------------------
+\subsection{The modular energy of a ball}\label{app:trace-K}
+
+\subsubsection{The weight function}
+
+In $D$ spacetime dimensions the ball $B$ of radius $\ell$ is $(D-1)$-dimensional, with volume
+element proportional to $r^{D-2}dr$. The averages needed are
+\[
+  \langle r^2\rangle_B = \frac{\int_0^\ell r^D\,dr}{\int_0^\ell r^{D-2}\,dr} = \frac{D-1}{D+1}\,\ell^2,
+  \qquad
+  \Big\langle\frac{\ell^2 - r^2}{2\ell}\Big\rangle_B = \frac{\ell}{D+1}
+\]
+(checked for $D = 3,\dots,6$).
+For a uniform energy density $\rho$, the modular Hamiltonian~\eqref{eq:modularK} is therefore
+\[
+  K = \frac{2\pi\,\rho\,V\,\ell}{D+1}.
+\]
+In four dimensions $K = \frac{2\pi}{5}\rho V\ell$: the modular energy is the energy in the ball
+times the light-crossing length, with a geometric factor.
+
+\subsubsection{Conformal weights}
+
+Rescale the diamond adiabatically by $\sigma\to\sigma + \delta\sigma$, so that
+$\ell\propto e^\sigma$ and $V\propto e^{(D-1)\sigma}$. A perfect fluid with equation of state $w$
+obeys $d\rho/\rho = -(1 + w)\,dV/V$, so $\rho\propto e^{-(D-1)(1+w)\sigma}$. Then
+\[
+  K\propto\rho V\ell\propto e^{[-(D-1)(1+w) + (D-1) + 1]\sigma} = e^{[1 - (D-1)w]\sigma}.
+\]
+The weight is $1 - (D-1)w$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Component & $w$ & weight of $K$\\
+\midrule
+vacuum & $-1$ & $D$\\
+dust & $0$ & $1$\\
+radiation & $1/(D-1)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For several components $K = \sum_iK_i$ and
+\[
+\begin{aligned}
+  \frac{dK}{d\sigma} &= \sum_i[1 - (D-1)w_i]K_i = \frac{2\pi\ell V}{D+1}\sum_i\big(\rho_i - (D-1)p_i\big)\\
+  &= \frac{2\pi\ell V}{D+1}\big(-T^\mu{}_\mu\big),
+\end{aligned}
+\]
+since $-T^\mu{}_\mu = \rho - (D-1)p$ for a perfect fluid. The response of the modular energy to a
+dilatation is the trace of the stress tensor, which is the dilatation Ward identity in this setting.
+
+\subsubsection{The entanglement entropy}
+
+With an ultraviolet regulator of fixed physical size, the leading term of the entanglement entropy
+of the ball is the area law $S_{\rm ent} = \eta A$, with $A\propto\ell^{D-2}$. Its weight is $D-2$.
+Subleading terms (logarithms in even $D$, constants) have lower weights and are negligible for
+$\ell$ much larger than the cutoff. The saturation $I = S_{\rm ent}/S_{\rm BH} = 4G\eta$ has weight
+zero.
+
+% -----------------------------------------------------------------------------
+\subsection{The equilibrium}\label{app:trace-eq}
+
+\subsubsection{Stationarity}
+
+$\Phi(\sigma) = K(\sigma) - S_{\rm ent}(\sigma)$, so
+$\Phi'(\sigma) = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu) - (D-2)S_{\rm ent}$. Setting it to zero gives the
+trace law~\eqref{eq:tracelaw}.
+
+\subsubsection{Uniqueness and stability}
+
+Write the vacuum contribution as $k_\Lambda e^{D\sigma}$, the dust as $k_m e^{\sigma}$ and the entropy as
+$s\,e^{(D-2)\sigma}$, all coefficients positive. Then
+\[
+  \Phi'(\sigma) = Dk_\Lambda e^{D\sigma} + k_me^\sigma - (D-2)s\,e^{(D-2)\sigma}.
+\]
+Dividing by $e^{(D-2)\sigma}$, the first term grows as $e^{2\sigma}$, the second decreases as
+$e^{-(D-3)\sigma}$, and the third is constant. For $D = 4$ the function
+$4k_\Lambda e^{2\sigma} + k_me^{-\sigma} - 2s$ is convex, so it has at most two zeros. If the vacuum
+dominates, $k_me^{-\sigma}\ll k_\Lambda e^{2\sigma}$ at the zero, and there is exactly one zero, where
+$\Phi$ changes from decreasing to increasing: a minimum. With the vacuum alone,
+$e^{2\sigma_*} = (D-2)s/(Dk_\Lambda)$ and $\Phi''(\sigma_*) = 2(D-2)s\,e^{(D-2)\sigma_*}>0$.
+
+\subsubsection{From the trace law to $I$}
+
+Insert $S_{\rm ent} = IA/(4G)$ and $A = (D-1)V/\ell$ (the area-to-volume ratio of a ball):
+\[
+  (D-2)\,\frac{I(D-1)V}{4G\ell} = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu),
+\]
+hence
+\[
+  I = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D-1)(D+1)}.
+\]
+
+\subsubsection{Saturated vacuum}
+
+For vacuum only, $-T^\mu{}_\mu = D\rho_\Lambda$. With $I = 1$,
+$\rho_\Lambda = (D-2)(D^2-1)/(8\pi GD\ell^2)$, which is $15/(16\pi G\ell^2)$ for $D = 4$.
+
+\subsubsection{Curvature form}
+
+The trace of $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ in $D$ dimensions is $\frac{2-D}{2}R = 8\pi G\,T$, so
+$R = 16\pi G(-T^\mu{}_\mu)/(D-2)$. Substituting,
+\[
+  I = \frac{R\,\ell^2}{2(D^2-1)}\;\xrightarrow{D=4}\;\frac{R\ell^2}{30}.
+\]
+
+\subsubsection{Equilibrium size}
+
+The de Sitter radius obeys $8\pi G\rho_\Lambda L_{\rm dS}^2 = (D-1)(D-2)/2$. Dividing the saturated
+equilibrium $\ell_{\rm eq}^2 = (D-2)(D^2-1)/(8\pi GD\rho_\Lambda)$ by $L_{\rm dS}^2$,
+\[
+  \frac{\ell_{\rm eq}^2}{L_{\rm dS}^2} = \frac{2(D+1)}{D} = 2 + \frac2D.
+\]
+
+% -----------------------------------------------------------------------------
+\subsection{The Hubble diamond}\label{app:trace-hubble}
+
+\subsubsection{Saturation and equation of state}
+
+Take $\ell = 1/H$ and $D = 4$. Friedmann's equation $H^2 = 8\pi G\rho_{\rm tot}/3$ gives
+$G\ell^2 = 3/(8\pi\rho_{\rm tot})$, and
+\[
+  I = \frac{4\pi}{15}\cdot\frac{3}{8\pi\rho_{\rm tot}}\cdot(\rho_{\rm tot} - 3p_{\rm tot})
+  = \frac{1 - 3w_{\rm tot}}{10}\qquad\text{(checked).}
+\]
+For the dark clock with baryons and radiation, $\rho_{\rm tot} - 3p_{\rm tot} = \rho_b + \varepsilon + 4V$
+(radiation is traceless), which gives the closure~\eqref{eq:V-closure}.
+
+\subsubsection{Saturation and deceleration}
+
+With $w_{\rm tot} = -1 - \frac{2\dot H}{3H^2}$ and the deceleration parameter
+$q = -\ddot aa/\dot a^2 = -1 - \dot H/H^2$,
+\begin{equation}
+  I = \frac{1 - q}{5}\qquad\text{(checked).}
+\end{equation}
+This is the simplest form of the result. The entanglement saturation of the Hubble diamond is a
+linear function of the deceleration parameter: $I = 0$ for radiation ($q = 1$), $1/10$ for matter
+($q = 1/2$), $2/5$ for de Sitter ($q = -1$). The bound $I\le2/5$ is $q\ge-1$, that is,
+$\dot H\le0$: the Hubble rate never increases. It is the null energy condition for the total fluid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fig10_saturation}
+\caption{Entanglement saturation of the Hubble diamond, $I = (1-3w_{\rm tot})/10 = (1-q)/5$, across cosmic
+history in $\Lambda$CDM. It rises from $0$ in the radiation era to the matter plateau $1/10$, and towards the de
+Sitter ceiling $2/5$; today $I\simeq0.31$.}
+\label{fig:app-I}
+\end{figure}
+
+\subsubsection{The second law as a condition on the jerk}
+
+With the jerk $j = \dddot a\,a^2/\dot a^3$, one has the identity $\dot q = H(q + 2q^2 - j)$ (checked).
+The second law $\dot I\ge0$ is $\dot q\le0$, that is
+\begin{equation}
+  j\ge q\,(1 + 2q).
+\end{equation}
+In $\Lambda$CDM, $j = 1$ at all times and $q\in[-1,\frac12]$ after radiation domination, so
+$q(1 + 2q)\le1$ and the law holds, with equality only in the matter-dominated and de Sitter limits. A thawing dark energy
+lowers $j$ below $1$ at late times; the law states how far it may go. This form is convenient
+because $q$ and $j$ can be measured directly from distances, without assuming a model of dark energy.
+
+% -----------------------------------------------------------------------------
+\subsection{The second-law test}\label{app:trace-test}
+
+\paragraph{Model.} The test of Chapter~\ref{ch:information} uses the likelihood of
+Appendix~\ref{app:methods} with a dark-energy density free at four nodes, $z = 0.5$, $1$, $1.5$ and
+$2.5$, joined by a cubic spline in $\ln\rho_{\rm DE}$ against $\ln a$, and held constant beyond
+$z = 2.5$ with a continuous derivative. The spline matters: a first attempt with linear
+interpolation between nodes made $w$ jump at each node, so that $I$ was discontinuous and no sample
+was monotonic. That was an artefact of the interpolation, not a property of the data.
+
+\paragraph{Sampling.} The posterior is sampled with the affine-invariant ensemble sampler
+\texttt{emcee}: $40$ walkers, $3000$ steps, $8000$ samples kept after burn-in. The autocorrelation
+time is $50$ to $66$ steps, giving about $1200$ independent samples. For each sample, $w_{\rm tot}(z)$
+and $I(z)$ are computed on $301$ points in $0\le z\le3$, and the law is declared satisfied if $I$ never
+decreases with time, to a tolerance of $10^{-4}$.
+
+\paragraph{Results.}
+\begin{center}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lc}
+\toprule
+Quantity & Value\\
+\midrule
+$\chi^2_{\min}$, free (4 nodes) & $1410.00$ ($\Lambda$CDM: $1422.03$)\\
+$\chi^2_{\min}$ among samples obeying the law & $1410.00$\\
+$\chi^2_{\min}$ among samples violating it & $1410.05$\\
+fraction of the posterior obeying the law on $0<z<2$ & $0.48$\\
+location of the low-$z$ violations & $z = 0.76$--$0.81$\\
+relative drop of $I$ (median / 84\% / 95\%) & $0.9\%$ / $11\%$ / $18\%$\\
+$I$ today & $0.294\pm0.011$ ($\Lambda$CDM: $0.307$)\\
+$dI/dz$ at $z = 0$ & $-0.17\pm0.02$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+The law costs nothing in $\chi^2$, so the DESI preference for dynamical dark energy is obtained
+without violating it. Half of the posterior obeys it. Today $I$ grows in every sample ($dI/dz<0$).
+
+\paragraph{What not to conclude.} The ratio of the posterior to the prior fraction of monotonic
+histories is about $1000$, but this is not a Bayes factor in favour of the law: a flat prior on
+four nodes produces wiggly histories that are almost never monotonic. The honest statement is
+that the data do not contradict the law and do not yet test it. The test is in the future: the law
+requires $dw_{\rm tot}/dz\ge0$ at $z<0.3$, which low-redshift supernovae from ZTF and the Rubin
+Observatory will measure. The $w_0w_a$ form, extrapolated, violates the law from $z\approx0$ onward
+because of its linear dependence on $a$; the data themselves do not demand that violation.

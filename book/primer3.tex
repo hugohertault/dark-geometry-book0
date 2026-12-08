@@ -1,0 +1,193 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: primer3.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Reading the Sky}\label{pr:data}
+
+\begin{flushright}\itshape
+``In cosmology, every measurement is a measurement of distance,\\
+and every distance is a measurement of history.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The claims of this book are tested against three kinds of cosmological data: the brightness
+of exploding stars, the size of a ripple frozen into the distribution of galaxies, and the
+pattern of hot and cold spots in the oldest light in the universe. This primer explains what
+each measures, how a model is compared with them, and what the numbers quoted in later
+chapters mean. The precise formulas are collected in Appendix~\ref{app:methods}.
+
+% -----------------------------------------------------------------------------
+\section{Distances in an expanding universe}
+
+\subsection{Why distance is history}
+
+In an expanding universe there is no single notion of distance: the light we receive left its
+source long ago, when the universe was smaller, and has travelled through space that kept
+stretching. What can be defined unambiguously is how distances depend on redshift, and that
+dependence encodes the whole expansion history $H(z)$.
+
+The basic quantity is the \emph{comoving distance} to a source at redshift $z$,
+\begin{equation}
+  D_M(z) = \int_0^z\frac{dz'}{H(z')}
+\end{equation}
+(for a flat universe, with $c = 1$). It is the present-day distance to the source along a surface
+of constant cosmic time. A universe that expanded more slowly in the past ($H$ smaller) puts a
+given redshift further away. Two other distances follow from it. The \emph{luminosity distance}
+$D_L = (1 + z)D_M$ governs how bright a source of known power appears. The \emph{angular diameter
+distance} $D_A = D_M/(1+z)$ governs how large an object of known size appears.
+
+\subsection{Two kinds of yardstick}
+
+Cosmologists measure distances with \emph{standard candles}, objects of known luminosity, and
+\emph{standard rulers}, objects or patterns of known size. The two are complementary: candles
+measure $D_L$, rulers measure $D_A$ and, along the line of sight, $1/H$.
+
+% -----------------------------------------------------------------------------
+\section{Standard candles: type Ia supernovae}
+
+\subsection{What they are}
+
+A type Ia supernova is the thermonuclear explosion of a white dwarf. Its peak brightness varies
+from one event to the next, but in a way that correlates with how fast it fades and with its colour.
+After correcting for these, the peak luminosity is the same to about $10\%$. Observing many such
+supernovae at different redshifts gives $D_L(z)$ up to an overall constant.
+
+\subsection{The distance modulus}
+
+Astronomers express brightness on a logarithmic scale. The difference between the apparent
+magnitude $m$ and the absolute magnitude $M$ is the \emph{distance modulus},
+\begin{equation}
+  \mu = m - M = 5\log_{10}\frac{D_L}{10\,{\rm pc}} .
+\end{equation}
+The absolute magnitude $M$ is not known from first principles. If it is calibrated with nearby
+Cepheid stars of known distance, as by the SH0ES team, supernovae measure the Hubble constant.
+If it is left free, as in this book, supernovae measure only the \emph{shape} of $D_L(z)$, that is,
+relative distances, which is what constrains dark energy.
+
+\subsection{What they showed}
+
+In 1998 two teams found that distant supernovae are fainter than expected in a decelerating
+universe: the expansion is accelerating. The compilation used in this book, Pantheon+, contains
+about $1700$ light curves of supernovae out to $z\approx2.3$~\cite{Brout2022}.
+
+% -----------------------------------------------------------------------------
+\section{Standard rulers: baryon acoustic oscillations}
+
+\subsection{A sound wave in the early universe}
+
+Before atoms formed, photons and baryons were tightly coupled in a hot plasma in which sound
+travelled at about half the speed of light. Every initial overdensity launched a spherical
+sound wave. When the plasma recombined into neutral atoms, the wave stalled, leaving a slight excess
+of matter at a fixed distance from each initial overdensity: the \emph{sound horizon at the drag
+epoch}, $r_d\approx147$\,Mpc in comoving units.
+
+\subsection{Measuring it in galaxies}
+
+That excess survives in the distribution of galaxies today as a small bump in the probability of
+finding two galaxies separated by $r_d$. Measured across the sky, it gives the ratio $D_M(z)/r_d$;
+measured along the line of sight, it gives $D_H(z)/r_d$ with $D_H = 1/H(z)$. When the signal is too
+weak to separate the two, an average, $D_V = (zD_M^2D_H)^{1/3}$, is quoted.
+
+\subsection{DESI}
+
+The Dark Energy Spectroscopic Instrument (DESI) has mapped the positions of tens of millions of
+galaxies and quasars. Its second data release (DR2), published in 2025, gives BAO measurements
+at seven effective redshifts between $0.3$ and $2.3$~\cite{DESI2025}. Combined with the CMB and
+supernovae, it prefers a dark energy that changes with time over a cosmological constant, at a
+significance between $2.8\sigma$ and $4.2\sigma$ depending on the supernova sample. This is the signal
+that Chapter~\ref{ch:expansion} reads as an energy exchange.
+
+% -----------------------------------------------------------------------------
+\section{The cosmic microwave background}
+
+\subsection{The oldest light}
+
+The CMB is the light released at recombination, $z\approx1090$, now cooled to $2.7$\,K. Its tiny
+temperature fluctuations, of order $10^{-5}$, show a series of peaks as a function of angular scale.
+They are the same sound waves seen at the moment they froze. The angle subtended by the sound horizon
+at recombination, $\theta_* = r_s/D_M(z_*)$, is measured by Planck to better than $0.1\%$.
+
+\subsection{Compressed information}
+
+The full CMB spectrum constrains early-universe physics in great detail. For models that, like the
+dark clock in this book, change only the late universe, almost all of its information about the
+expansion is carried by three numbers: the acoustic scale $\ell_A = \pi D_M(z_*)/r_s$, the shift
+parameter $R = \sqrt{\Omega_mH_0^2}\,D_M(z_*)$, and the baryon density $\omega_b = \Omega_bh^2$. These
+\emph{distance priors} are used in Chapters~\ref{ch:expansion} to~\ref{ch:clusters}. Chapter~\ref{ch:limits}
+uses a full Boltzmann code where early physics changes.
+
+% -----------------------------------------------------------------------------
+\section{Growth, lensing and clusters}
+
+Distances test the expansion. Structure tests gravity and the behaviour of dark matter. Three probes
+appear in this book.
+\begin{itemize}
+\item \textbf{Redshift-space distortions} measure how fast structures grow, through the peculiar
+  velocities of galaxies falling into overdensities. They give the combination $f\sigma_8(z)$, where
+  $f = d\ln\delta/d\ln a$ is the growth rate and $\sigma_8$ the amplitude of fluctuations.
+\item \textbf{Weak gravitational lensing} measures the distortion of the shapes of distant galaxies by
+  the matter in front of them. It gives $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$.
+\item \textbf{Cluster counts} measure the number of the most massive bound objects, which is
+  exponentially sensitive to the amplitude of fluctuations and to the growth history.
+\end{itemize}
+Chapter~\ref{ch:growth} shows that the dark clock is almost indistinguishable from a fluid dark energy
+in the first two, and Chapter~\ref{ch:clusters} that it differs by about $3\%$ in the third.
+
+% -----------------------------------------------------------------------------
+\section{Comparing a model with data}
+
+\subsection{The $\chi^2$}
+
+Each measurement $d_i$ has an uncertainty, and different measurements may be correlated; this is
+encoded in a covariance matrix $C_{ij}$. A model predicts values $m_i$. The goodness of fit is
+\begin{equation}
+  \chi^2 = \sum_{ij}(d_i - m_i)\,(C^{-1})_{ij}\,(d_j - m_j).
+\end{equation}
+If the model is right and the errors are Gaussian, $\chi^2$ is about equal to the number of data
+points, with fluctuations of about the square root of twice that number. The likelihood of this book
+has about $1600$ data points, and $\Lambda$CDM gives $\chi^2 = 1422$: a good fit.
+
+\subsection{Comparing models}
+
+What matters is not $\chi^2$ itself but the difference $\Delta\chi^2$ between two models fitted to the
+same data. A model with one more free parameter always fits at least as well, so the improvement
+must be weighed against the added freedom. Two rules of thumb are used.
+\begin{itemize}
+\item For nested models, a $\Delta\chi^2$ of $-1$, $-4$, $-9$ for one added parameter corresponds to a
+  preference of about $1\sigma$, $2\sigma$, $3\sigma$.
+\item The Akaike information criterion, ${\rm AIC} = \chi^2 + 2k$ for $k$ parameters, penalises each
+  parameter by $2$. A difference of $-2$ is weak evidence, $-6$ is positive, $-10$ is strong.
+\end{itemize}
+The $w_0w_a$ model improves on $\Lambda$CDM by $\Delta\chi^2 = -8.5$ with two more parameters
+($\Delta{\rm AIC} = -4.5$); the dark clock's cosine potential by $-6.7$, also with two
+($\Delta{\rm AIC} = -2.7$). Both are suggestive, neither decisive.
+
+\subsection{What ``$n\sigma$'' means}
+
+A result ``at $3\sigma$'' is one that would arise by chance about $0.3\%$ of the time if the simpler
+model were true. Physicists usually require $5\sigma$ (a chance of about $3\times10^{-7}$) before
+claiming a discovery, because many analyses are performed and some will fluctuate. The tensions in
+Chapter~\ref{ch:problem} range from $2\sigma$ to $5\sigma$. When this book says a value is ``excluded at
+$8\sigma$'', it means that no plausible fluctuation could reconcile it with the data.
+
+\subsection{Parametrising dark energy}
+
+Because the nature of dark energy is unknown, its equation of state is often parametrised as
+\begin{equation}
+  w(a) = w_0 + w_a(1 - a),
+\end{equation}
+the Chevallier--Polarski--Linder form. $\Lambda$ is $w_0 = -1$, $w_a = 0$. DESI prefers $w_0\approx-0.85$,
+$w_a\approx-0.6$, which means $w<-1$ in the past and $w>-1$ today: an apparent crossing of the
+``phantom divide'' $w = -1$. A single ordinary scalar field cannot cross it. Chapter~\ref{ch:clock} shows
+why the dark clock does not need to: the crossing is apparent, the result of assuming that dark matter
+is exactly cold dark matter.
+
+\begin{keyresult}
+\textbf{What to retain.} Supernovae measure relative luminosity distances, BAO measure distances in units
+of the sound horizon, and the CMB fixes the sound horizon and the distance to recombination. Together
+they measure $H(z)$. Models are compared by their $\Delta\chi^2$, corrected for the number of parameters.
+The DESI signal for evolving dark energy is at the $3$--$4\sigma$ level and is the main observational
+motivation of this book.
+\end{keyresult}

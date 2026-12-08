@@ -1,0 +1,185 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch03_calculations.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\section{The calculations}\label{app:expansion}
+
+\noindent\textit{This section can be skipped without losing the thread of the argument.}
+
+\medskip
+
+\noindent
+This section works out the potentials of this chapter analytically where
+possible, describes the numerical integration, and gives the full behaviour of the
+benchmark cosine potential. The data and the likelihood are described in
+Appendix~\ref{app:methods}.
+
+% -----------------------------------------------------------------------------
+\subsection{Integrating the background}\label{app:exp-integration}
+
+The variables are the scale factor $a$, cosmic time $t$ (equal to the clock $\varphi$) and the
+comoving dust amplitude $y \equiv a^3\varepsilon$. In units where densities are measured in
+units of $H^2$ (that is, $8\pi G/3$ is absorbed), the system is
+\begin{equation}
+  H^2 = \rho_r + \rho_b + \frac{y}{a^3} + V(t),\qquad
+  \frac{dt}{d\ln a} = \frac1H,\qquad
+  \frac{dy}{d\ln a} = -\frac{a^3}{H}\,\dot V(t),
+\end{equation}
+with $\rho_r\propto a^{-4}$ (photons and three massless neutrino species,
+$N_{\rm eff} = 3.044$) and $\rho_b\propto a^{-3}$. It is integrated in $\ln a$ from
+$a = 10^{-8}$, where $t = 1/(2H)$ (radiation era), to $a = 1$ with a second-order
+predictor--corrector scheme on $4000$ steps. The initial value of $y$ is the
+early-universe dark-matter density $\omega_c$, which the CMB fixes; the potential is
+negligible at early times for all the families considered, so $y$ is constant there.
+
+Three checks are performed. A constant potential returns the $\Lambda$CDM $\chi^2$ to
+$0.02$. A potential linear in $t$ in a matter era reproduces the analytic solution below
+to $2\times10^{-3}$. The growth rate computed on a $\Lambda$CDM background agrees with the
+standard result to $1\%$.
+
+% -----------------------------------------------------------------------------
+\subsection{Exact solutions}\label{app:exp-exact}
+
+\subsubsection{Power-law potentials in a matter era}
+
+When the dust dominates and $a\propto t^{2/3}$, the exact integral
+$a^3\varepsilon = \mathcal{C} - \int a^3\dot V dt$ can be evaluated for any power law
+$V = V_0(t/t_0)^n$:
+\[
+  \varepsilon(t) = \frac{\mathcal{C}}{t^2} - \frac{n}{n+2}\,V_0\Big(\frac{t}{t_0}\Big)^{n}.
+\]
+For $n>0$ the potential grows and drains the dust; the drain is a fixed fraction
+$n/(n+2)$ of the potential itself. Since the potential is subdominant during the matter era,
+the effect on the dust is small until $V$ becomes comparable to $\varepsilon$.
+
+\paragraph{The quadratic potential.} $V = \frac12m^2\varphi^2$ is the case $n = 2$:
+$\varepsilon = \mathcal{C}/t^2 - m^2t^2/4$ (checked). The dust becomes negative at
+$t = (4\mathcal{C})^{1/4}/m^{1/2}$. A negative dust density is unphysical, and the fit drives
+the model into that region to produce acceleration: this is why the quadratic potential fails
+($\Delta\chi^2 = +986$ with $\varepsilon<0$, Table~\ref{tab:exp-pot}).
+
+\subsubsection{The scale-free potential}
+
+The potential $V = \alpha/\varphi^2 = \alpha/t^2$ introduces no time scale. Look for solutions
+$a\propto t^p$ with $\varepsilon = \beta/t^2$. The exchange equation and the Friedmann
+equation give
+\begin{equation}
+  \alpha = p\,(3p - 2),\qquad \beta = 2p \qquad\text{(checked)},
+\end{equation}
+and the acceleration equation is then satisfied identically. The fractions are constant in
+time,
+\[
+  \Omega_V = \frac{\alpha}{3p^2} = 1 - \frac{2}{3p},\qquad
+  \Omega_\varepsilon = \frac{2}{3p},\qquad w_{\rm tot} = -1 + \frac{2}{3p}.
+\]
+This is the general property of a potential without a scale: the dark energy is the same
+fraction of the total at every epoch. Acceleration ($p>1$) would require a dark-energy fraction
+above $1/3$ already at recombination, which the CMB forbids; and without acceleration the
+supernovae are not fitted. Both cannot be satisfied, and the data drive $\alpha\to0$, leaving a
+dust-only universe ($\Delta\chi^2 = +7215$). The dark-energy scale must therefore enter the
+potential as a parameter. The same conclusion holds for any vacuum energy that tracks $H^2$
+(Chapter~\ref{ch:limits}).
+
+\subsubsection{The exponential potential}
+
+For $V = V_0e^{-\varphi/\tau}$ with $\tau\approx9/H_0$, the potential decreases slowly
+over the age of the universe ($e^{-t_0/\tau}\approx0.9$). It feeds the dust slightly, which an
+observer assuming CDM reads as quintessence with $w(0)\approx-0.97$. The fit improves on
+$\Lambda$CDM by only $\Delta\chi^2 = -1.0$: a monotonically decreasing potential cannot produce
+the phantom-then-quintessence behaviour that DESI prefers. That behaviour requires $V$ first to
+grow and then to decrease, that is, a maximum.
+
+% -----------------------------------------------------------------------------
+\subsection{The cosine potential}\label{app:exp-cosine}
+
+\subsubsection{Best fit}
+
+The simplest potential with a maximum is
+$V = V_0[1 + \cos(\varphi/f + \theta)]$, the potential of a pseudo-Nambu--Goldstone field
+with its minimum at $V = 0$. Its best fit (Table~\ref{tab:exp-pot}) is
+\[
+\begin{gathered}
+  \omega_c = 0.1205,\quad V_0 = 0.380\,\rho_{\rm crit},\\
+  f = 0.390\,H_0^{-1},\quad \theta = -1.381,\qquad \chi^2 = 1415.35,
+\end{gathered}
+\]
+with $\rho_{\rm crit}$ and $H_0$ evaluated at $h = 0.68$. The derived Hubble constant is
+$h = 0.677$ and the age of the universe is $13.71$\,Gyr.
+
+\subsubsection{History}
+
+The potential is maximal when $\varphi/f + \theta = 0$, at $t_* = -\theta f = 0.538\,H_0^{-1}$,
+that is $t_* = 7.74$\,Gyr, or $z = 0.63$. Before that moment it grows and draws energy from
+the dust; after it, the potential decreases and returns the energy. Table~\ref{tab:app-cos}
+lists the quantities an observer would infer.
+
+\begin{table}[H]
+\centering\small
+\caption{The cosine benchmark. $\varepsilon/\rho_c$ is the dust density relative to a
+conserved CDM with the same early abundance; $w_{\rm DE}$ is the equation of state inferred
+by an observer who assumes CDM; $w_\varphi$ is that of the total dark fluid.}
+\label{tab:app-cos}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{ccccc}
+\toprule
+$z$ & $\varepsilon/\rho_c$ & $w_{\rm DE}$ & $w_\varphi$ & $\Omega_{\rm dark}$\\
+\midrule
+2    & 0.992 & $-1.10$ & $-0.09$ & 0.853\\
+1    & 0.966 & $-1.11$ & $-0.27$ & 0.876\\
+0.63 & 0.954 & $-1.09$ & $-0.35$ & 0.89\\
+0.5  & 0.958 & $-1.05$ & $-0.47$ & 0.907\\
+0.3  & 1.006 & $-1.00$ & $-0.56$ & 0.924\\
+0    & 1.454 & $-0.83$ & $-0.60$ & 0.951\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three moments should be distinguished. The flow reverses at $z = 0.63$, where $\dot V = 0$ and
+the dust is most depleted ($4.6\%$ below CDM). The apparent crossing of $w = -1$ occurs later,
+at $z\approx0.33$, where the dust has recovered its CDM value, $\varepsilon = \rho_c$
+(Section~\ref{app:wapp}). Today the dust holds $45\%$ more energy than a conserved CDM with
+the same early abundance, and the apparent $w_{\rm DE}(0) = -0.83$ is close to the DESI value
+$w_0 = -0.85\pm0.05$. Throughout, the total dark fluid has $-1<w_\varphi<0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig9_cosine}
+\caption{The cosine benchmark. (a) The potential peaks at $z = 0.63$ (dotted line), where the energy flow
+reverses. (b) The dust is depleted by up to $4.6\%$ before the reversal and enriched afterwards. (c) The
+equation of state inferred by an observer who assumes CDM crosses $w = -1$; the total dark fluid does not.}
+\label{fig:app-cos}
+\end{figure}
+
+\subsubsection{Future}
+
+The cosine model makes a definite statement about the future, which the free reconstruction
+does not. The potential has period $2\pi f = 35$\,Gyr. It reaches its minimum, $V = 0$, at
+$t = (\pi - \theta)f = 25.3$\,Gyr. As $V$ falls, acceleration weakens and ends; the universe
+then decelerates as a dust-dominated one until the potential rises again. This future is not a
+prediction of the dark clock in general, only of this family, and no observation can test it.
+It illustrates that ``dark energy'' in the clock is not necessarily permanent.
+
+\subsubsection{Statistical weight}
+
+The Akaike information criterion, ${\rm AIC} = \chi^2 + 2k$ for $k$ free parameters, penalises
+added freedom. The cosine has two parameters more than $\Lambda$CDM ($f$, $\theta$; $V_0$ replaces
+$\Lambda$), so $\Delta{\rm AIC} = -6.7 + 4 = -2.7$. On the Jeffreys scale this is a mild preference,
+similar to that for $w_0w_a$ ($\Delta{\rm AIC} = -8.5 + 4 = -4.5$). The Bayesian evidence, which
+depends on the prior range of $f$ and $\theta$, was not computed.
+
+% -----------------------------------------------------------------------------
+\subsection{The reconstruction, numerically}\label{app:exp-recon}
+
+The reconstruction of Chapter~\ref{ch:expansion} proceeds in three steps.
+\begin{enumerate}
+\item Take the $w_0w_a$ best fit, $(h,\omega_c,w_0,w_a)$, and compute
+  $\rho_{\rm DE}(a) = \rho_{\rm DE,0}\,a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)}$ and
+  $w(a) = w_0 + w_a(1-a)$.
+\item Set $V(a) = -w\rho_{\rm DE}$ and $\varepsilon(a) = \rho_c + (1+w)\rho_{\rm DE}$, and convert
+  $a$ to $t$ with the $w_0w_a$ expansion.
+\item Insert $V(t)$ into the dark-clock integrator above and recompute all observables.
+\end{enumerate}
+The third step returns $\chi^2 = 1413.50$, the $w_0w_a$ value: the integrator and the
+reconstruction theorem agree. The reconstructed potential peaks at $z = 0.79$,
+at $1.33$ times its present value. The difference from the cosine ($z = 0.63$) measures how much
+the two-parameter family has to compromise; both lie inside the range allowed by the data.

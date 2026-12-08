@@ -1,0 +1,157 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch08_calculations.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\section{The calculations}\label{app:cutoff}
+
+\noindent\textit{This section can be skipped without losing the thread of the argument.}
+
+\medskip
+
+\noindent
+This section derives the small-scale cutoff produced by the term $\frac\gamma2(\Box\varphi)^2$ and
+obtains an exact analytic form of its transfer function in a matter-dominated universe. The
+analytic result reproduces the numerical half-mode masses of this chapter to about
+$10\%$ and makes their scalings transparent.
+
+% -----------------------------------------------------------------------------
+\subsection{The sound speed}\label{app:cut-cs}
+
+With the higher-derivative term, the action of the clock sector is
+\[
+  S_\varphi = \int d^4x\sqrt{-g}\Big[\lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi + 1) - V(\varphi)
+  + \frac\gamma2(\Box\varphi)^2\Big].
+\]
+The constraint still holds, so the flow is still geodesic and caustics still form
+(Section~\ref{app:focusing}). What changes is the energy--momentum tensor, which acquires terms in
+$\Box\varphi = -\theta$ and its gradients. Section~\ref{app:gamma} showed that in the background these
+only rescale Newton's constant by $(1 - 3\gamma/2)^{-1}$. For perturbations, Chamseddine, Mukhanov and
+Vikman showed that the gradient terms give the dust a sound speed~\cite{CMV2014,Mirzagholi2015}
+\begin{equation}
+  c_s^2 = \frac{\gamma}{2 - 3\gamma}\simeq\frac\gamma2\qquad(\gamma\ll1).
+\end{equation}
+For $\gamma = 10^{-10}$, $c_s = 7.1\times10^{-6}\,c = 2.1$\,km/s. On sub-horizon scales the dust contrast
+then obeys the familiar Jeans equation
+\begin{equation}
+  \ddot\delta_c + 2H\dot\delta_c = 4\pi G(\bar\rho_c\delta_c + \bar\rho_b\delta_b) - \frac{c_s^2k^2}{a^2}\,\delta_c ,
+\end{equation}
+with the baryons, which are pressureless after decoupling, obeying the same equation without the last
+term.
+
+% -----------------------------------------------------------------------------
+\subsection{The Jeans scale grows}\label{app:cut-jeans}
+
+Pressure wins over gravity for $c_s^2k^2/a^2>4\pi G\bar\rho_c = \frac32\Omega_c(a)H^2$, that is, for
+$k>k_J$ with
+\[
+  k_J = \sqrt{\tfrac32\Omega_c(a)}\;\frac{aH}{c_s}.
+\]
+In the matter era $aH\propto a^{-1/2}$, so $k_J\propto a^{-1/2}$: the comoving Jeans length grows as
+$a^{1/2}$, and the Jeans mass, $M_J\propto\bar\rho_{m,0}k_J^{-3}$, as $a^{3/2}$. Three cases should be
+contrasted.
+\begin{center}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lll}
+\toprule
+Dark matter & origin of the cutoff & time dependence of the cutoff mass\\
+\midrule
+warm (thermal relic) & free streaming before $z\sim10^5$ & constant\\
+fuzzy (ultralight boson) & quantum pressure, $k_J\propto a^{1/4}(mH)^{1/2}$ & decreasing, $\propto a^{-3/4}$\\
+dark clock with $\gamma$ & constant sound speed & increasing, $\propto a^{3/2}$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+A cutoff that grows is the signature of a dust with a constant sound speed.
+
+% -----------------------------------------------------------------------------
+\subsection{An exact transfer function}\label{app:cut-exact}
+
+\subsubsection{The equation in a matter era}
+
+Neglect baryons and dark energy and take $\Omega_c = 1$. With $N = \ln a$, $aH = H_0a^{-1/2}$, and the
+equation becomes
+\[
+  \frac{d^2\delta}{dN^2} + \frac12\frac{d\delta}{dN} + \Big(\beta e^N - \frac32\Big)\delta = 0,\qquad
+  \beta = \frac{c_s^2k^2}{H_0^2}.
+\]
+For $\beta = 0$ the solutions are $a$ and $a^{-3/2}$, the growing and decaying modes of cold dark matter.
+
+\subsubsection{Solution}
+
+The general solution is (checked)
+\[
+  \delta = a^{-1/4}\Big[C_1\,J_{5/2}\big(2\sqrt{\beta a}\big) + C_2\,J_{-5/2}\big(2\sqrt{\beta a}\big)\Big].
+\]
+At early times, $J_{5/2}(x)\propto x^{5/2}$ gives $\delta\propto a$, the growing mode, and $J_{-5/2}$ gives
+the decaying one. Primordial perturbations select $C_2 = 0$. Because $J_{5/2}$ is a spherical Bessel
+function, the result is elementary. Dividing by the CDM growing mode gives the transfer function
+\begin{equation}
+  R(x) = \frac{\delta(c_s)}{\delta(0)} = \frac{15\,\big(3\sin x - 3x\cos x - x^2\sin x\big)}{x^5},
+\end{equation}
+with $x = 2c_sk/(aH) = \sqrt6\,k/k_J$.
+For $x\ll1$, $R\simeq1 - x^2/14$; for $x\gg1$, $R$ oscillates with an envelope decreasing as $x^{-3}$:
+modes well inside the Jeans length oscillate as sound waves instead of growing.
+
+\subsubsection{Half-mode scale}
+
+$R(x) = 1/2$ at $x_{\rm hm} = 2.991$. The half-mode wavenumber and mass are therefore
+\[
+  k_{\rm hm} = \frac{x_{\rm hm}\,aH}{2c_s},\qquad
+  M_{\rm hm} = \frac{4\pi}{3}\,\bar\rho_m\Big(\frac{\pi}{k_{\rm hm}}\Big)^3
+  = \frac{4\pi}{3}\,\bar\rho_m\Big(\frac{2\pi c_s}{x_{\rm hm}\,aH}\Big)^3 .
+\]
+Two scalings follow at once: $M_{\rm hm}\propto c_s^3\propto\gamma^{3/2}$, and $M_{\rm hm}\propto(aH)^{-3}\propto a^{3/2}$.
+Evaluating with $aH = H_0\sqrt{\Omega_m}(1+z)^{1/2}$ gives Table~\ref{tab:app-hm}, to be compared with the
+full numerical calculation (which includes baryons, radiation and dark energy).
+
+\begin{table}[H]
+\centering\small
+\caption{Half-mode mass [$M_\odot/h$]: analytic matter-era formula against the full numerical integration
+of Chapter~\ref{ch:cutoff}.}
+\label{tab:app-hm}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$z = 10$} & \multicolumn{2}{c}{$z = 6$} & \multicolumn{2}{c}{$z = 3$}\\
+$\gamma$ & analytic & numerical & analytic & numerical & analytic & numerical\\
+\midrule
+$10^{-11}$ & $1.6\times10^5$ & $1.4\times10^5$ & $3.1\times10^5$ & $2.8\times10^5$ & $7.3\times10^5$ & $6.6\times10^5$\\
+$10^{-10}$ & $5.0\times10^6$ & $4.5\times10^6$ & $9.9\times10^6$ & $9.0\times10^6$ & $2.3\times10^7$ & $2.1\times10^7$\\
+$10^{-9}$ & $1.6\times10^8$ & $1.4\times10^8$ & $3.1\times10^8$ & $2.8\times10^8$ & $7.3\times10^8$ & $6.6\times10^8$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The analytic formula overestimates the mass by about $10\%$, mainly because baryons, which feel no
+pressure, keep pulling the dust and partly fill the suppressed modes. At $z<1$ dark energy slows the
+growth of $(aH)^{-1}$ and the analytic formula should not be used; the numerical value at $z = 0$ is
+$1.2\times10^8M_\odot/h$ for $\gamma = 10^{-10}$, a factor $14$ above $z = 6$ instead of the
+matter-era factor $7^{3/2}\approx18.5$.
+
+% -----------------------------------------------------------------------------
+\subsection{The bound, analytically}\label{app:cut-bound}
+
+The combined small-scale constraint $M_{\rm hm}<3\times10^7M_\odot/h$~\cite{Enzi2021} applies mostly to
+$z\approx3$--$6$. Using $M_{\rm hm}\propto\gamma^{3/2}$ and the numerical normalisation,
+\[
+\begin{aligned}
+  z = 6:&\quad \gamma<10^{-10}\Big(\frac{3\times10^7}{9.0\times10^6}\Big)^{2/3} = 2.2\times10^{-10},\\
+  z = 3:&\quad \gamma<10^{-10}\Big(\frac{3\times10^7}{2.1\times10^7}\Big)^{2/3} = 1.3\times10^{-10},
+\end{aligned}
+\]
+which is the range quoted in Chapter~\ref{ch:cutoff}. In terms of the sound speed, $c_s<2.4$--$3.2$\,km/s.
+
+Because published bounds assume a cutoff that does not change with time, while this one grows by a factor
+of about $2.3$ between $z = 6$ and $z = 3$, the mapping depends on which redshift dominates each probe. A
+dedicated analysis with a time-dependent transfer function would sharpen the bound; it is unlikely to
+change it by more than a factor of two in $\gamma$.
+
+% -----------------------------------------------------------------------------
+\subsection{Effect on $S_8$}\label{app:cut-s8}
+
+$S_8$ is dominated by $k\approx0.1$--$1\,h$/Mpc. With $R\simeq1 - x^2/14$, the fractional suppression of
+$\sigma_8$ is of order $x^2/14$ at $k\sim0.2\,h$/Mpc, $z\sim0$. For $\gamma = 2\times10^{-10}$ this is
+$\sim10^{-5}$, consistent with the numerical $<2\times10^{-5}$ of Chapter~\ref{ch:cutoff}. Lowering $S_8$ by a few
+per cent would need $x\sim0.5$ at these scales, that is, $\gamma$ of a few $\times10^{-7}$, and the same $\gamma$ would
+suppress the Lyman-$\alpha$ scales ($k\sim3\,h$/Mpc at $z\sim3$) almost completely. The dark clock cannot
+lower $S_8$ without destroying small-scale structure.

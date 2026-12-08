@@ -1,0 +1,129 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch08.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{A Cutoff That Grows}\label{ch:cutoff}
+
+\begin{flushright}\itshape
+``Warm dark matter erases small structures once.\\
+The dark clock would keep erasing them.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The simplest extension of the dark clock adds a higher-derivative term
+$\tfrac{\gamma}{2}(\Box\varphi)^2$ to the action. It does not prevent caustics
+(Chapter~\ref{ch:haloes}) and does not produce viable cores
+(Chapter~\ref{ch:regularise}), but it does something distinctive on small scales: it
+gives the dust a sound speed, and the resulting cutoff in the matter power spectrum
+\emph{grows with time}. This chapter derives that behaviour and uses it to set the
+tightest bound on $\gamma$.
+
+% -----------------------------------------------------------------------------
+\section{Sound speed and Jeans scale}\label{sec:cutoff-jeans}
+
+With $\gamma\ne0$ the dark-clock dust acquires a sound speed~\cite{CMV2014,Mirzagholi2015}
+\begin{equation}
+  c_s^2 = \frac{\gamma}{2-3\gamma}.
+\end{equation}
+Below its Jeans length, pressure prevents collapse. The comoving Jeans wavenumber is
+\begin{equation}
+  k_J = \sqrt{\tfrac{3}{2}\Omega_c}\,\frac{aH}{c_s},
+\end{equation}
+and in the matter era $aH\propto a^{-1/2}$, so $k_J\propto a^{-1/2}$: the Jeans scale
+moves to \emph{larger} scales, and the corresponding mass to larger masses, as the
+universe expands.
+
+% -----------------------------------------------------------------------------
+\section{The half-mode mass}\label{sec:cutoff-hm}
+
+The usual measure of a small-scale cutoff is the half-mode mass $M_{\rm hm}$, the mass
+scale at which the transfer function relative to CDM falls to one half~\cite{Schneider2012}.
+Table~\ref{tab:hm} gives it for three values of $\gamma$.
+
+\begin{table}[t]
+\centering
+\caption{Half-mode mass $M_{\rm hm}$ [$M_\odot/h$] of the cutoff induced by
+$\gamma(\Box\varphi)^2$.}
+\label{tab:hm}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lcccc}
+\toprule
+$\gamma$ ($c_s$) & $z=10$ & $z=6$ & $z=3$ & $z=0$\\
+\midrule
+$10^{-11}$ ($0.7$\,km/s) & $1.4\times10^5$ & $2.8\times10^5$ & $6.6\times10^5$ & $3.9\times10^6$\\
+$10^{-10}$ ($2.1$\,km/s) & $4.5\times10^6$ & $9.0\times10^6$ & $2.1\times10^7$ & $1.2\times10^8$\\
+$10^{-9}$ ($6.7$\,km/s)  & $1.4\times10^8$ & $2.8\times10^8$ & $6.6\times10^8$ & $3.9\times10^9$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig8_halos}
+\caption{(a) Fraction of the dark matter that is multi-stream (clock multivalued) as a
+function of redshift, for the minimal dark clock with several cutoffs and with
+$\gamma = 10^{-10}$. (b) Half-mode mass of the $\gamma$ cutoff; the dashed line is the
+combined small-scale bound $M_{\rm hm}<3\times10^7\,M_\odot/h$~\cite{Enzi2021}.}
+\label{fig:cutoff}
+\end{figure}
+
+The scaling is $M_{\rm hm}\propto\gamma^{3/2}$, with a growth by a factor of about $14$
+between $z=6$ and $z=0$. This sign is the signature of the model. For warm dark matter
+the cutoff is set by free streaming in the early universe and $M_{\rm hm}$ is constant;
+for fuzzy dark matter the Jeans mass \emph{decreases} as $a^{-3/4}$. A cutoff that grows
+with time is specific to a dust with a constant sound speed, such as the dark clock with
+$\gamma$.
+
+% -----------------------------------------------------------------------------
+\section{The bound}\label{sec:cutoff-bound}
+
+Satellite counts, strong gravitational lenses and the Lyman-$\alpha$ forest together
+require $M_{\rm hm}<3\times10^7\,M_\odot/h$~\cite{Enzi2021}, a bound that applies mostly
+at $z\approx3$--$6$. Imposing it on Table~\ref{tab:hm} gives
+\begin{equation}
+  \gamma\lesssim1.3\text{--}2.2\times10^{-10},\qquad
+  c_s\lesssim2.4\text{--}3.2\ \text{km/s},\qquad
+  c_s^2\lesssim10^{-10}.
+  \label{eq:gammabound}
+\end{equation}
+This is about ten times stricter than requiring linear growth to survive to
+$k = 10\,h$/Mpc ($\gamma\lesssim2\times10^{-9}$). Published small-scale bounds assume a
+thermal cutoff fixed in time, so the mapping is approximate.
+
+\paragraph{Consistency with the CMB.} The Planck bound on the sound speed of generalised
+dark matter, $c_s^2<3.2\times10^{-6}$~\cite{KoppSkordisThomas2016}, comes from CMB scales
+only. Small-scale structure probes much smaller scales and gives the much stronger
+\eqref{eq:gammabound}. The two are consistent; the stricter applies, and we use
+$c_s^2\lesssim10^{-10}$ wherever a sound speed of the dust matters.
+
+% -----------------------------------------------------------------------------
+\section{Consequences}\label{sec:cutoff-consequences}
+
+\paragraph{No help with $S_8$.} Lowering the clustering amplitude to $S_8\approx0.79$
+would need $\gamma\approx3\times10^{-7}$, which erases $99\%$ of the power at
+$k\ge3\,h$/Mpc at $z=3$ and is excluded by the Lyman-$\alpha$ forest
+(Figure~\ref{fig:s8lya}). Within the bound \eqref{eq:gammabound} the effect on $S_8$ is
+below $2\times10^{-5}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig6_s8_lya}
+\caption{(a) $S_8$ as a function of $\gamma$. (b) Suppression of the power spectrum at
+$z=3$ on Lyman-$\alpha$ scales.}
+\label{fig:s8lya}
+\end{figure}
+
+\paragraph{A test of the sign.} If the dark clock has a small $\gamma$ near the bound,
+the cutoff seen by galaxy-scale strong lenses at $z\approx0.5$ should be larger than the
+one seen by the Lyman-$\alpha$ forest at $z\approx4$--$5$. For the maximal $\gamma$,
+$M_{\rm hm}(z=0.5)\approx8\times10^7\,M_\odot/h$, inside the range these lenses
+probe~\cite{Nadler2026}. Haloes formed early stay above the local Jeans mass, so only late
+accretion is affected; simulations are needed to quantify the observable effect.
+
+\begin{keyresult}
+\textbf{Bound.} $\gamma\lesssim1$--$2\times10^{-10}$, equivalently $c_s\lesssim3$\,km/s,
+the strongest bound on a higher-derivative term of mimetic dark matter. If $\gamma$ is
+non-zero, the small-scale cutoff grows with time, unlike warm or fuzzy dark matter.
+\end{keyresult}

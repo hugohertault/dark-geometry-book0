@@ -1,0 +1,14 @@
+import sympy as sp, numpy as np
+t,C,rl=sp.symbols('t C rho_L',positive=True)
+HL=sp.sqrt(rl/3); x=sp.Rational(3,2)*HL*t
+a=(C/rl)**sp.Rational(1,3)*sp.sinh(x)**sp.Rational(2,3)
+H=sp.diff(a,t)/a
+print('Omega_L - tanh^2 x =',sp.simplify(rl/(3*H**2)-sp.tanh(x)**2))
+print('Friedmann check:',sp.simplify(3*H**2-C/a**3-rl))
+a_,H_,k,rm0=sp.symbols('a H k rho_m0',positive=True)
+OL=rl/(3*H_**2); Om=rm0/(3*H_**2*a_**3); Ok=k/(a_**2*H_**2)
+print('mu =',sp.simplify(OL*Om**2/Ok**3))
+print('x0 for Omega_L=0.69:',np.arctanh(np.sqrt(0.69)))
+print('mu_obs:',0.69*0.31**2/0.0023**3, ' |Ok| for mu=4/27:',(0.69*0.31**2/(4/27))**(1/3),' mu=1:',(0.69*0.31**2)**(1/3))
+# Einstein static: rho_L = rho_m/2, k/a^2 = rho_m/2 (8piG=1, 3H^2=0): Omega ratios via densities
+print('Einstein static mu = rho_L rho_m^2 /(3 (k/a^2))^3 ... =', sp.Rational(1,2)*1/(sp.Rational(3,2))**3)

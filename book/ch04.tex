@@ -1,0 +1,125 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch04.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Growth and Lensing}\label{ch:growth}
+
+\begin{flushright}\itshape
+``Gravity weighs the dark sector as a whole.\\
+It does not ask how the total is divided.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The expansion history tests the dark clock through its background. The growth of
+structure tests it through its perturbations. This chapter shows that, at the
+precision of current data, the dark clock grows structure exactly as a standard
+dynamical dark energy with the same expansion history does, and explains why. The
+reason --- the \emph{dark degeneracy} --- also explains why a naive comparison of
+``$\sigma_8$'' values would be misleading.
+
+% -----------------------------------------------------------------------------
+\section{The perturbation equations}\label{sec:growth-eqs}
+
+In the gauge where the clock is the time coordinate ($\delta\varphi = 0$, the
+synchronous gauge comoving with the dust), the potential is exactly homogeneous,
+$\delta V = 0$. The linear equations for the dust contrast $\delta_c$, the baryon
+contrast $\delta_b$ and the perturbed expansion rate $\delta\theta$ are
+(Chapter~\ref{ch:clock}, Section~\ref{sec:clock-perturbations})
+\begin{align}
+  \dot\delta_c &= -\delta\theta + \Gamma\,\delta_c,
+  \qquad \Gamma\equiv\dot V/\bar\varepsilon,\label{eq:growth-c}\\
+  \dot\delta_b &= -\delta\theta,\label{eq:growth-b}\\
+  \dot{\delta\theta} + 2H\,\delta\theta &= -\tfrac12\big(\bar\varepsilon\,\delta_c
+  + \bar\rho_b\,\delta_b\big)\qquad(8\pi G = 1).\label{eq:growth-theta}
+\end{align}
+Two features matter.
+
+\paragraph{The extra term is a relabelling.} The term $\Gamma\delta_c$ in
+\eqref{eq:growth-c} looks like a new effect, but it is not. The \emph{absolute}
+perturbation of the dust density obeys
+\begin{equation}
+  \frac{d}{dt}\big(a^3\,\bar\varepsilon\,\delta_c\big) = -a^3\,\bar\varepsilon\,\delta\theta,
+\end{equation}
+from which $\dot V$ has disappeared. The energy that the potential gives to or takes
+from the dust is \emph{uniform per unit proper volume} (because $\delta V = 0$): it
+changes the mean density $\bar\varepsilon$, and therefore the \emph{relative} contrast
+$\delta_c$, without changing the absolute density perturbation $\delta\varepsilon$
+directly.
+
+\paragraph{No scale dependence.} There is no pressure term and no sound speed. The
+dust clusters identically on all scales, and gravity is not modified: the dark clock
+has no Jeans scale, no fifth force, and no scale-dependent effective Newton constant.
+
+% -----------------------------------------------------------------------------
+\section{The dark degeneracy}\label{sec:growth-degeneracy}
+
+Einstein's equations respond only to the total energy--momentum tensor. Any two
+models with the same total dark $T_{\mu\nu}$, background and perturbations, are
+indistinguishable by gravity alone, however they split it into ``dark matter'' and
+``dark energy''~\cite{Kunz2009}. The dark clock and an uncoupled $w_0w_a$ fluid on top
+of CDM have the same background by construction once the potential is reconstructed.
+Their perturbations differ only through the way the exchanged energy is distributed:
+in the dark clock it is uniform per proper volume; in the uncoupled model the dark
+energy does not cluster at all on sub-horizon scales. In linear theory these two
+statements are almost the same, and the growth histories coincide to within a few per
+cent. Chapter~\ref{ch:clusters} shows where they finally differ: in the non-linear
+regime of collapsed objects.
+
+% -----------------------------------------------------------------------------
+\section{Results}\label{sec:growth-results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig3_croissance}
+\caption{(a) The growth observable $f\sigma_8(z)$ for $\Lambda$CDM, $w_0w_a$ and the
+dark clock, compared with eBOSS DR16 redshift-space distortions. (b) The absolute
+density contrast relative to $\Lambda$CDM.}
+\label{fig:growth}
+\end{figure}
+
+\paragraph{Velocities.} The redshift-space-distortion observable $f\sigma_8(z)$
+measures the velocity field. It agrees to $1\%$ between $\Lambda$CDM, $w_0w_a$ and
+the dark clock, with $\chi^2\approx6$ for the six eBOSS DR16 points~\cite{eBOSS2021}
+in each case (Figure~\ref{fig:growth}a).
+
+\paragraph{Lensing.} Gravitational lensing responds to the absolute density contrast
+$\delta\rho$. Relative to $\Lambda$CDM it differs by $0$ to $2\%$ over the whole
+history: $+2.2\%$ at $z=0$ for the dark clock, against $+1.8\%$ for $w_0w_a$
+(Figure~\ref{fig:growth}b).
+
+\paragraph{A labelling effect.} If one insists on calling the whole dust ``dark
+matter'', the dark clock has $\Omega_m\simeq0.42$ today and a ``$\sigma_8$'' of
+$0.62$. These numbers look alarming and mean nothing. The dust added since
+$z\approx0.8$ by the energy exchange is uniform and does not cluster; it raises the
+mean and lowers the relative contrast, while the absolute perturbations --- which are
+what lensing and dynamics see --- are unchanged. The $S_8$ values published by weak
+lensing surveys are derived assuming $\Lambda$CDM and cannot be compared directly with
+the dark clock's labels. The meaningful comparison is the one made above, at the level
+of observables.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Why the dark clock does not explain a low $S_8$}]
+A lower clustering amplitude than predicted by the CMB was reported for several years
+by weak-lensing surveys. The dark clock cannot produce it in its minimal form: it has
+no sound speed and no scale-dependent gravity, so it cannot suppress small-scale power.
+Adding a higher-derivative term $\gamma(\Box\varphi)^2$ gives the dust a sound speed,
+but the value needed to lower $S_8$ would erase the small-scale structure seen in the
+Lyman-$\alpha$ forest (Chapter~\ref{ch:cutoff}). The question has in any case lost
+much of its urgency: the final Kilo-Degree Survey analysis finds an $S_8$ consistent
+with Planck~\cite{KiDS2025}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Summary}
+
+\begin{itemize}
+\item The dark clock has no sound speed and no modification of gravity; its dust
+  clusters like CDM on all scales.
+\item The energy exchange changes the mean dust density, not the absolute
+  perturbations. Growth and lensing agree with $w_0w_a$ at the $1$--$2\%$ level.
+\item At the precision of current data the dark clock and a standard dynamical dark
+  energy are observationally equivalent in linear theory. The difference appears in
+  collapsed objects.
+\end{itemize}

@@ -1,0 +1,419 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: ch10.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Information, Entanglement and the Trace}\label{ch:information}
+
+\begin{flushright}\itshape
+``Geometry may be what entanglement looks like\\
+when there is enough of it.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The idea that started the Dark Geometry programme was not mimetic gravity. It was
+the intuition that the conformal mode of spacetime --- its local scale --- might
+be tied to information: to how much entanglement a region holds, compared with
+the most it could hold. This chapter takes that intuition seriously and asks what
+survives when it is made precise. The results summarised here are derived in full, with symbolic checks, in~\cite{Hertault2026a,Hertault2026b}.
+
+The answer has three parts. The simplest version, a pointwise law between the
+conformal factor and an entropy ratio, does not survive
+(Section~\ref{sec:info-pointwise}). A more careful version, an equilibrium
+principle for causal diamonds, does survive as a conjecture, and it has
+non-trivial consequences that can be derived exactly
+(Sections~\ref{sec:info-trace}--\ref{sec:info-equilibrium}). Combined with the
+dark clock, it closes the theory and leads to a testable statement about dark
+energy (Sections~\ref{sec:info-closure}--\ref{sec:info-secondlaw}).
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The \emph{principle} stated in Section~\ref{sec:info-equilibrium} is a
+conjecture$^\dag$. Everything \emph{derived} from it is established, in the sense
+of this book: it follows from the stated assumptions and has been checked by
+computer algebra. No result of Chapters~2--9 depends on this chapter.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Geometry and information: what is known}\label{sec:info-known}
+
+Four results, all established, make the intuition reasonable.
+
+\paragraph{Black-hole entropy.} A black hole carries an entropy proportional to the
+area of its horizon, $S_{\rm BH} = A/4G$~\cite{Bekenstein1973,Hawking1975}. The
+information content of a region of spacetime is bounded by an area, not a volume.
+
+\paragraph{The area law of entanglement.} In any quantum field theory the vacuum
+entanglement entropy of a region scales with the area of its boundary,
+$S_{\rm ent} = \eta A/\epsilon^{D-2} + \dots$, where $\epsilon$ is an ultraviolet
+cutoff~\cite{Bombelli1986,Srednicki1993}. The coefficient is not universal and
+diverges as $\epsilon\to0$. If gravity is induced by the matter fields, the
+Bekenstein--Hawking entropy is itself entanglement entropy, with the cutoff
+identified with the Planck length~\cite{Jacobson1994}.
+
+\paragraph{Ryu--Takayanagi.} In holographic theories, the entanglement entropy of a
+boundary region equals the area of the minimal bulk surface anchored on it,
+divided by $4G$~\cite{RT2006}. Spacetime connectivity in the bulk is tied to
+entanglement on the boundary~\cite{VanRaamsdonk2010}.
+
+\paragraph{Tensor networks.} Networks such as MERA, built to represent the ground
+states of critical systems, reproduce the area law and have the discrete geometry
+of a hyperbolic space~\cite{Swingle2012}: an explicit, if schematic, example of
+geometry emerging from a pattern of entanglement.
+
+\noindent
+And one more, which will turn out to be the key:
+
+\paragraph{Gravity as thermodynamics.} Einstein's equation can be derived from the
+Clausius relation $\delta Q = T\,dS$ applied to all local Rindler horizons, with
+$S\propto A$~\cite{Jacobson1995}, and from the stationarity of the entanglement
+entropy of small causal diamonds at fixed volume~\cite{Jacobson2016}.
+
+% -----------------------------------------------------------------------------
+\section{Why a pointwise law fails}\label{sec:info-pointwise}
+
+The most direct way to tie the conformal mode to information is a pointwise
+relation,
+\begin{equation}
+  e^{4\sigma(x)} \stackrel{?}{=} \frac{S_{\rm ent}(x)}{S_{\rm Bek}(x)},
+  \label{eq:pointwise}
+\end{equation}
+identifying the volume factor $\sqrt{-g}/\sqrt{-\hat g} = e^{4\sigma}$ with the
+fraction of the Bekenstein bound actually used by entanglement. Four problems
+prevent this from being a law of physics.
+\begin{enumerate}
+\item \textbf{The numerator diverges.} The total entanglement entropy is
+  ultraviolet-divergent and cutoff-dependent. The bounds that would give the ratio a
+  meaning, such as Casini's form of the Bekenstein bound,
+  $\Delta S \le \Delta\langle K\rangle$~\cite{Casini2008}, apply to differences from
+  the vacuum, not to the total entropy, which the vacuum carries at zero energy.
+\item \textbf{The numerator is not scale-invariant.} With a physical cutoff the area
+  term scales as $e^{2\sigma}$ under a rescaling of the metric. Treating $S_{\rm ent}$
+  as a quantity of conformal weight zero, which \eqref{eq:pointwise} implicitly
+  does, is not justified; only relative entropies and other UV-finite quantities
+  are conformally invariant.
+\item \textbf{The ratio does not compose simply.} For independent regions, entropies
+  add and Bekenstein bounds add: the ratio of the union is a weighted average of the
+  two ratios, not their product. No algebraic structure on the ratio follows from
+  composition.
+\item \textbf{The left-hand side is not a scalar.} With $\det\hat g = -1$,
+  $e^{4\sigma} = \sqrt{-g}$ is a density. Equating it to a scalar is invariant only
+  under volume-preserving diffeomorphisms: the relation has the structure of
+  unimodular gravity, with a prescribed volume form~\cite{BarvinskyKamenshchik2017}.
+\end{enumerate}
+
+\noindent
+The fourth point is a clue rather than only an objection. Unimodular gravity is the
+theory in which the conformal mode is released \emph{globally}
+(Chapter~\ref{ch:clock}, Section~\ref{sec:unimodular}), and its free quantity is
+$\Lambda$. This suggests that an information principle for the conformal mode
+should be a principle for $\Lambda$ --- for the trace --- and not a local identity.
+
+% -----------------------------------------------------------------------------
+\section{What thermodynamics leaves free: the trace}\label{sec:info-trace}
+
+Both thermodynamic derivations of Einstein's equation leave exactly one quantity
+undetermined.
+
+\paragraph{Clausius.} Imposing $\delta Q = T\,dS$ with $S = \eta A$ on every local
+Rindler horizon gives $R_{ab} + f g_{ab} = 8\pi G\,T_{ab}$ with an undetermined
+function $f$, and $G = 1/(4\eta)$. The Bianchi identity and $\nabla^a T_{ab} = 0$
+then force $f = -R/2 + \Lambda$ with $\Lambda$ a constant~\cite{Jacobson1995}.
+
+\paragraph{Entanglement equilibrium.} Stationarity of the entanglement of small
+diamonds at fixed volume gives $G_{ab} + \Lambda g_{ab} = 8\pi G\langle T_{ab}\rangle$,
+again with $\Lambda$ undetermined~\cite{Jacobson2016}.
+
+\noindent
+In both cases the trace-free part of the field equations is fixed and the trace is
+fixed only up to a constant: this is the structure of unimodular gravity. The
+undetermined direction is the zero mode of the conformal factor. Writing
+$g_{\mu\nu} = e^{2\sigma}\hat g_{\mu\nu}$, the variation of the action with respect
+to $\sigma$ \emph{is} the trace of the field equations. Hence:
+
+\begin{keyresult}
+A principle that fixes the conformal mode beyond general relativity must be a
+principle for the trace, that is, for $\Lambda$. Otherwise it over-determines
+Einstein's equation.
+\end{keyresult}
+
+\noindent
+General relativity itself is blind to this direction. For a small causal diamond in
+flat space, with edge a sphere of radius $\ell$ and mean curvature $k = (D-2)/\ell$,
+the first law of causal diamonds~\cite{JacobsonVisser2019} contains the
+gravitational combination $\delta A - k\,\delta V$. Under a homogeneous dilatation
+$\sigma\to\sigma+\delta\sigma$, $\delta A = (D-2)A\,\delta\sigma$ and
+$\delta V = (D-1)V\,\delta\sigma$; since $A = (D-1)V/\ell$ for a ball,
+$\delta A - k\,\delta V = 0$ identically. A pure rescaling costs nothing
+gravitationally. Whatever fixes it must come from elsewhere.
+
+% -----------------------------------------------------------------------------
+\section{An entanglement-equilibrium principle$^\dag$}\label{sec:info-equilibrium}
+
+\subsection{Ingredients and their conformal weights}
+
+Consider a small causal diamond in $D$ spacetime dimensions, whose edge is a sphere
+of physical radius $\ell = e^{\sigma}\hat\ell$ bounding a ball of volume
+$V\propto e^{(D-1)\sigma}$, with $\sigma$ homogeneous on the diamond.
+
+\paragraph{The modular Hamiltonian.} For a conformal field theory in the vacuum, the
+modular Hamiltonian of a ball is local~\cite{HislopLongo1982,CHM2011}:
+\begin{equation}
+  K = 2\pi\int_B \frac{\ell^2 - r^2}{2\ell}\,T_{00}\,dV .
+  \label{eq:modularK}
+\end{equation}
+For a general field theory this holds at leading order in a small diamond. $K$ is
+dimensionless --- it is a product $\beta E$ --- so the normalisation of time cancels
+in it. Using $\langle r^2\rangle_B = (D-1)\ell^2/(D+1)$, a uniform density gives
+$K = 2\pi\rho V\ell/(D+1)$.
+
+\paragraph{Weights.} For a perfect fluid of equation of state $w$, rescaled
+adiabatically, $\rho\propto e^{-(D-1)(1+w)\sigma}$, so
+$K\propto\rho V\ell\propto e^{[1-(D-1)w]\sigma}$. The weight is $D$ for the vacuum,
+$1$ for dust and $0$ for radiation. Summing over components,
+\begin{equation}
+  \frac{dK}{d\sigma} = \frac{2\pi\ell V}{D+1}\big(\rho - (D-1)p\big)
+  = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big).
+  \label{eq:dKdsigma}
+\end{equation}
+This is the dilatation Ward identity: the response of the modular energy to a
+rescaling is the trace of the stress tensor.
+
+\paragraph{Entanglement.} With a physical ultraviolet regulator, the area law
+$S_{\rm ent} = \eta A + \dots$ has weight $D-2$. Define the \emph{entanglement
+saturation}
+\begin{equation}
+  I \equiv \frac{S_{\rm ent}}{S_{\rm BH}} = 4G\eta,\qquad S_{\rm BH} = \frac{A}{4G},
+\end{equation}
+which is scale-invariant. $I = 1$ is the induced-gravity case, where all of the
+Bekenstein--Hawking entropy is entanglement entropy; $I<1$ means the entanglement
+is below saturation.
+
+\subsection{The principle and the equilibrium theorem}
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
+  title={\bfseries Principle$^\dag$ (conformal equilibrium of causal diamonds)}]
+The conformal mode of a causal diamond extremises its modular free energy
+\[
+  \Phi(\sigma) = \langle K\rangle(\sigma) - S_{\rm ent}(\sigma)
+\]
+at fixed $\Lambda$ and fixed state.
+\end{tcolorbox}
+
+\noindent
+Up to a constant, $\Phi = \Delta\langle K\rangle - \Delta S$ is the relative entropy
+of the state to the vacuum modular state, which is non-negative and minimal in
+equilibrium. The principle is the dilatation component of the free conformal energy
+of Jacobson and Visser~\cite{JacobsonVisser2019}, with the actual entanglement
+entropy in place of $A/4G$. It is the only new assumption of this chapter.
+
+\begin{theorem}[Trace law]\label{thm:tracelaw}
+For a homogeneous conformal mode, $\Phi'(\sigma) = 0$ if and only if
+\begin{equation}
+  (D-2)\,S_{\rm ent} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big).
+  \label{eq:tracelaw}
+\end{equation}
+If the vacuum dominates, the stationary point is unique and is a minimum.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:dKdsigma}, $d\langle K\rangle/d\sigma$ is the right-hand side, and
+$dS_{\rm ent}/d\sigma = (D-2)S_{\rm ent}$. For the vacuum alone,
+$\Phi = k\,e^{D\sigma} - s\,e^{(D-2)\sigma}$ with $k,s>0$, whose unique stationary
+point is $e^{2\sigma_*} = (D-2)s/(Dk)$, with
+$\Phi''(\sigma_*) = 2(D-2)s\,e^{(D-2)\sigma_*}>0$.
+\end{proof}
+
+\noindent
+With $S_{\rm ent} = IA/4G$ and $A = (D-1)V/\ell$,
+\begin{equation}
+  I = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)}
+  \;\xrightarrow{D=4}\;
+  I = \frac{4\pi}{15}\,G\ell^2\,(4\rho_\Lambda + \rho_{\rm m}),
+  \label{eq:I-trace}
+\end{equation}
+where $4\rho_\Lambda + \rho_{\rm m}$ is $-T^\mu{}_\mu$ for vacuum plus dust.
+
+\subsection{Four consequences}
+
+\paragraph{1. Radiation drops out.} Radiation is traceless and has modular weight
+zero: it does not enter the equilibrium, exactly as it does not enter the trace of
+Einstein's equation.
+
+\paragraph{2. The holographic scaling of the vacuum energy is derived.} For a
+saturated diamond ($I=1$) containing only vacuum energy, \eqref{eq:I-trace} gives
+\begin{equation}
+  \rho_\Lambda = \frac{(D-2)(D^2-1)}{8\pi G D\,\ell^2}
+  \;\xrightarrow{D=4}\; \rho_\Lambda = \frac{15}{16\pi G\,\ell^2}.
+\end{equation}
+This is the scaling $\rho_\Lambda\propto 1/(G\ell^2)$ proposed by Cohen, Kaplan and
+Nelson~\cite{CKN1999} and used in holographic dark energy~\cite{Li2004}, where it is
+an input. Here it is an output. The coefficient depends on the weight function in
+\eqref{eq:modularK}; only the scaling is robust.
+
+\paragraph{3. The missing trace equation.} Combined with the trace of Einstein's
+equation, $R = 16\pi G(-T^\mu{}_\mu)/(D-2)$,
+\begin{equation}
+  I = \frac{R\,\ell^2}{2(D^2-1)} \;\xrightarrow{D=4}\; I = \frac{R\,\ell^2}{30}.
+\end{equation}
+The entanglement saturation of a diamond measures its curvature in units of
+$\ell^{-2}$. The principle supplies the trace component that the thermodynamic
+derivations leave free.
+
+\paragraph{4. The equilibrium sits at the horizon scale.} For $I = 1$ the
+equilibrium size, compared with the de Sitter radius
+($8\pi G\rho_\Lambda L_{\rm dS}^2 = (D-1)(D-2)/2$), is
+\begin{equation}
+  \frac{\ell_{\rm eq}^2}{L_{\rm dS}^2} = 2 + \frac{2}{D}
+  \;\xrightarrow{D=4}\; \frac{5}{2}.
+\end{equation}
+For $\ell\ll\ell_{\rm eq}$, $\Phi'<0$: a small diamond is not in conformal
+equilibrium, and its conformal mode is fixed by Einstein's equation as usual. Only
+diamonds of the size of the horizon equilibrate. The principle is therefore an
+\emph{infrared} law: it fixes $\Lambda\sim I/(G\ell_H^2)$ per horizon, not a local
+field $\sigma(x)$.
+
+\paragraph{The relation for the conformal mode.} Writing the entropy and the vacuum
+modular energy in reference quantities and choosing the saturated equilibrium
+diamond as reference, the equilibrium reads
+\begin{equation}
+  e^{2\sigma} = I \quad\Longleftrightarrow\quad
+  \frac{\sqrt{-g}}{\sqrt{-\hat g}} = e^{D\sigma} = I^{D/2}.
+  \label{eq:e2sigma}
+\end{equation}
+The exponent $2$ is the difference between the weight of the vacuum ($D$) and that
+of the area ($D-2$), independent of $D$. This is the precise form that the
+intuition \eqref{eq:pointwise} takes once the weights are treated correctly. It
+holds coarse-grained at the horizon scale, not pointwise.
+
+\paragraph{Limitation.} At $\ell\sim L_{\rm dS}$ the flat-space modular Hamiltonian
+is no longer controlled, and the order-one coefficients ($5/2$, $15/16\pi$, $1/30$)
+are indicative only. The scalings and the trace structure of \eqref{eq:tracelaw} do
+not depend on them.
+
+% -----------------------------------------------------------------------------
+\section{Closing the dark clock$^\dag$}\label{sec:info-closure}
+
+In the dark clock (Chapter~\ref{ch:clock}) the trace equation is used up by the
+dust, and the potential $V(t)$ is a free function. The trace law
+\eqref{eq:tracelaw} is a law for the trace. The two act on the same sector, and they
+can be combined.
+
+The dark clock fluid has $\rho = \varepsilon + V$, $p = -V$, so its trace is
+$-T^\mu{}_\mu = \varepsilon + 4V$. Take the Hubble diamond, $\ell = 1/H$, in four
+dimensions, and use Friedmann's equation $H^2 = 8\pi G\rho_{\rm tot}/3$.
+Equation~\eqref{eq:I-trace} becomes
+\begin{equation}
+  I = \frac{\rho_{\rm tot} - 3p_{\rm tot}}{10\,\rho_{\rm tot}}
+    = \frac{1 - 3w_{\rm tot}}{10},
+  \label{eq:I-w}
+\end{equation}
+and, solving for the potential,
+\begin{equation}
+  V(t) = \frac{10\,I(t)\,\rho_{\rm tot} - \rho_b - \varepsilon}{4}.
+  \label{eq:V-closure}
+\end{equation}
+
+\noindent
+This dictionary has four entries.
+\begin{itemize}
+\item \textbf{Mimetic metric and trace law correspond exactly.} The mimetic metric
+  $g = P\tilde g$ has $P = e^{2\sigma}$, and the trace law reads $e^{2\sigma} = I$:
+  hence $P = I$. The norm of the clock gradient in the auxiliary metric is the
+  entanglement saturation of the horizon.
+\item \textbf{The cosmic history of $I$.} Radiation era $I = 0$; matter era
+  $I = 1/10$; today $I\simeq0.31$ in $\Lambda$CDM ($0.29$ with the DESI
+  reconstruction); de Sitter $I = 2/5$.
+\item \textbf{No phantom $\Leftrightarrow I\le 2/5$.} The condition $\varepsilon\ge0$
+  is $w_{\rm tot}\ge-1$, that is $I\le 2/5$.
+\item \textbf{Why an early dark clock cannot raise $H_0$.} In the radiation era
+  $I\to0$: the trace law leaves no room for an early potential, consistent with the
+  failure of mimetic early dark energy found in Chapter~9.
+\end{itemize}
+
+\noindent
+And one negative statement. \textbf{The trace law does not predict $\Lambda$ by
+itself.} It replaces the free function $V(t)$ by the free function $I(t)$. If $I$
+were constant, $\Lambda$ would track $H^2$, which is excluded by the data
+(Chapter~9). The principle becomes predictive only together with a law for $I(t)$.
+
+% -----------------------------------------------------------------------------
+\section{A second law$^\dag$, and the data}\label{sec:info-secondlaw}
+
+If $I$ is an entanglement saturation, a natural candidate for that law is a second
+law:
+\begin{equation}
+  \frac{dI}{dt}\ge 0
+  \quad\Longleftrightarrow\quad
+  \frac{dw_{\rm tot}}{dt}\le 0 ,
+\end{equation}
+by \eqref{eq:I-w}: the total equation of state of the universe never increases.
+$\Lambda$CDM satisfies it at all times, going from $w_{\rm tot} = 1/3$ to $0$ to
+$-1$. A dark energy that ``thaws'' --- whose equation of state rises toward zero ---
+would eventually violate it.
+
+\paragraph{The test.} The law was confronted with DESI DR2 BAO, Pantheon+ and Planck
+distance priors, using a free dark-energy density at four spline nodes, so that no
+parametric form is imposed.
+\begin{itemize}
+\item Imposing the law costs nothing in $\chi^2$ (the best fit obeys it): the DESI preference for
+  dynamical dark energy is obtained without violating it.
+\item It holds for about half of the posterior on $0<z<2$.
+\item Its violations are concentrated at $z\simeq0.8$ --- exactly where the
+  reconstructed dark-clock potential reaches its maximum and the energy flow between
+  dust and potential reverses (Chapter~3) --- and they are small: the median relative
+  drop of $I$ is below $1\%$.
+\item Today $I$ increases in every sample.
+\end{itemize}
+
+\begin{keyresult}
+\textbf{Prediction$^\dag$.} If the second law holds, the thawing of dark energy
+suggested by the extrapolation of the $w_0w_a$ fit to DESI must stop now: the slope
+of $w_{\rm tot}$ at $z<0.3$ cannot be positive in the future. This is a statement
+about the late-time behaviour of dark energy that future surveys can check.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{What is derived, what is assumed}\label{sec:info-status}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.72\textwidth}@{}}
+\toprule
+\textbf{Derived} & the identification of the free direction with $\Lambda$; the
+weights $(D, 1, 0, D-2)$; the trace law~\eqref{eq:tracelaw}; the decoupling of
+radiation; the scaling $\rho_\Lambda\propto 1/(G\ell^2)$; $I = R\ell^2/30$; the
+horizon-scale equilibrium; $e^{2\sigma} = I$; the closure~\eqref{eq:V-closure} of
+the dark clock and its dictionary.\\
+\textbf{Assumed} & the principle of Section~\ref{sec:info-equilibrium}$^\dag$; a
+physical ultraviolet regulator; the form~\eqref{eq:modularK} of the modular
+Hamiltonian; the second law$^\dag$.\\
+\textbf{Not controlled} & order-one coefficients at the horizon scale.\\
+\textbf{Not derived} & the value of $I$; the Hawking and Unruh temperatures, which
+enter through the modular Hamiltonian (Bisognano--Wichmann, Hislop--Longo).\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\paragraph{How it can fail.} (a) A computation of the entanglement saturation of a
+Hubble-sized diamond inconsistent with $I = R\ell^2/30$. (b) An argument that the
+entropy relevant to the conformal mode has zero conformal weight: the principle would
+then have no equilibrium at all. (c) A measured late-time rise of $w_{\rm tot}$,
+which would falsify the second law.
+
+\begin{tcolorbox}[colback=yellow!4,colframe=orange!60!black,boxrule=0.6pt,
+  title={\bfseries Box$^\ast$ --- Volume and area in four dimensions}]
+If spacetime volume counts discrete elements, as in causal set theory, Poisson
+fluctuations give $\delta\Lambda\sim 1/\sqrt{N_{\rm vol}}$. For a diamond of size
+$\ell$, $\sqrt{N_{\rm vol}}\sim(\ell/\ell_P)^{D/2}$ while the number of Planck areas
+on its edge is $N_{\rm area}\sim(\ell/\ell_P)^{D-2}$. The two coincide only in
+$D = 4$$^\ast$: in four dimensions, the fluctuation in the number of volume
+elements of a diamond equals its Bekenstein--Hawking entropy, giving the same scaling
+$\rho_\Lambda\sim 1/(G\ell^2)$ as the trace law. This may hint at a microscopic origin
+of the principle. It may also be a coincidence of exponents; nothing in this book
+depends on it.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------

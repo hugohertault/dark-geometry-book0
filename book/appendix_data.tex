@@ -1,0 +1,153 @@
+% Dark Geometry, Book Zero: One Field, Two Regimes (second version)
+% File: appendix_data.tex
+% (c) Hugo Hertault 2026, CC BY 4.0
+
+\chapter{Data, Likelihood and Reproducibility}\label{app:methods}
+
+\noindent
+Every number in this book that comes from a fit to data was obtained with one likelihood
+and one code. This appendix gives the exact definitions, so that any result can be checked
+independently, and explains how to rerun the analyses.
+
+% -----------------------------------------------------------------------------
+\section{Units and constants}
+
+Distances are in Mpc, $c = 1$, and the Hubble rate is written $H = h/\mathcal{D}$ with
+$\mathcal{D} = c/(100\,{\rm km\,s^{-1}}) = 2997.92458$\,Mpc. Densities are expressed in units in which
+$H^2 = \sum_i\rho_i$ (that is, $8\pi G/3$ is absorbed), so that $\rho_i = \omega_i\,a^{-3(1+w_i)}/\mathcal{D}^2$ for a
+component with physical density parameter $\omega_i = \Omega_ih^2$. The radiation density is
+$\omega_r = \omega_\gamma(1 + 0.2271N_{\rm eff})$ with $\omega_\gamma = 2.4728\times10^{-5}$ ($T_{\rm CMB} = 2.7255$\,K)
+and $N_{\rm eff} = 3.044$. Neutrinos are treated as massless.
+
+% -----------------------------------------------------------------------------
+\section{Distances}
+
+On a grid in $\ln a$, the comoving distance is
+\[
+  D_M(a) = \int_a^1\frac{d\ln a'}{a'H(a')},
+\]
+replaced by $\sinh(\sqrt{\Omega_k}H_0D_M)/(\sqrt{\Omega_k}H_0)$ (or $\sin$) when curvature is free.
+Then $D_H = 1/H$, $D_V = (zD_M^2D_H)^{1/3}$ and $D_L = (1 + z_{\rm hel})D_M(z_{\rm HD})$, where $z_{\rm hel}$ and
+$z_{\rm HD}$ are the heliocentric and Hubble-diagram redshifts of each supernova.
+
+\paragraph{Sound horizon.} With $R_b = 3\omega_ba/(4\omega_\gamma)$ and $c_s = 1/\sqrt{3(1 + R_b)}$,
+\[
+  r_s(a) = \int_0^a\frac{c_s\,d\ln a'}{a'H(a')} .
+\]
+The redshifts of recombination $z_*$ and of the drag epoch $z_d$ are computed with the fitting formulas
+of Hu and Sugiyama and of Eisenstein and Hu, and the two horizons are rescaled by constant factors so
+that a Planck 2018 cosmology gives $r_s(z_*) = 144.43$\,Mpc and $r_d = 147.09$\,Mpc. The rescaling
+removes the known per-cent offsets of the fitting formulas and leaves derivatives with respect to the
+late-time expansion unchanged.
+
+% -----------------------------------------------------------------------------
+\section{The three likelihoods}
+
+\subsection{BAO}
+
+DESI DR2 measurements of $D_M/r_d$, $D_H/r_d$ and $D_V/r_d$ at seven effective redshifts, with their full
+covariance, from the public files \texttt{desi\_gaussian\_bao\_ALL\_GCcomb}~\cite{DESI2025}:
+\[
+  \chi^2_{\rm BAO} = \Delta^TC_{\rm BAO}^{-1}\Delta,\qquad \Delta_i = \frac{D_{X_i}(z_i)}{r_d} - d_i .
+\]
+
+\subsection{Supernovae}
+
+Pantheon+ corrected magnitudes $m_b$ with the full statistical and systematic covariance $C$, for
+$z_{\rm HD}>0.01$, without the SH0ES Cepheid hosts~\cite{Brout2022}. With $\mu = 5\log_{10}(D_L/{\rm Mpc}) + 25$
+and residuals $r = m_b - \mu$, the absolute magnitude $M$ is marginalised analytically with a flat prior:
+\[
+  \chi^2_{\rm SN} = r^TC^{-1}r - \frac{(u^TC^{-1}r)^2}{u^TC^{-1}u},\qquad u = (1,\dots,1).
+\]
+This makes the supernovae sensitive only to relative distances. It is why the Hubble constant in this book
+comes from the CMB and BAO, not from the distance ladder.
+
+\subsection{CMB distance priors}
+
+Planck 2018 distance priors on $(R,\ell_A,\omega_b)$ with $n_s$ marginalised~\cite{Chen2019}:
+\[
+  R = \sqrt{\omega_m}\,\frac{D_M(z_*)}{\mathcal{D}},\qquad \ell_A = \frac{\pi D_M(z_*)}{r_s(z_*)},
+\]
+with means $(1.7502,\,301.471,\,0.02236)$, standard deviations $(0.0046,\,0.0895,\,0.00015)$ and
+correlation matrix
+\[
+  \begin{pmatrix}1 & 0.46 & -0.66\\ 0.46 & 1 & -0.33\\ -0.66 & -0.33 & 1\end{pmatrix}.
+\]
+The total is $\chi^2 = \chi^2_{\rm BAO} + \chi^2_{\rm SN} + \chi^2_{\rm CMB}$.
+
+\subsection{Validity of the distance priors}
+
+Distance priors summarise the CMB for models that do not alter physics before recombination. For the
+dark clock this holds whenever $V/\rho_{\rm tot}$ is negligible at $z\gtrsim1000$, which is true of every
+potential fitted in Chapters~\ref{ch:expansion}--\ref{ch:clusters} (Chapter~\ref{ch:expansion}). For early-time
+modifications (Chapter~\ref{ch:limits}), the full Planck spectra were used with the Boltzmann code CLASS.
+
+% -----------------------------------------------------------------------------
+\section{Reference results}
+
+\begin{table}[H]
+\centering\small
+\caption{Reference fits with the likelihood of this appendix.}
+\label{tab:app-ref}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lccl}
+\toprule
+Model & $\chi^2$ & $k$ & Best fit\\
+\midrule
+$\Lambda$CDM & $1422.03$ & 2 & $h = 0.683$, $\omega_c = 0.1197$\\
+dark clock, $V = V_0$ & $1422.01$ & 2 & identical to $\Lambda$CDM\\
+$w_0w_a$ & $1413.50$ & 4 & $w_0 = -0.849\pm0.054$, $w_a = -0.56\pm0.20$\\
+dark clock, cosine & $1415.35$ & 4 & Section~\ref{app:exp-cosine}\\
+$\rho_{\rm DE}$ at 4 spline nodes & $1410.00$ & 6 & Section~\ref{app:trace-test}\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent
+Here $k$ counts the parameters varied in the background fit ($\omega_b$ is fixed by the CMB prior and the
+supernova magnitude is marginalised). The $w_0w_a$ result agrees with the DESI DR2 analysis with
+Pantheon+.
+
+% -----------------------------------------------------------------------------
+\section{Perturbations and haloes}
+
+\paragraph{Linear growth.} The equations of Section~\ref{app:perturbations} are integrated in $\ln a$ from $a = 10^{-2}$
+with matter-era growing-mode initial conditions ($\delta_c = \delta_b = a$, $\delta\theta/H = -a$), on the background of each
+model. The redshift-space observable is the velocity divergence, $f\sigma_8(z) = \sigma_{8,0}\,(-\delta\theta/H)/\delta_m(0)$, and the
+lensing amplitude follows from the total matter perturbation. On a $\Lambda$CDM
+background the growth rate agrees with the standard result to $1\%$.
+
+\paragraph{Clusters.} The cluster counts of Chapter~\ref{ch:clusters} use spherical collapse in the dark-clock
+background, with the energy exchange included inside the collapsing region, which gives for each model the
+initial overdensity needed to collapse at redshift $z$; this is converted into an effective amplitude of
+fluctuations and inserted in the Sheth--Tormen mass function with an Eisenstein--Hu spectrum. Only ratios between models with the same $H(z)$ are quoted;
+absolute counts are not.
+
+\paragraph{Haloes.} Spherical collapse uses $3000$ radial shells with self-similar initial conditions
+(Section~\ref{app:bertschinger}). The multi-stream fraction uses $2\times10^6$ samples of the Doroshkevich
+distribution with an Eisenstein--Hu power spectrum normalised to $\sigma_8 = 0.81$ (Section~\ref{app:zeldovich}).
+
+% -----------------------------------------------------------------------------
+\section{Reproducing the results}
+
+All analyses are in the open repository that accompanies the book~\cite{Hertault2026c}, available at \url{https://github.com/hugohertault} and archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24877864}). The \LaTeX\ sources of this book and its symbolic checks are in the same place.
+\begin{itemize}
+\item \texttt{darkclock/} is a small Python package: constants, likelihood, dark-clock background, linear
+  growth.
+\item \texttt{derivations/} contains the symbolic checks of Chapter~\ref{ch:clock} (scripts \texttt{d01} to \texttt{d06}).
+\item \texttt{analyses/} contains one directory per result, numbered as in the repository.
+\item \texttt{data/fetch\_data.py} downloads the public DESI DR2 and Pantheon+ files; the CMB priors are written
+  in the code.
+\item \texttt{run\_all.sh} reruns all light analyses in dependency order; \texttt{run\_scans.sh} runs the larger
+  Monte Carlo scans.
+\end{itemize}
+The additional symbolic checks of the calculation sections at the end of the chapters (\texttt{a\_checks.py} to
+\texttt{d\_checks.py}) accompany the source of this book. They require Python~3.10 or later with
+\texttt{numpy}, \texttt{scipy}, \texttt{sympy} and \texttt{pandas}; the second-law test of
+Section~\ref{app:trace-test} additionally uses \texttt{emcee}.
+
+\begin{keyresult}
+\textbf{Reproducibility check.} Running the reference fit should return $\chi^2 = 1422.03$ for $\Lambda$CDM. If it
+does, the data files and the likelihood are correctly installed, and every other number in the book can be
+regenerated from the corresponding script.
+\end{keyresult}
