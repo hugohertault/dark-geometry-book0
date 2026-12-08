@@ -46,6 +46,7 @@ Figures 1 to 8 are produced by the companion code itself.
 ## Links
 
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
+* The Dark Geometry series on Zenodo: [zenodo.org/communities/dark-geometry](https://zenodo.org/communities/dark-geometry)
 * Companion code: [doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864)
 
 ## Licence
