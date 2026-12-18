@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch04_calculations.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \section{The calculations}\label{app:growth}
 
@@ -79,7 +79,8 @@ contrast $\delta_m$, the absolute density perturbation $\delta\rho = \bar\rho_m\
 divergence $-\delta\theta$. When the dark matter exchanges energy with a homogeneous component they
 separate, and only two of them are observable.
 \begin{itemize}
-\item \textbf{Lensing and the gravitational potential} measure $\delta\rho$, through the Poisson equation.
+\item \textbf{The gravitational potential}, and through it lensing, responds to $\delta\rho$, through the
+  Poisson equation.
 \item \textbf{Redshift-space distortions} measure the velocity divergence, through the peculiar motions
   of galaxies: $f\sigma_8$ is, in practice, $-\delta\theta/H$ normalised by the amplitude of fluctuations.
 \item The \textbf{relative contrast} $\delta_m = \delta\rho/\bar\rho_m$ depends on what one calls $\bar\rho_m$.
@@ -93,16 +94,17 @@ gives energy back to the dust, uniformly per unit proper volume, and the mean du
 $45\%$ above a conserved CDM by $z = 0$. The absolute perturbation $\delta\rho$ is unaffected by this
 uniform addition, so the relative contrast $\delta_m$ is diluted. The ``growth rate'' defined from it,
 $d\ln\delta_m/d\ln a$, becomes \emph{negative} today ($-1.29$), as if structures were dissolving. Nothing of
-the kind happens: the velocities and the potentials grow normally, within $1$--$2\%$ of $\Lambda$CDM.
+the kind happens: the velocities and the potentials grow normally, within $2\%$ of $\Lambda$CDM.
 
 The same effect produces the alarming labels quoted in Chapter~\ref{ch:growth}: if the whole dust is
-called dark matter, $\Omega_m\simeq0.42$ and the relative amplitude gives ``$\sigma_8$''$\,= 0.62$. These
-are statements about a convention. A survey that reports $S_8$ under the assumption of $\Lambda$CDM has
-converted its lensing measurement (which is a measurement of $\delta\rho$) into a $\sigma_8$ using
-$\Lambda$CDM's $\bar\rho_m(z)$; the comparison must be made at the level of the lensing signal itself.
+called dark matter, $\Omega_m\simeq0.42$ and the relative amplitude gives ``$\sigma_8$''$\,= 0.62$ for the
+reconstruction ($0.43$ and $0.59$ for the cosine). These are statements about a convention. A survey that
+reports $S_8$ under the assumption of $\Lambda$CDM has converted its lensing measurement into a $\sigma_8$
+using $\Lambda$CDM's $\bar\rho_m(z)$; the comparison must be made at the level of the lensing signal
+itself, which this book does not compute.
 
 % -----------------------------------------------------------------------------
-\subsection{Why the clock and an uncoupled fluid agree}\label{app:growth-degeneracy}
+\subsection{Why the clock and an uncoupled fluid nearly agree}\label{app:growth-degeneracy}
 
 Compare the dark clock with a model that has the same background but uncoupled CDM and a dark-energy
 fluid with sound speed $c_s = 1$. In the second model the dark energy is smooth on sub-horizon scales
@@ -116,13 +118,14 @@ the compression term. Physically: in both models the exchanged energy is homogen
 but in the clock it is carried by the dust and is subsequently compressed with it, whereas in the fluid
 model it stays smooth.
 
-For the DESI-like histories of this book, $\bar\varepsilon/\bar\rho_c$ lies between $0.95$ and $1$ for all
-$z>0.3$ and rises only in the last three and a half billion years. Integrated over the growth history, the difference
-in $\delta\rho$ is a few per cent at most: $+2.2\%$ relative to $\Lambda$CDM at $z = 0$ for the clock,
-against $+1.8\%$ for the uncoupled fluid. This is below the precision of current lensing surveys and
-explains why the two are degenerate in linear theory. The difference grows in the non-linear regime,
-where the compression is large: this is the origin of the cluster signature of Chapter~\ref{ch:clusters}
-and Section~\ref{app:clusters}.
+For the histories fitted in this book, $\bar\varepsilon/\bar\rho_c$ lies between $0.95$ and $1$ for all
+$z>0.37$ and rises only in the last four billion years. While the ratio is below one there is less dust to
+compress, and $\delta\rho$ falls behind that of the twin, by up to $1.7\%$ at $z = 0.3$--$0.5$; once the
+flow has reversed it catches up, and exceeds the twin by $0.5\%$ at $z = 0$. Relative to $\Lambda$CDM
+the reconstruction has $\delta\rho$ higher by $0.0$, $0.1$, $0.7$ and $2.2\%$ at $z = 0.3$, $0.5$, $1$ and
+$0$, against $1.7$--$1.8\%$ at all four redshifts for CPL. The two are nearly degenerate in linear theory.
+The difference grows in the non-linear regime, where the compression is large: this is the origin of the
+cluster signature of Chapter~\ref{ch:clusters} and Section~\ref{app:clusters}.
 
 % -----------------------------------------------------------------------------
 \subsection{Comparison with data}\label{app:growth-data}
@@ -131,10 +134,11 @@ and Section~\ref{app:clusters}.
 are $f\sigma_8 = 0.53\pm0.16$ ($z = 0.15$), $0.500\pm0.047$ ($0.38$), $0.455\pm0.039$ ($0.51$),
 $0.448\pm0.043$ ($0.70$), $0.315\pm0.095$ ($0.85$) and $0.462\pm0.045$ ($1.48$)~\cite{eBOSS2021}. Each model is
 normalised to $\sigma_8 = 0.811$ for the $\Lambda$CDM growth history and rescaled by its growth relative to
-$\Lambda$CDM, which assumes the same primordial amplitude for all models. All give $\chi^2\approx6$ for six
-points.
+$\Lambda$CDM, which assumes the same primordial amplitude for all models. All give $\chi^2 = 6.0$--$6.3$
+for six points; the test is diagonal, without covariances between the points.
 
-\paragraph{Lensing.} The comparison with weak lensing is made through the ratio of absolute density
-perturbations to $\Lambda$CDM, which enters the lensing power spectrum quadratically: a $2\%$ change in
-$\delta\rho$ is a $4\%$ change in the lensing power, comparable to current statistical errors, and equal
-within $1\%$ for the clock and the fluid model.
+\paragraph{Lensing.} The density perturbation enters the lensing power spectrum quadratically, so a
+difference of $1.7\%$ in $\delta\rho$ at $z\approx0.3$--$0.5$ could correspond
+to a few per cent in the shear power. Whether it does depends on the projection along the line of sight,
+on the source distributions and on the degeneracy with the amplitude of fluctuations. This is left for
+future work.

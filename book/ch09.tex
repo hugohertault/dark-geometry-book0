@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch09.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \chapter{What the Clock Cannot Do}\label{ch:limits}
 
@@ -15,18 +15,21 @@ closes a door that others would have spent years opening.''
 The dark clock unifies dark matter and dark energy and gives a natural reading of the
 DESI signal. It does not explain the value of the cosmological constant, and it does
 not resolve the Hubble tension. This chapter reports the attempts made to make it do
-both, and why each fails. The reasons are structural, which is what makes them worth
-reporting.
+both, and why each fails. Where the reasons are structural this is said, and it is
+what makes them worth reporting.
 
 % -----------------------------------------------------------------------------
 \section{The value of $\Lambda$}\label{sec:limits-lambda}
 
-The dark clock has two integration constants: $\Lambda$, from the global release of the
-conformal mode, and $\mathcal{C}$, the amplitude of the dust, from its local release
-($\rho_c a^3 = \mathcal{C}$). Can a physical principle relate them, and so fix
-$\Omega_\Lambda/\Omega_c$ or the value of $\Lambda$, without tuning?
+In the mimetic action a constant $V_0$ is a parameter. It becomes an integration
+constant when the theory is formulated unimodularly (Chapter~\ref{ch:clock}), and this
+is the reading adopted in this section. The dark sector then has two integration
+constants: $\Lambda$, from the global release of the conformal mode, and
+$\mathcal{C}$, the amplitude of the dust, from its local release
+($\rho_c a^3 = \mathcal{C}$ when $V$ is constant). Can a physical principle relate them,
+and so fix $\Omega_\Lambda/\Omega_c$ or the value of $\Lambda$, without tuning?
 
-\subsection{A no-go in a flat universe}
+\subsection{Global conditions in a flat universe}
 
 In a flat universe containing dust and $\Lambda$ the solution is
 \begin{equation}
@@ -35,7 +38,10 @@ In a flat universe containing dust and $\Lambda$ the solution is
   \Omega_\Lambda(t) = \tanh^2x .
 \end{equation}
 Changing $\mathcal{C}$ only rescales $a$, which is unobservable: \emph{in a flat universe
-$\mathcal{C}$ is not a physical quantity}. Any time-independent relation
+of dust and $\Lambda$ the total dust amplitude is not a physical quantity}. The
+statement concerns the total: when baryons are present, the ratio of the clock's dust
+to the baryons, $\Omega_c/\Omega_b$, is physical, and none of the conditions below
+addresses it. Any time-independent relation
 $F(\Lambda,\mathcal{C}) = 0$ is therefore either empty or involves a third scale --- the
 spatial curvature, matter--radiation equality, the Planck scale, or a maximal density.
 It can at best fix $\Lambda$ in units of that scale, while $\Omega_\Lambda/\Omega_c$
@@ -65,9 +71,11 @@ Null on-shell action, $\rho_\Lambda = \tfrac12\langle\rho_m\rangle$
 Closed universe, $GM\sqrt\Lambda = O(1)$ & $|\Omega_k|\sim\Omega_m$
  & excluded: data need $GM\sqrt\Lambda>10^3$\\
 Past-cone four-volume, $\Lambda\sqrt V$
- & $0.744$ today, monotonic in $x$ & tautology: restates the epoch\\
-Full causal-diamond four-volume & $\Lambda\sqrt V = 16.9$ for every $\Lambda$
- & no information\\
+ & $0.195$ at $\Omega_\Lambda = 0.29$, $0.744$ today, $1.86$ at $\Omega_\Lambda = 0.93$;
+   monotonic in $x$ & tautology: restates the epoch\\
+Full causal-diamond four-volume & infinite ($\Lambda\sqrt V = 7.7$, $11.6$, $16.9$, $24.3$
+   when cut at $x = 3$, $6$, $12$, $24$)
+ & no finite number without a cut-off\\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -80,38 +88,54 @@ one dimensionless invariant, constant in time,
 \begin{equation}
   \mu = \frac{\Omega_\Lambda\,\Omega_m^2}{|\Omega_k|^3}.
 \end{equation}
-A global condition fixing $\mu$ would predict $|\Omega_k| = (\Omega_\Lambda\Omega_m^2/\mu)^{1/3}$,
-independently of the epoch: the only sharp, testable number produced by any relation
-between the integration constants. DESI DR2 + CMB, $\Omega_k = 0.0023\pm0.0011$, give
-$\mu_{\rm obs}\approx5\times10^6$. The natural conditions fail badly:
+Up to a factor, this is the constant of motion that Lake introduced to discuss the
+flatness problem~\cite{Lake2005}. What is added here is its use as the quantity that
+any relation between $\Lambda$ and $\mathcal{C}$ must fix. A global condition fixing
+$\mu$ would predict $|\Omega_k| = (\Omega_\Lambda\Omega_m^2/\mu)^{1/3}$, independently of
+the epoch: the only sharp, testable number produced by any relation between the
+integration constants. DESI DR2 + CMB,
+$\Omega_k = 0.0023\pm0.0011$~\cite{ChenZaldarriaga2025}, give
+$\mu_{\rm obs}\approx5\times10^6$. Conditions with $\mu$ of order one are far from this.
+Imposing $\Omega_m + \Omega_\Lambda + \Omega_k = 1$ at the observed ratio
+$\Omega_m/\Omega_\Lambda$:
 \begin{center}\small
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{lcc}
 \toprule
-Condition on $\mu$ & predicted $|\Omega_k|$ & verdict\\
+Condition on $\mu$ & required $\Omega_k$ & comment\\
 \midrule
-Einstein static balance, $\mu = 4/27$ & $0.77$ & excluded ($\sim700\sigma$)\\
-$\mu = 1$ (no large number) & $0.41$ & excluded ($\sim370\sigma$)\\
-$GM\sqrt\Lambda = 1$ (closed) & $1.03$ & excluded ($\sim940\sigma$)\\
+Einstein static balance, $\mu = 4/27$ (closed) & $-3.3$ & \\
+$\mu = 1$, open & $+0.29$ & \\
+$\mu = 1$, closed & $-0.68$ & \\
+$GM\sqrt\Lambda = 1$ (closed) & none & no solution at this $\Omega_m/\Omega_\Lambda$\\
 \bottomrule
 \end{tabular}}
 \end{center}
-Compatibility needs $\mu\sim10^6$--$10^9$. This is the flatness problem in another guise:
+These curvatures are two to three orders of magnitude larger than the measured
+$|\Omega_k|\lesssim0.005$. We do not translate the gap into a number of standard
+deviations, because the likelihood is not Gaussian that far from its maximum. A
+direct fit replaces it: with $\Omega_k$ tied to the other parameters by the
+condition, the likelihood of this book gives $\Delta\chi^2 = +9.6\times10^3$ for
+$\mu = 1$ and $+1.1\times10^3$ for $\mu = 10^3$ relative to the flat fit, while
+$\mu = 10^6$ is acceptable ($\Delta\chi^2 = -4.4$, $\Omega_k = 0.0040$).
+
+Compatibility needs $\mu\gtrsim10^6$. This is the flatness problem in another guise:
 $\mu\sim1$ is natural without inflation, and with inflation $\mu$ is set by the number of
 extra e-folds, not by any property of the dark clock.
 
 \subsection{Quantum measures and observers}
 
 In unimodular gravity $\Lambda$ is conjugate to the four-volume~\cite{HT1989}; the dark
-clock adds $\mathcal{C}$ conjugate to $\varphi$. Since $\mathcal{C}$ is unphysical in a
-flat universe, only the distribution of $\Lambda$ matters, and $\varphi$ supplies the
+clock adds $\mathcal{C}$ conjugate to $\varphi$. Since the total dust amplitude is
+unphysical in a flat universe, only the distribution of $\Lambda$ matters, and $\varphi$ supplies the
 proper time in which observers are counted. The key number is the Euclidean de Sitter
 action, $3\pi/(G\Lambda) = 3.3\times10^{122}$.
 \begin{itemize}
 \item The \textbf{Hartle--Hawking} weight $e^{+3\pi/G\Lambda}$~\cite{Baum1983,Hawking1984}
-  peaks at $\Lambda\to0^+$: excluded.
+  concentrates the probability at $\Lambda\to0^+$, far below the observed value:
+  disfavoured.
 \item The \textbf{tunnelling} weight $e^{-3\pi/G\Lambda}$~\cite{Vilenkin1984} pushes $\Lambda$
-  to where almost no galaxies form: excluded.
+  to where almost no galaxies form: disfavoured.
 \item A \textbf{flat prior}~\cite{Weinberg1987} is the only tuning-free assumption within
   the anthropic window.
 \end{itemize}
@@ -120,7 +144,10 @@ uniformly in clock time, the distribution of $\rho_\Lambda$ is centred at $10$--
 the observed value, with $P(\rho_\Lambda<\rho_{\rm obs}) = 4$--$8\%$. The order of magnitude
 is well predicted: the problem shrinks from $10^{122}$ to a factor of about $10$. The
 coincidence is only partly explained: a typical observer sees $\Omega_\Lambda\gtrsim0.95$,
-and our $0.69$ occurs in $3$--$7\%$ of cases, a tension of about $2\sigma$.
+and our $0.69$ lies at the $3$--$7\%$ quantile of the distribution. These quantiles
+depend on the mass threshold for galaxies and are conditional on $\Lambda>0$: if some
+observers live with $\Lambda<0$, the probability of a value below the observed one is
+larger.
 
 \begin{keyresult}
 The dark clock is compatible with, and provides a natural setting for, the anthropic
@@ -134,47 +161,67 @@ dark-energy density remains an input.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.75\linewidth]{figs/fig5_hubble}
-\caption{$H_0$ fitted with the SH0ES prior for each mechanism. Band: SH0ES $73.04\pm1.04$\,km/s/Mpc.}
+\caption{$H_0$ fitted with the SH0ES measurement included, for each mechanism treated
+with distance priors. Band: SH0ES $73.04\pm1.04$\,km/s/Mpc.}
 \label{fig:h0}
 \end{figure}
 
+Throughout this section it is stated whether the SH0ES measurement,
+$H_0 = 73.04\pm1.04$\,km/s/Mpc~\cite{Riess2022}, is included in the fit. When it is,
+the distance of the fitted $H_0$ from $73.04$ is a residual after the fit, not an
+independent measure of the tension.
+
 \paragraph{Late dark energy.} With a free late potential the dark clock reproduces any
-late $H(z)$. Representing it by a free dark-energy density at four nodes and adding the
-SH0ES prior gives $H_0 = 69.2$\,km/s/Mpc, against $68.5$ for $\Lambda$CDM and $69.1$ for
-$w_0w_a$: still $3.7\sigma$ from SH0ES. This is the known ceiling of any late
-modification: supernovae fix the shape of the distance--redshift relation, BAO fix
-$H_0 r_d$, and the CMB fixes $r_d$.
+late $H(z)$. Representing it by a free dark-energy density at four nodes gives
+$H_0 = 67.8$\,km/s/Mpc without SH0ES, against $68.3$ for $\Lambda$CDM and $67.8$ for
+CPL. With SH0ES included it gives $H_0 = 69.2$, against $68.5$ and $69.1$; the
+residual is still $3.7$ standard deviations, and adding the SH0ES point raises the
+minimum $\chi^2$ by $18.7$. This is the known limit of any late modification:
+supernovae fix the shape of the distance--redshift relation, BAO fix $H_0 r_d$, and the
+CMB fixes $r_d$.
 
 \paragraph{An early bump, $V\ge0$.} A bump in $V$ before recombination cannot shorten the
 sound horizon. From the exchange equation, $d(\varepsilon+V)/d\ln a = -3\varepsilon$: the
 bump only slows the dilution of the dark sector, then returns its energy to the dust. With
-$V\ge0$ the fluid has $w_\varphi\in[-1,0]$ and cannot dilute faster than radiation, as
-early dark energy requires. We find $H_0\le68.4$.
+$V\ge0$ and $\varepsilon\ge0$ the fluid has $w_\varphi\in[-1,0]$ and cannot dilute faster
+than radiation, as early dark energy requires. With distance priors and SH0ES
+included we find $H_0\le68.4$.
 
 \paragraph{An early well, $V<0$.} A transient negative well gives $p_\varphi = -V>0$ and a
-dark sector that dilutes faster than $a^{-3}$. With distance priors this reaches
-$H_0\approx73$, but the result does not survive the full CMB. Implemented in the CLASS
-Boltzmann code and fitted to Planck 2018 temperature and polarisation spectra, DESI DR2
-and Pantheon+, the well gives at most $H_0 = 68.5$ against $68.3$ for $\Lambda$CDM. The
-reason is structural: because $\delta V = 0$ on the clock slices, the background loses
-dust but the perturbations do not, so the potential wells of the vanished dust remain and
-$S_8$ rises. A well raises $H_0$ and $S_8$ together, a bump lowers both:
-\emph{in the dark clock the two tensions cannot be relieved in the same direction.}
+dark sector that dilutes faster than $a^{-3}$: dust present before the well disappears
+into the negative vacuum. With distance priors and SH0ES this reaches $H_0\approx73$,
+but the result does not survive the CMB spectra. Distance priors assume standard
+physics before recombination, which a well changes. Implemented in the CLASS Boltzmann
+code and fitted to the Planck 2018 temperature and polarisation spectra, DESI DR2 and
+Pantheon+, without SH0ES, the well gives at most $H_0 = 68.5$ against $68.3$ for
+$\Lambda$CDM, and it is rejected as soon as the density removed reaches
+$\Delta\omega = 0.005$ ($\Delta\chi^2 = +7$, and $+222$ at $\Delta\omega = 0.02$). With SH0ES
+included the fit returns to a very shallow well and $H_0 = 68.7$--$68.9$. The reason is
+structural: because $\delta V = 0$ on the clock slices, the background loses dust but
+the perturbations do not, so the potential wells of the vanished dust remain and $S_8$
+rises, to $0.88$ at $\Delta\omega = 0.01$. A well raises $H_0$ and $S_8$ together, a bump
+lowers both: \emph{in the dark clock the two tensions cannot be relieved in the same
+direction.}
 
 \paragraph{A non-minimal coupling.} Replacing $R/2$ by $F(\varphi)R/2$ makes
 $G_{\rm eff} = G/F(t)$ a free function of the clock, and a varying $G$ also exchanges
-energy with the dust. With an approximate CMB likelihood, DESI DR2 and Pantheon+, a $G$
-stronger by $1.8\%$ at recombination gives $H_0 = 69.6\pm0.8$, reducing the tension with
-SH0ES from $4.4\sigma$ to $2.6\sigma$. The obstacle is the damping tail of the CMB:
-forcing $H_0\approx75$ costs $\Delta\chi^2 = +83$. This remains to be confirmed with a full
-CMB likelihood, and it introduces a new free function.
+energy with the dust. With an approximate CMB likelihood (acoustic angle and damping
+scale), DESI DR2 and Pantheon+, and without SH0ES, a $G$ stronger by $1.8\%$ at
+recombination gives $H_0 = 69.6\pm0.8$: $2.6\sigma$ from SH0ES when the two uncertainties
+are combined, against $4.4\sigma$ for $\Lambda$CDM with the same likelihood. With SH0ES
+included the best fit moves to $70.6$. The obstacle is the damping tail of the CMB:
+forcing $H_0\approx75$ costs $\Delta\chi^2 = +83$. This remains to be confirmed with the
+CMB spectra, and it introduces a new free function.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
-  title={\bfseries Why the trace law forbids an early dark clock$^\dag$}]
-If the entanglement trace law of Chapter~\ref{ch:information} holds, the entanglement
-saturation of the Hubble diamond vanishes in the radiation era, $I = (1-3w_{\rm tot})/10\to0$.
-The law then leaves no room for an early potential, which is consistent with the failure
-of every early-time dark-clock mechanism above.
+  title={\bfseries The early universe in the variable $\mathcal{I}$}]
+In the radiation era the trace ratio of the Hubble diamond
+(Chapter~\ref{ch:information}) is $\mathcal{I} = 2V/[5(\rho_r + V)]$: it measures the
+potential in units of the radiation density. A small $\mathcal{I}$ is a small early
+potential, and nothing more: the identity does not forbid an early dark clock. The
+limits above come from the data. If the trace ratio is conjectured never to
+decrease$^\dag$, an early phase that later dilutes faster than radiation is
+restricted; how much depends on the shape of the transition.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -196,12 +243,13 @@ the conformal mode \emph{is} the variable.
 \subsection{A fluctuating $\Lambda$ from discrete spacetime}
 
 If spacetime is a causal set of $N = V/\ell_P^4$ elements and $\Lambda$ is conjugate to the
-four-volume, Poisson fluctuations give $\Lambda\sim\pm1/\sqrt V$~\cite{ADGS2004}. With $V$
+four-volume, Poisson fluctuations give $\Lambda\sim\pm1/\sqrt V$~\cite{ADGS2004}; the
+basic versions are already disfavoured by supernovae and the CMB. With $V$
 the four-volume of our causal past, the best-fit $\Lambda$CDM gives
 $\Lambda_0\sqrt{V_0} = 0.74$: the right order of magnitude without 122 orders of tuning. But
 this number is the coincidence itself ($\Lambda\sqrt V$ is a monotonic function of the
-epoch, Table~\ref{tab:global}), and every dynamics tested against DESI DR2 fails
-(Table~\ref{tab:sorkin}).
+epoch, Table~\ref{tab:global}), and none of the dynamics tested against DESI DR2 gives
+both an acceptable fit and a predicted magnitude (Table~\ref{tab:sorkin}).
 
 \begin{table}[t]
 \centering\small
@@ -215,42 +263,68 @@ Variant & Result & Reason\\
 \midrule
 raw noise & best $\Delta\chi^2 = +664$ & $\Omega_\Lambda$ fluctuates at $O(1)$ at all epochs\\
 mean field $\Lambda = KV^{-p}$ & $p = 0.003\pm0.009$; $p = \tfrac12$ excluded & $\Lambda\propto H^2$ in each era\\
-causal smoothing & best $\Delta\chi^2 = +573$ & variance reduced by $O(1)$ only\\
+causal smoothing with memory $\delta$ & best $\Delta\chi^2 = +573$ & at fixed history the variance is multiplied by $2/(2-\delta)$: no reduction\\
 unimodular diffusion & $\Delta\chi^2 = -1.1$ & compatible, but $\Lambda$ no longer predicted\\
-persistent noise & rare viable draws & amplitude tuned to $10^{-73}$--$10^{-109}$\\
+persistent noise & rare viable draws (best $\Delta\chi^2 = -2.7$) & amplitude tuned to $10^{-73}$--$10^{-109}$\\
+field mass or relaxation & best $\Delta\chi^2 = +157$ & switches off the past, mean still zero\\
 quadratic energy & $\Lambda$ too small by $10^{122}$ & $\langle\Delta N^2\rangle/V^2\sim1/V$\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\paragraph{The structural no-go.} (1) The $1/\sqrt N$ scaling comes from a linear, signed
-quantity; any positive quantity built from the noise gives $1/N\sim10^{-243}$. (2) A
-linearly smoothed signed quantity has zero mean: smoothing erases the magnitude together
-with the fluctuations. (3) The typical value $|\Delta N|/V\propto H^2$ tracks the critical
-density in each era, which the data exclude. (4) An integrated source is smooth and
-compatible, but its magnitude depends on a free rate. Escaping requires a late time scale,
-which reintroduces the coincidence.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig4_sorkin}
+\caption{(a) Realisations of a fluctuating $\Lambda$: $\Omega_\Lambda$ changes sign from one
+Hubble time to the next. (b) $\Delta\chi^2$ of the mean field $\Lambda\propto V^{-p}$.}
+\label{fig:sorkin}
+\end{figure}
+
+\paragraph{Four structural obstacles.} They apply to the constructions of
+Table~\ref{tab:sorkin}; we do not claim that they exhaust all functionals of the noise.
+(1) The $1/\sqrt N$ scaling requires a quantity whose leading term is linear in
+$\Delta N/N$; any quantity whose leading term is quadratic is of order
+$1/N\sim10^{-243}$. (2) A linearly smoothed signed quantity has zero mean, and smoothing
+over the past does not reduce its spread, because earlier values of $\Lambda$ are
+larger. (3) The typical value $|\Delta N|/V\propto H^2$ tracks the critical density in
+each era, which the data exclude. (4) An integrated source is smooth and compatible,
+but its magnitude depends on a free rate and starting epoch. Within these
+constructions, escaping requires a late time scale, which reintroduces the
+coincidence.
 
 \subsection{A Higgs portal and a varying electron mass}
 
-The only single-field mechanism known to move $H_0$ appreciably is an electron mass
-larger by about $0.8\%$ at recombination~\cite{me2025}. The dark clock offers a genuine
-advantage here --- no fifth force, since $\varphi$ does not propagate --- but varying the
-Higgs vacuum expectation value by $0.8\%$ shifts the electroweak vacuum energy by
-$\sim4\times10^6$\,GeV$^4$, about $10^{44}$ times the total density at recombination, and
-only the constant part of a vacuum energy can be absorbed. Switching the effect off before
-$z\approx1$, as quasar absorption spectra require~\cite{Bagdonaite2015}, works only with a
-coupling to $\Box\varphi$, which diverges on caustics (Chapter~\ref{ch:haloes}).
+The only single-field mechanism we found that moves $H_0$ is an electron mass larger
+by about $0.8\%$ at recombination. Recent analyses find that a varying electron mass
+raises $H_0$ and reduces the tension with SH0ES without removing it~\cite{me2025}. The
+dark clock offers a genuine advantage here --- no fifth force, since $\varphi$ does not
+propagate in the minimal model --- but varying the Higgs vacuum expectation value by
+$0.8\%$ shifts the electroweak vacuum energy by $\sim4\times10^6$\,GeV$^4$, about
+$2\times10^{44}$ times the total density at recombination, and only the constant part of
+a vacuum energy can be absorbed. The variation must also be switched off before
+$z\approx1$: methanol absorption at $z = 0.89$ gives
+$\Delta\mu/\mu = (-1.0\pm0.8\pm1.0)\times10^{-7}$~\cite{Bagdonaite2015}. Within the dark
+clock this would need a coupling to $\Box\varphi$, which diverges on caustics and is
+undefined once streams cross (Chapter~\ref{ch:haloes}).
+
+A companion study~\cite{Hertault2026d} tests a purely phenomenological version, an
+electron mass tied to the total pressure, against the Planck PR4 spectra and lensing,
+DESI DR2 and Pantheon+. It gives $H_0 = 69.05\pm0.56$\,km/s/Mpc without SH0ES and
+$69.97\pm0.51$ with it; the tension goes from $4.6\sigma$ to $3.4\sigma$. It is reduced,
+not removed, and the amplitude of the variation is not derived.
 
 \subsection{Weyl rescaling and varying $G$}
 
 If all masses and the Planck mass vary together, the change is a choice of units with no
 observable effect~\cite{Dicke1962}. If only the Planck mass varies, the observable is
-$\Delta G/G$, and reaching SH0ES would need $G$ larger by $16$--$18\%$ at recombination,
-excluded by nucleosynthesis and the CMB damping tail.
+$\Delta G/G$, and a uniform rescaling would need $G$ larger by $16$--$18\%$ at
+recombination to reach SH0ES, excluded by nucleosynthesis and the CMB damping tail.
 
 % -----------------------------------------------------------------------------
 \section{Scorecard}\label{sec:limits-scorecard}
+
+Table~\ref{tab:scorecard} collects the status of each goal, with the chapter where it is
+established.
 
 \begin{table}[tbp]
 \centering\small
@@ -262,14 +336,14 @@ excluded by nucleosynthesis and the CMB damping tail.
 Goal & Status & Chapter\\
 \midrule
 Conformal mode as a field & yes, by construction & \ref{ch:clock}\\
-Dark matter & yes on large scales; CDM-like and multivalued inside haloes & \ref{ch:clock}, \ref{ch:haloes}\\
-DESI dark energy & yes, without phantom; the scale is an input of $V$ & \ref{ch:expansion}\\
-Growth, lensing & identical to $w_0w_a$ at $1$--$2\%$ & \ref{ch:growth}\\
-Clusters & $-3\%$ relative to $w_0w_a$: the distinctive prediction & \ref{ch:clusters}\\
+Dark matter & pressureless component on large scales; multivalued clock after shell crossing & \ref{ch:clock}, \ref{ch:haloes}\\
+DESI dark energy & CPL history reproduced with positive dust; cosine potential $\Delta\chi^2 = -6.7$ (CPL $-8.5$); the scale is an input of $V$ & \ref{ch:expansion}\\
+Growth & $f\sigma_8$ within $1\%$ of an uncoupled dark energy at the same $H(z)$; lensing not computed & \ref{ch:growth}\\
+Cluster abundance & $2.8$--$3.7\%$ below uncoupled CPL (reconstruction), $1.3$--$2.5\%$ below its twin (cosine) & \ref{ch:clusters}\\
 Halo cores & no viable distinct prediction & \ref{ch:regularise}\\
-Higher-derivative term & $\gamma\lesssim1$--$2\times10^{-10}$; growing cutoff & \ref{ch:cutoff}\\
-Value of $\Lambda$ & not explained; anthropic factor $\sim10$, $2\sigma$ coincidence tension & \ref{ch:limits}\\
-Hubble tension & no: $H_0\le69.2$ (minimal), $69.6\pm0.8$ with $F(\varphi)R$ & \ref{ch:limits}\\
+Higher-derivative term & indicative range $\gamma\lesssim1$--$2\times10^{-10}$; growing cutoff & \ref{ch:cutoff}\\
+Value of $\Lambda$ & not explained; anthropic factor $\sim10$, observed $\Omega_\Lambda$ at the $3$--$7\%$ quantile & \ref{ch:limits}\\
+Hubble tension & no: $H_0\le69.2$ with SH0ES in the fit (minimal), $69.6\pm0.8$ without it for $F(\varphi)R$ & \ref{ch:limits}\\
 $S_8$ & no effect (Lyman-$\alpha$); tension largely gone in the data & \ref{ch:growth}, \ref{ch:cutoff}\\
 \bottomrule
 \end{tabular}}
@@ -280,14 +354,18 @@ $S_8$ & no effect (Lyman-$\alpha$); tension largely gone in the data & \ref{ch:g
 
 \begin{enumerate}
 \item \textbf{A full Boltzmann treatment} of the dark clock with the complete CMB spectra
-  (Planck, ACT, SPT), in particular for the oscillating potential.
+  (Planck, ACT, SPT), including CMB lensing and the late integrated Sachs--Wolfe
+  effect, in particular for the oscillating potential.
+\item \textbf{Weak lensing}: the projected Weyl potential of the dark clock against that
+  of its uncoupled twin, with realistic source distributions.
 \item \textbf{Cluster simulations} that follow uniform injection inside haloes, to turn the
-  $-3\%$ into a calibrated prediction for Euclid and LSST.
+  $3\%$ deficit into a calibrated prediction.
 \item \textbf{Halo simulations} with the growing $\gamma$ cutoff, comparing strong-lens
   subhaloes at $z\approx0.5$ with the Lyman-$\alpha$ cutoff at $z\approx4$--$5$.
-\item \textbf{A theory of the potential.} The trace law of Chapter~\ref{ch:information}
-  replaces $V(t)$ by the entanglement saturation $I(t)$; a microscopic computation of $I$
-  for the Hubble diamond would make the dark clock predictive.
+\item \textbf{A theory of the potential.} The trace identity of
+  Chapter~\ref{ch:information} replaces $V(t)$ by the trace ratio $\mathcal{I}(t)$ of
+  the Hubble diamond; a principle that fixes that function, or a computation of the
+  entanglement of the diamond that supports one, would make the dark clock predictive.
 \item \textbf{The quantum conformal mode.} The ghost sign of the conformal factor and the
   mimetic constraint are two ways in which the conformal mode is unusual; the gravitational
   path integral with the constraint has not been studied.

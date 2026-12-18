@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch03_calculations.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \section{The calculations}\label{app:expansion}
 
@@ -60,24 +60,34 @@ the model into that region to produce acceleration: this is why the quadratic po
 
 \subsubsection{The scale-free potential}
 
-The potential $V = \alpha/\varphi^2 = \alpha/t^2$ introduces no time scale. Look for solutions
-$a\propto t^p$ with $\varepsilon = \beta/t^2$. The exchange equation and the Friedmann
-equation give
+The potential $V = 3\alpha/\varphi^2 = 3\alpha/t^2$ introduces no time scale. For dust and
+potential alone, look for solutions $a\propto t^p$ with $\varepsilon = \beta/t^2$. The exchange
+equation and the Friedmann equation give
 \begin{equation}
-  \alpha = p\,(3p - 2),\qquad \beta = 2p \qquad\text{(checked)},
+  3\alpha = p\,(3p - 2),\qquad \beta = 2p \qquad\text{(checked)},
 \end{equation}
 and the acceleration equation is then satisfied identically. The fractions are constant in
 time,
 \[
-  \Omega_V = \frac{\alpha}{3p^2} = 1 - \frac{2}{3p},\qquad
+  \Omega_V = \frac{\alpha}{p^2} = 1 - \frac{2}{3p},\qquad
   \Omega_\varepsilon = \frac{2}{3p},\qquad w_{\rm tot} = -1 + \frac{2}{3p}.
 \]
-This is the general property of a potential without a scale: the dark energy is the same
-fraction of the total at every epoch. Acceleration ($p>1$) would require a dark-energy fraction
+This is the general property of a potential without a scale: whenever $a\propto t^p$, the ratio
+$V/\rho_{\rm tot} = \alpha/p^2$ is constant, $4\alpha$ in the radiation era and $9\alpha/4$ in the
+matter era. The dark energy is the same fraction of the total at all epochs of a given era and
+cannot become dominant only recently. Acceleration ($p>1$) would require a dark-energy fraction
 above $1/3$ already at recombination, which the CMB forbids; and without acceleration the
-supernovae are not fitted. Both cannot be satisfied, and the data drive $\alpha\to0$, leaving a
-dust-only universe ($\Delta\chi^2 = +7215$). The dark-energy scale must therefore enter the
-potential as a parameter. The same conclusion holds for any vacuum energy that tracks $H^2$
+supernovae are not fitted.
+
+In the radiation era the exchange equation has the solution
+$a^3\varepsilon = K + a^3\varepsilon_p$, where the particular part is negative,
+$\varepsilon_p/\rho_{\rm tot} = -16\alpha$, and $K$ is the integration constant that sets the amount
+of dust. The fit starts on this solution at $a = 10^{-6}$, adjusts $K$ and $h$ for each $\alpha$, and
+evaluates the CMB priors with the physical dust density at recombination. The profile gives
+$\Delta\chi^2>+5\times10^3$ for every $\alpha>0$, with a minimum of $+5.8\times10^3$ near
+$\alpha = 5\times10^{-3}$ where the dust is negative in the radiation era; as $\alpha\to0$ the fit
+returns to the dust-only universe. The dark-energy scale must therefore enter the potential as
+a parameter. The same conclusion holds for any vacuum energy that tracks $H^2$
 (Chapter~\ref{ch:limits}).
 
 \subsubsection{The exponential potential}
@@ -86,7 +96,7 @@ For $V = V_0e^{-\varphi/\tau}$ with $\tau\approx9/H_0$, the potential decreases 
 over the age of the universe ($e^{-t_0/\tau}\approx0.9$). It feeds the dust slightly, which an
 observer assuming CDM reads as quintessence with $w(0)\approx-0.97$. The fit improves on
 $\Lambda$CDM by only $\Delta\chi^2 = -1.0$: a monotonically decreasing potential cannot produce
-the phantom-then-quintessence behaviour that DESI prefers. That behaviour requires $V$ first to
+the phantom-then-quintessence behaviour that the data prefer. That behaviour requires $V$ first to
 grow and then to decrease, that is, a maximum.
 
 % -----------------------------------------------------------------------------
@@ -104,7 +114,11 @@ with its minimum at $V = 0$. Its best fit (Table~\ref{tab:exp-pot}) is
 \end{gathered}
 \]
 with $\rho_{\rm crit}$ and $H_0$ evaluated at $h = 0.68$. The derived Hubble constant is
-$h = 0.677$ and the age of the universe is $13.71$\,Gyr.
+$h = 0.677$ and the age of the universe is $13.71$\,Gyr. In units of the critical density of the
+fit itself, $V_0 = (0.384\pm0.013)\,\rho_{\rm crit,0}$, $f = (0.39\pm0.08)\,H_0^{-1}$,
+$\theta = -1.38\pm0.31$ and $\omega_c = 0.1205\pm0.0008$, with uncertainties from the Hessian of
+$\chi^2$ at the minimum. The three parameters of the potential are strongly correlated ($-0.93$
+between $V_0$ and $f$, $-0.93$ between $V_0$ and $\theta$, $+0.96$ between $f$ and $\theta$).
 
 \subsubsection{History}
 
@@ -138,8 +152,9 @@ Three moments should be distinguished. The flow reverses at $z = 0.63$, where $\
 the dust is most depleted ($4.6\%$ below CDM). The apparent crossing of $w = -1$ occurs later,
 at $z\approx0.33$, where the dust has recovered its CDM value, $\varepsilon = \rho_c$
 (Section~\ref{app:wapp}). Today the dust holds $45\%$ more energy than a conserved CDM with
-the same early abundance, and the apparent $w_{\rm DE}(0) = -0.83$ is close to the DESI value
-$w_0 = -0.85\pm0.05$. Throughout, the total dark fluid has $-1<w_\varphi<0$.
+the same early abundance, and the apparent $w_{\rm DE}(0) = -0.83$ is close to the value
+$w_0 = -0.85\pm0.05$ of the CPL fit. Throughout the fitted past the dust is positive (its minimum
+is $0.37$ of the total density) and the total dark fluid has $-1<w_\varphi<0$.
 
 \begin{figure}[t]
 \centering
@@ -152,34 +167,39 @@ equation of state inferred by an observer who assumes CDM crosses $w = -1$; the 
 
 \subsubsection{Future}
 
-The cosine model makes a definite statement about the future, which the free reconstruction
-does not. The potential has period $2\pi f = 35$\,Gyr. It reaches its minimum, $V = 0$, at
-$t = (\pi - \theta)f = 25.3$\,Gyr. As $V$ falls, acceleration weakens and ends; the universe
-then decelerates as a dust-dominated one until the potential rises again. This future is not a
-prediction of the dark clock in general, only of this family, and no observation can test it.
-It illustrates that ``dark energy'' in the clock is not necessarily permanent.
+The positivity of the dust is established for the fitted past only. Continued into the
+future, the potential, of period $2\pi f = 35$\,Gyr, keeps falling: acceleration ends about
+$6$\,Gyr from now, and $V$ reaches its minimum, $V = 0$, at $t = (\pi - \theta)f = 25.3$\,Gyr.
+When the potential rises again it draws on a dust that has been diluted in the meantime, and
+$\varepsilon$ reaches zero at $a = 2.25$, about $17.5$\,Gyr from now. Beyond that point the
+potential would have to differ from the cosine. This extrapolation is conditional and does not
+affect the fit of the past; no observation can test it. It illustrates two things: ``dark
+energy'' in the clock is not necessarily permanent, and a potential fitted to the past is not
+thereby a consistent model of the whole future.
 
 \subsubsection{Statistical weight}
 
 The Akaike information criterion, ${\rm AIC} = \chi^2 + 2k$ for $k$ free parameters, penalises
 added freedom. The cosine has two parameters more than $\Lambda$CDM ($f$, $\theta$; $V_0$ replaces
-$\Lambda$), so $\Delta{\rm AIC} = -6.7 + 4 = -2.7$. On the Jeffreys scale this is a mild preference,
-similar to that for $w_0w_a$ ($\Delta{\rm AIC} = -8.5 + 4 = -4.5$). The Bayesian evidence, which
-depends on the prior range of $f$ and $\theta$, was not computed.
+$\Lambda$), so $\Delta{\rm AIC} = -6.7 + 4 = -2.7$: a mild preference, weaker than that for CPL
+($\Delta{\rm AIC} = -8.5 + 4 = -4.5$), which keeps an advantage of $1.85$ in $\chi^2$ with the same
+number of parameters. The Bayesian evidence, which depends on the prior range of $f$ and
+$\theta$, was not computed.
 
 % -----------------------------------------------------------------------------
 \subsection{The reconstruction, numerically}\label{app:exp-recon}
 
 The reconstruction of Chapter~\ref{ch:expansion} proceeds in three steps.
 \begin{enumerate}
-\item Take the $w_0w_a$ best fit, $(h,\omega_c,w_0,w_a)$, and compute
+\item Take the CPL fit, $(h,\omega_c,w_0,w_a)$, and compute
   $\rho_{\rm DE}(a) = \rho_{\rm DE,0}\,a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)}$ and
   $w(a) = w_0 + w_a(1-a)$.
 \item Set $V(a) = -w\rho_{\rm DE}$ and $\varepsilon(a) = \rho_c + (1+w)\rho_{\rm DE}$, and convert
-  $a$ to $t$ with the $w_0w_a$ expansion.
+  $a$ to $t$ with the CPL expansion.
 \item Insert $V(t)$ into the dark-clock integrator above and recompute all observables.
 \end{enumerate}
-The third step returns $\chi^2 = 1413.50$, the $w_0w_a$ value: the integrator and the
-reconstruction theorem agree. The reconstructed potential peaks at $z = 0.79$,
-at $1.33$ times its present value. The difference from the cosine ($z = 0.63$) measures how much
-the two-parameter family has to compromise; both lie inside the range allowed by the data.
+The third step returns $\chi^2 = 1413.50$, the CPL value: the integrator and the
+reconstruction theorem agree. The potential is maximal where $3w(1+w) + a\,w_a = 0$, at
+$z = 0.783$, at $1.33$ times its present value. The difference from the cosine ($z = 0.63$)
+measures how much the two-parameter family has to compromise; both lie inside the range allowed
+by the data.

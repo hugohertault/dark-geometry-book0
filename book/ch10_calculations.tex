@@ -1,20 +1,20 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch10_calculations.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
-\section{The calculations$^\dag$}\label{app:trace}
+\section{The calculations}\label{app:trace}
 
 \noindent\textit{This section can be skipped without losing the thread of the argument.}
 
 \medskip
 
 \noindent
-This section fills in the steps of this chapter. The principle of conformal
-equilibrium is a conjecture, and so is everything that depends on it; the algebra that leads from
-the principle to its consequences is exact, and is what is shown here.
+This section fills in the steps of this chapter. The trace identity is a consequence of
+Einstein's equations; the stationarity principle and the monotonicity of the trace ratio are
+conjectures$^\dag$, and the algebra that leads from them to their consequences is exact.
 
 % -----------------------------------------------------------------------------
-\subsection{The modular energy of a ball}\label{app:trace-K}
+\subsection{The weighted energy of a ball}\label{app:trace-K}
 
 \subsubsection{The weight function}
 
@@ -25,19 +25,20 @@ element proportional to $r^{D-2}dr$. The averages needed are
   \qquad
   \Big\langle\frac{\ell^2 - r^2}{2\ell}\Big\rangle_B = \frac{\ell}{D+1}
 \]
-(checked for $D = 3,\dots,6$).
-For a uniform energy density $\rho$, the modular Hamiltonian~\eqref{eq:modularK} is therefore
+(checked for $D = 3,\dots,7$).
+For a uniform energy density $\rho$, the weighted energy~\eqref{eq:modularK} is therefore
 \[
   K = \frac{2\pi\,\rho\,V\,\ell}{D+1}.
 \]
-In four dimensions $K = \frac{2\pi}{5}\rho V\ell$: the modular energy is the energy in the ball
-times the light-crossing length, with a geometric factor.
+In four dimensions $K = \frac{2\pi}{5}\rho V\ell$: the energy in the ball times the light-crossing
+length, with a geometric factor.
 
 \subsubsection{Conformal weights}
 
-Rescale the diamond adiabatically by $\sigma\to\sigma + \delta\sigma$, so that
-$\ell\propto e^\sigma$ and $V\propto e^{(D-1)\sigma}$. A perfect fluid with equation of state $w$
-obeys $d\rho/\rho = -(1 + w)\,dV/V$, so $\rho\propto e^{-(D-1)(1+w)\sigma}$. Then
+Dilate the ball by $\sigma\to\sigma + \delta\sigma$, so that
+$\ell\propto e^\sigma$ and $V\propto e^{(D-1)\sigma}$. A perfect fluid with equation of state $w$,
+transported adiabatically, obeys $d\rho/\rho = -(1 + w)\,dV/V$, so
+$\rho\propto e^{-(D-1)(1+w)\sigma}$. Then
 \[
   K\propto\rho V\ell\propto e^{[-(D-1)(1+w) + (D-1) + 1]\sigma} = e^{[1 - (D-1)w]\sigma}.
 \]
@@ -60,160 +61,289 @@ For several components $K = \sum_iK_i$ and
   &= \frac{2\pi\ell V}{D+1}\big(-T^\mu{}_\mu\big),
 \end{aligned}
 \]
-since $-T^\mu{}_\mu = \rho - (D-1)p$ for a perfect fluid. The response of the modular energy to a
-dilatation is the trace of the stress tensor, which is the dilatation Ward identity in this setting.
+since $-T^\mu{}_\mu = \rho - (D-1)p$ for a perfect fluid. If instead the ball is enlarged in the same
+homogeneous state, $\rho$ is constant and the weight is $D$ for every fluid: for radiation in
+four dimensions the two prescriptions give $0$ and $4K$. The trace appears because of adiabatic
+transport.
 
-\subsubsection{The entanglement entropy}
+\subsubsection{The comoving ball}
 
-With an ultraviolet regulator of fixed physical size, the leading term of the entanglement entropy
-of the ball is the area law $S_{\rm ent} = \eta A$, with $A\propto\ell^{D-2}$. Its weight is $D-2$.
-Subleading terms (logarithms in even $D$, constants) have lower weights and are negligible for
-$\ell$ much larger than the cutoff. The saturation $I = S_{\rm ent}/S_{\rm BH} = 4G\eta$ has weight
-zero.
+Write the flat Friedmann metric as $ds^2 = a^2(\eta)(-d\eta^2 + d\chi^2 + \chi^2d\Omega^2)$. The diamond of
+the ball $\chi\le\chi_0$ on the slice $\eta = \eta_0$ is preserved by the conformal Killing vector of the
+flat metric, which on the slice is $\zeta = a\,(\chi_0^2 - \chi^2)/(2\chi_0)\,u$, with $u = a^{-1}\partial_\eta$ the
+velocity of comoving observers. With the proper radius $\ell = a\chi_0$,
+\[
+  K = 2\pi\int\frac{\chi_0^2 - \chi^2}{2\chi_0}\,a\,\rho\;a^{D-1}d^{D-1}\chi = \frac{2\pi\rho V\ell}{D+1}
+\]
+exactly, for any size of the ball. The edge is a flat sphere of radius $\ell$. Because the trace
+of the stress tensor is not zero, $K$ depends on the slice; the slice of constant cosmic time is
+part of its definition.
+
+\subsubsection{Curvature form and numerical check}
+
+The trace of $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ in $D$ dimensions is $\frac{2-D}{2}R = 8\pi G\,T$, so
+$R = 16\pi G(-T^\mu{}_\mu)/(D-2)$. Substituting in the first form of \eqref{eq:tracelaw},
+\[
+  \mathcal{I} = \frac{R\,\ell^2}{2(D^2-1)}\;\xrightarrow{D=4}\;\frac{R\ell^2}{30}.
+\]
+A numerical check on a universe with matter, radiation and a cosmological constant, by finite
+differences of $K$ and $S_{\rm BH}$ at six epochs between $a = 10^{-4}$ and $a = 3$, reproduces the
+identity to one part in $10^6$.
 
 % -----------------------------------------------------------------------------
-\subsection{The equilibrium}\label{app:trace-eq}
+\subsection{Curved slices and de Sitter space}\label{app:trace-curved}
+
+\subsubsection{Closed and open universes}
+
+With spatial metric $a^2(d\chi^2 + s_k^2(\chi)d\Omega^2)$, $s_{+1} = \sin\chi$, $s_{-1} = \sinh\chi$, the weighted
+energy of a comoving ball is again proportional to $\rho a^4$ at fixed $\chi_0$, and the argument of
+Theorem~\ref{thm:tracelaw} is unchanged. For a ball of areal radius $\ell = a\,s_k(\chi_0)$ in four
+dimensions,
+\begin{gather*}
+  \mathcal{I} = \frac{R\,a^2}{6}\,g_k(\chi_0),\qquad
+  g_0 = \frac{\chi_0^2}{5},\\
+  g_{+1} = 1 - \frac{3\cot\chi_0\,J(\chi_0)}{\sin^2\chi_0},\qquad
+  g_{-1} = \frac{3\coth\chi_0\,J_h(\chi_0)}{\sinh^2\chi_0} - 1,
+\end{gather*}
+with $J(\chi) = \chi/2 - \sin(2\chi)/4$ and $J_h(\chi) = \sinh(2\chi)/4 - \chi/2$. In each case
+$g_k\to\chi_0^2/5$ for small balls, and $\mathcal{I}\to R\ell^2/30$ (checked).
+
+\subsubsection{De Sitter space}
+
+De Sitter space of radius $L$ has $R = 12/L^2$, and the identity for the vacuum is
+$\mathcal{I} = \frac{2}{15}\Lambda\ell^2$.
+
+\emph{Flat slicing.} $\mathcal{I} = \frac25(\ell/L)^2$. The diamond of the ball lies within the spacetime
+for $\ell\le L$, where its future tip reaches future infinity and $\mathcal{I} = 2/5$. The value one would
+need $\ell/L = \sqrt{5/2}\simeq1.581$, outside that range.
+
+\emph{Closed slicing, at the moment of time symmetry.} The slice is a three-sphere of radius $L$; a
+ball has areal radius $\ell = L\sin\theta$ with $0<\theta\le\pi/2$, and $\theta = \pi/2$ is the horizon of the static
+patch. With $S_0 = \pi L^2/G$,
+\begin{gather*}
+  \frac{K_\Lambda}{S_0} = \sin^2\theta - 3\cot\theta\,J(\theta),\qquad \frac{S_{\rm BH}}{S_0} = \sin^2\theta,\\
+  \mathcal{I} = 2 - \frac{6\cot\theta\,J(\theta)}{\sin^2\theta}.
+\end{gather*}
+$\mathcal{I}$ increases from $\frac25(\ell/L)^2$ for small balls to $2$ on the horizon, and equals $1$ at
+$\ell = 0.956\,L$.
+
+\emph{The Smarr relation.} On the same slice, the Smarr formula of Jacobson and
+Visser~\cite{JacobsonVisser2019} reads
+\[
+  2K_\Lambda = (D-2)\,S_{\rm BH} - \frac{(D-1)\,kV}{4G}
+  \quad\Longleftrightarrow\quad
+  \mathcal{I}_{\rm S} = 1 - \frac{(D-1)\,kV}{(D-2)\,A},
+\]
+with $k$ the mean curvature of the edge (checked by direct integration for $D = 3,\dots,7$). For small
+balls $\mathcal{I}_{\rm S} = R\ell^2/60$ in four dimensions; on the horizon $k = 0$ and $\mathcal{I}_{\rm S} = 1$ exactly.
+Comparing with the closed slicing, $\mathcal{I} = (D/2)\,\mathcal{I}_{\rm S}$: the flow at fixed $\Lambda$ weighs the
+vacuum term by $D$, the family with $\Lambda\propto\ell^{-2}$ weighs it by $2$.
+
+\emph{Edge displaced in the static patch$^\dag$.} Imposing the stationarity of
+$\Phi/S_0 = (1 - I)\sin^2\theta - 3\cot\theta\,J$ with respect to $\theta$ at fixed $L$ gives
+$I = -\frac12 + 3J/(2\sin^3\theta\cos\theta)$, which equals one at $\ell = 0.877\,L$ and has no stationary point
+on the horizon. These are the entries of Table~\ref{tab:dS-families}.
+
+% -----------------------------------------------------------------------------
+\subsection{The stationary points$^\dag$}\label{app:trace-eq}
 
 \subsubsection{Stationarity}
 
-$\Phi(\sigma) = K(\sigma) - S_{\rm ent}(\sigma)$, so
-$\Phi'(\sigma) = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu) - (D-2)S_{\rm ent}$. Setting it to zero gives the
-trace law~\eqref{eq:tracelaw}.
-
-\subsubsection{Uniqueness and stability}
-
-Write the vacuum contribution as $k_\Lambda e^{D\sigma}$, the dust as $k_m e^{\sigma}$ and the entropy as
-$s\,e^{(D-2)\sigma}$, all coefficients positive. Then
-\[
-  \Phi'(\sigma) = Dk_\Lambda e^{D\sigma} + k_me^\sigma - (D-2)s\,e^{(D-2)\sigma}.
-\]
-Dividing by $e^{(D-2)\sigma}$, the first term grows as $e^{2\sigma}$, the second decreases as
-$e^{-(D-3)\sigma}$, and the third is constant. For $D = 4$ the function
-$4k_\Lambda e^{2\sigma} + k_me^{-\sigma} - 2s$ is convex, so it has at most two zeros. If the vacuum
-dominates, $k_me^{-\sigma}\ll k_\Lambda e^{2\sigma}$ at the zero, and there is exactly one zero, where
-$\Phi$ changes from decreasing to increasing: a minimum. With the vacuum alone,
-$e^{2\sigma_*} = (D-2)s/(Dk_\Lambda)$ and $\Phi''(\sigma_*) = 2(D-2)s\,e^{(D-2)\sigma_*}>0$.
-
-\subsubsection{From the trace law to $I$}
-
-Insert $S_{\rm ent} = IA/(4G)$ and $A = (D-1)V/\ell$ (the area-to-volume ratio of a ball):
-\[
-  (D-2)\,\frac{I(D-1)V}{4G\ell} = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu),
-\]
-hence
-\[
+With $\Phi(\sigma) = K(\sigma) - S_{\rm ent}(\sigma)$ and a pure area law of constant coefficient,
+$\Phi'(\sigma) = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu) - (D-2)S_{\rm ent}$. Setting it to zero gives
+\eqref{eq:I-trace}. Inserting $S_{\rm ent} = IA/(4G)$ and $A = (D-1)V/\ell$,
+\begin{gather*}
+  (D-2)\,\frac{I(D-1)V}{4G\ell} = \frac{2\pi\ell V}{D+1}(-T^\mu{}_\mu)\\
+  \Longrightarrow\quad
   I = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D-1)(D+1)}.
-\]
+\end{gather*}
 
-\subsubsection{Saturated vacuum}
+\subsubsection{Vacuum: a unique minimum}
 
-For vacuum only, $-T^\mu{}_\mu = D\rho_\Lambda$. With $I = 1$,
-$\rho_\Lambda = (D-2)(D^2-1)/(8\pi GD\ell^2)$, which is $15/(16\pi G\ell^2)$ for $D = 4$.
+For the vacuum alone $\Phi = k\,e^{D\sigma} - s\,e^{(D-2)\sigma}$ with $k,s>0$. The unique stationary
+point is $e^{2\sigma_*} = (D-2)s/(Dk)$, with $\Phi''(\sigma_*) = 2(D-2)s\,e^{(D-2)\sigma_*}>0$ and
+$\Phi_* = -2S_*/D<0$. For vacuum only, $-T^\mu{}_\mu = D\rho_\Lambda$, hence
+$\rho_\Lambda = (D-2)(D^2-1)I/(8\pi GD\ell^2)$, which is $15I/(16\pi G\ell^2)$ for $D = 4$. With the uniform
+Bekenstein weight $2\pi\ell$ in place of $(\ell^2-r^2)/2\ell$ the coefficient changes by a factor five:
+only the form is robust.
 
-\subsubsection{Curvature form}
+\subsubsection{Vacuum and dust: two stationary points}
 
-The trace of $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ in $D$ dimensions is $\frac{2-D}{2}R = 8\pi G\,T$, so
-$R = 16\pi G(-T^\mu{}_\mu)/(D-2)$. Substituting,
+With weighted energies $K_\Lambda$, $K_{\rm m}$ and $K_{\rm r}$ of vacuum, dust and radiation, every stationary
+point satisfies
 \[
-  I = \frac{R\,\ell^2}{2(D^2-1)}\;\xrightarrow{D=4}\;\frac{R\ell^2}{30}.
+  \Phi'' = 2D\,K_\Lambda - (D-3)\,K_{\rm m},\qquad
+  \Phi_* = -\frac2D\,S_* + \frac{D-1}{D}\,K_{\rm m} + K_{\rm r}
 \]
+(checked for $D = 3,\dots,7$). In four dimensions $\Phi'' = 8K_\Lambda - K_{\rm m}$, which is negative where the
+dust dominates. For example, $\Phi = x^4 + m\,x - x^2$ with $x = e^\sigma$ and $m = 0.01$ has a local maximum at
+$x = 0.0050$ and a local minimum at $x = 0.7046$, where the dust term is $2.9\%$ of the vacuum term.
 
-\subsubsection{Equilibrium size}
+\subsubsection{Why an energy functional would not do}
 
-The de Sitter radius obeys $8\pi G\rho_\Lambda L_{\rm dS}^2 = (D-1)(D-2)/2$. Dividing the saturated
-equilibrium $\ell_{\rm eq}^2 = (D-2)(D^2-1)/(8\pi GD\rho_\Lambda)$ by $L_{\rm dS}^2$,
-\[
-  \frac{\ell_{\rm eq}^2}{L_{\rm dS}^2} = \frac{2(D+1)}{D} = 2 + \frac2D.
-\]
+One could try to balance energies instead of dimensionless quantities, with a functional
+$\rho_\Lambda\hat V e^{(D-1)\sigma} + S\,e^{-\sigma}/(2\pi\hat\ell)$ in which the second term is the Bekenstein
+energy of an entropy of weight zero. Its stationary point relies on two choices that are not
+invariant: the sign $+TS$, which treats entropy as an energy cost, and the normalisation of time.
+With the thermodynamic sign, in reference time, or in the dimensionless form $K - S$ with $S$ of
+weight zero, the derivative is positive everywhere and there is no stationary point (checked for
+$D = 3,4,5$). A stationary point exists in the principle of this chapter only because the entropy
+carries a non-zero conformal weight.
 
 % -----------------------------------------------------------------------------
 \subsection{The Hubble diamond}\label{app:trace-hubble}
 
-\subsubsection{Saturation and equation of state}
+\subsubsection{Trace ratio and equation of state}
 
 Take $\ell = 1/H$ and $D = 4$. Friedmann's equation $H^2 = 8\pi G\rho_{\rm tot}/3$ gives
 $G\ell^2 = 3/(8\pi\rho_{\rm tot})$, and
 \[
-  I = \frac{4\pi}{15}\cdot\frac{3}{8\pi\rho_{\rm tot}}\cdot(\rho_{\rm tot} - 3p_{\rm tot})
+  \mathcal{I} = \frac{4\pi}{15}\cdot\frac{3}{8\pi\rho_{\rm tot}}\cdot(\rho_{\rm tot} - 3p_{\rm tot})
   = \frac{1 - 3w_{\rm tot}}{10}\qquad\text{(checked).}
 \]
 For the dark clock with baryons and radiation, $\rho_{\rm tot} - 3p_{\rm tot} = \rho_b + \varepsilon + 4V$
-(radiation is traceless), which gives the closure~\eqref{eq:V-closure}.
+(radiation is traceless) and $\rho_{\rm tot} = \rho_b + \rho_r + \varepsilon + V$. Solving the two for $V$ and
+$\varepsilon$ gives the change of variable~\eqref{eq:V-closure}. Dividing its second relation by
+$3\rho_{\rm tot}$, the condition $\varepsilon\ge0$ is
+$\mathcal{I}\le\frac25 - \frac{3}{10}\Omega_b - \frac25\Omega_r$; dividing the first, $V\ge0$ is
+$\mathcal{I}\ge(1 - \Omega_r)/10$.
 
-\subsubsection{Saturation and deceleration}
+\subsubsection{Trace ratio and deceleration}
 
 With $w_{\rm tot} = -1 - \frac{2\dot H}{3H^2}$ and the deceleration parameter
 $q = -\ddot aa/\dot a^2 = -1 - \dot H/H^2$,
 \begin{equation}
-  I = \frac{1 - q}{5}\qquad\text{(checked).}
+  \mathcal{I} = \frac{1 - q}{5}\qquad\text{(checked).}
 \end{equation}
-This is the simplest form of the result. The entanglement saturation of the Hubble diamond is a
-linear function of the deceleration parameter: $I = 0$ for radiation ($q = 1$), $1/10$ for matter
-($q = 1/2$), $2/5$ for de Sitter ($q = -1$). The bound $I\le2/5$ is $q\ge-1$, that is,
-$\dot H\le0$: the Hubble rate never increases. It is the null energy condition for the total fluid.
+The trace ratio of the Hubble diamond is a linear function of the deceleration parameter:
+$\mathcal{I} = 0$ for radiation ($q = 1$), $1/10$ for matter ($q = 1/2$), $2/5$ for de Sitter ($q = -1$). The
+bound $\mathcal{I}\le2/5$ is $q\ge-1$, that is, $\dot H\le0$: the Hubble rate never increases. It is the null
+energy condition for the total fluid.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\linewidth]{figs/fig10_saturation}
-\caption{Entanglement saturation of the Hubble diamond, $I = (1-3w_{\rm tot})/10 = (1-q)/5$, across cosmic
+\includegraphics[width=0.85\linewidth]{figs/fig10_trace_ratio}
+\caption{Trace ratio of the Hubble diamond, $\mathcal{I} = (1-3w_{\rm tot})/10 = (1-q)/5$, across cosmic
 history in $\Lambda$CDM. It rises from $0$ in the radiation era to the matter plateau $1/10$, and towards the de
-Sitter ceiling $2/5$; today $I\simeq0.31$.}
+Sitter value $2/5$; today $\mathcal{I}\simeq0.31$.}
 \label{fig:app-I}
 \end{figure}
 
-\subsubsection{The second law as a condition on the jerk}
+\subsubsection{Extrema of the potential}
+
+Differentiating the first relation of \eqref{eq:V-closure} with respect to $\ln a$, with
+$\rho_{\rm tot}' = (10\,\mathcal{I} - 4)\rho_{\rm tot}$ and $\rho_r' = -4\rho_r$,
+\begin{equation}
+  \frac{3V'}{\rho_{\rm tot}} = 10\,\mathcal{I}' + (10\,\mathcal{I} - 1)(10\,\mathcal{I} - 4) - 4\Omega_r
+  \qquad\text{(checked).}
+\end{equation}
+Where $1/10<\mathcal{I}<2/5$ the product is negative, so an extremum of $V$ requires $\mathcal{I}'>0$. A
+maximum of the potential, where the flow of energy between dust and potential reverses
+(Chapter~\ref{ch:expansion}), always occurs while the trace ratio is rising. The reversal of the
+flow and a decrease of $\mathcal{I}$ are distinct events.
+
+\subsubsection{Monotonicity as a condition on the jerk and on distances}
 
 With the jerk $j = \dddot a\,a^2/\dot a^3$, one has the identity $\dot q = H(q + 2q^2 - j)$ (checked).
-The second law $\dot I\ge0$ is $\dot q\le0$, that is
+The conjecture $\dot{\mathcal{I}}\ge0$ is $\dot q\le0$, that is
 \begin{equation}
   j\ge q\,(1 + 2q).
 \end{equation}
 In $\Lambda$CDM, $j = 1$ at all times and $q\in[-1,\frac12]$ after radiation domination, so
-$q(1 + 2q)\le1$ and the law holds, with equality only in the matter-dominated and de Sitter limits. A thawing dark energy
-lowers $j$ below $1$ at late times; the law states how far it may go. This form is convenient
-because $q$ and $j$ can be measured directly from distances, without assuming a model of dark energy.
+$q(1 + 2q)\le1$ and the condition holds, with equality only in the matter-dominated and de Sitter
+limits. Equivalently, with $X = \ln(1+z)$ and $D_H = 1/H$,
+\begin{equation}
+  \frac{d\ln D_H}{dX} = 5\,\mathcal{I} - 2,\qquad
+  \frac{d^2\ln D_H}{dX^2} = 5\,\frac{d\mathcal{I}}{dX}\le0 :
+\end{equation}
+$\ln D_H$ is concave in $\ln(1+z)$. Both forms use quantities that can be measured from distances
+without assuming a model of dark energy.
 
 % -----------------------------------------------------------------------------
-\subsection{The second-law test}\label{app:trace-test}
+\subsection{The monotonicity test}\label{app:trace-test}
 
 \paragraph{Model.} The test of Chapter~\ref{ch:information} uses the likelihood of
-Appendix~\ref{app:methods} with a dark-energy density free at four nodes, $z = 0.5$, $1$, $1.5$ and
-$2.5$, joined by a cubic spline in $\ln\rho_{\rm DE}$ against $\ln a$, and held constant beyond
-$z = 2.5$ with a continuous derivative. The spline matters: a first attempt with linear
-interpolation between nodes made $w$ jump at each node, so that $I$ was discontinuous and no sample
-was monotonic. That was an artefact of the interpolation, not a property of the data.
+Appendix~\ref{app:methods}. The logarithm of the dark-energy density,
+$F = \ln(\rho_{\rm DE}/\rho_{\rm DE,0})$, is a cubic spline in $\ln a$ through four free nodes, with
+$F' = 0$ at the last node and $F$ constant beyond. A cubic spline has a continuous second
+derivative, so that $d\mathcal{I}/dt$ is continuous; with a piecewise-linear interpolation $w_{\rm DE}$
+would jump at the nodes and the derivative of $\mathcal{I}$ would not be defined there.
 
-\paragraph{Sampling.} The posterior is sampled with the affine-invariant ensemble sampler
-\texttt{emcee}: $40$ walkers, $3000$ steps, $8000$ samples kept after burn-in. The autocorrelation
-time is $50$ to $66$ steps, giving about $1200$ independent samples. For each sample, $w_{\rm tot}(z)$
-and $I(z)$ are computed on $301$ points in $0\le z\le3$, and the law is declared satisfied if $I$ never
-decreases with time, to a tolerance of $10^{-4}$.
-
-\paragraph{Results.}
+\paragraph{Why three splines.} For components with logarithmic slopes $s_i = (\ln\rho_i)'$, that is
+$-3$, $-4$ and $F'$, and $L = \ln\rho_{\rm tot}$,
+\begin{equation}
+  10\,\mathcal{I}' = L'' = \sum_i\Omega_i\,(s_i - L')^2 + \Omega_{\rm DE}\,F''
+  \qquad\text{(checked).}
+\end{equation}
+The first term is a variance of the slopes and is positive. Monotonicity can fail only where $F''$
+is sufficiently negative. A spline with the natural condition $F'' = 0$ at $z = 0$ therefore has
+$\mathcal{I}'>0$ today for every value of its parameters: the sign of the present slope is then fixed by
+the parametrisation and is not a result. The three families differ by one ingredient each:
 \begin{center}
 \adjustbox{max width=\linewidth}{%
-\begin{tabular}{lc}
+\begin{tabular}{lll}
 \toprule
-Quantity & Value\\
+Family & Free nodes & Condition at $z = 0$\\
 \midrule
-$\chi^2_{\min}$, free (4 nodes) & $1410.00$ ($\Lambda$CDM: $1422.03$)\\
-$\chi^2_{\min}$ among samples obeying the law & $1410.00$\\
-$\chi^2_{\min}$ among samples violating it & $1410.05$\\
-fraction of the posterior obeying the law on $0<z<2$ & $0.48$\\
-location of the low-$z$ violations & $z = 0.76$--$0.81$\\
-relative drop of $I$ (median / 84\% / 95\%) & $0.9\%$ / $11\%$ / $18\%$\\
-$I$ today & $0.294\pm0.011$ ($\Lambda$CDM: $0.307$)\\
-$dI/dz$ at $z = 0$ & $-0.17\pm0.02$\\
+reference & $z = 0.5,\ 1,\ 1.5,\ 2.5$ & natural, $F'' = 0$\\
+shifted nodes & $z = 0.4,\ 0.8,\ 1.4,\ 2.5$ & natural, $F'' = 0$\\
+other boundary & $z = 0.5,\ 1,\ 1.5,\ 2.5$ & not-a-knot, $F''(0)$ free\\
 \bottomrule
 \end{tabular}}
 \end{center}
-The law costs nothing in $\chi^2$, so the DESI preference for dynamical dark energy is obtained
-without violating it. Half of the posterior obeys it. Today $I$ grows in every sample ($dI/dz<0$).
 
-\paragraph{What not to conclude.} The ratio of the posterior to the prior fraction of monotonic
-histories is about $1000$, but this is not a Bayes factor in favour of the law: a flat prior on
-four nodes produces wiggly histories that are almost never monotonic. The honest statement is
-that the data do not contradict the law and do not yet test it. The test is in the future: the law
-requires $dw_{\rm tot}/dz\ge0$ at $z<0.3$, which low-redshift supernovae from ZTF and the Rubin
-Observatory will measure. The $w_0w_a$ form, extrapolated, violates the law from $z\approx0$ onward
-because of its linear dependence on $a$; the data themselves do not demand that violation.
+\paragraph{Sampling and criterion.} Flat priors are taken on $h$, $\omega_c$ and the four node ratios
+$\rho_{\rm DE}(z_k)/\rho_{\rm DE,0}\in(0.01,6)$. Each family is sampled with the affine-invariant
+ensemble sampler \texttt{emcee}: $40$ walkers and $10\,000$ steps, of which the first $2000$ are
+discarded and one in ten is kept, leaving $32\,000$ samples; the autocorrelation times are $66$
+to $92$ steps. A history is called monotone if $d\mathcal{I}/dz\le0$ at each of $2001$ points on
+$0\le z\le2$, with the derivative computed analytically. The cost of monotonicity is the difference
+between the unconstrained minimum of $\chi^2$ and its minimum under these inequality constraints.
+
+\paragraph{Results.} Table~\ref{tab:monotone} of the chapter gives the main numbers. Some
+complements:
+\begin{itemize}
+\item The free optimum of the reference family is itself barely non-monotone: $d\mathcal{I}/dz$ is
+  positive only for $0.71<z<0.90$, where it reaches $+0.011$.
+\item Among the non-monotone samples, the fraction that lose more than $5\%$ of $\mathcal{I}$ is $0.55$,
+  $0.75$ and $0.15$ in the three families: the departures are not uniformly small.
+\item With the free boundary condition $\mathcal{I}$ increases today in $97\%$ of the samples.
+\item Between $z = 1$ and $z = 0.5$ the rise of $\mathcal{I}$ is $0.012^{+0.026}_{-0.029}$,
+  $-0.001^{+0.026}_{-0.026}$ and $0.027^{+0.016}_{-0.016}$, smaller than the $\Lambda$CDM value $0.054$ and
+  compatible with a plateau.
+\item The maximum of the potential lies at $z = 1.05$, $0.92$ and $1.02$ (medians), and
+  $\mathcal{I}'$ is positive there in every sample, as the relation above requires.
+\end{itemize}
+
+\paragraph{What not to conclude.} Among $200\,000$ draws from the prior only $94$, $59$ and $61$ are
+monotone in the three families: flat priors on the nodes produce strongly oscillating histories.
+The ratio between posterior and prior fractions reflects this and is not a Bayes factor. The
+posterior fractions measure the interplay of the data with the prior on functions that each spline
+carries; none of them is a probability for the conjecture.
+
+\paragraph{A check without interpolation.} For three successive measurements of
+$Y = \ln(D_H/r_d)$ at $X_1<X_2<X_3$, with $\lambda = (X_2 - X_1)/(X_3 - X_1)$, concavity requires the central
+value to lie on or above the chord:
+\[
+  C\equiv Y_2 - (1 - \lambda)\,Y_1 - \lambda\,Y_3\ge0 .
+\]
+The contrast depends neither on the sound horizon nor on any parametrisation. The six values of
+$D_H/r_d$ of DESI DR2 give four successive triplets:
+\begin{center}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lccc}
+\toprule
+Redshifts of the triplet & $C$ & $\sigma$ & $C/\sigma$\\
+\midrule
+$0.510$ / $0.706$ / $0.934$ & $-0.0109$ & $0.0206$ & $-0.53$\\
+$0.706$ / $0.934$ / $1.321$ & $+0.0311$ & $0.0166$ & $+1.88$\\
+$0.934$ / $1.321$ / $1.484$ & $+0.0141$ & $0.0336$ & $+0.42$\\
+$1.321$ / $1.484$ / $2.330$ & $-0.0075$ & $0.0425$ & $-0.18$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+Successive contrasts share measurements and are correlated. The distance of the six measurements
+to the nearest concave sequence, in the metric of their covariance, is $\chi^2 = 0.31$. This is a
+necessary consequence of the conjecture, tested at six redshifts: a decrease of $\mathcal{I}$ confined
+to an interval narrower than the spacing of the measurements would remain invisible, and the
+check says nothing about $z<0.5$.

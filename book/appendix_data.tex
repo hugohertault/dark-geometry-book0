@@ -1,13 +1,13 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: appendix_data.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \chapter{Data, Likelihood and Reproducibility}\label{app:methods}
 
 \noindent
-Every number in this book that comes from a fit to data was obtained with one likelihood
-and one code. This appendix gives the exact definitions, so that any result can be checked
-independently, and explains how to rerun the analyses.
+Unless stated otherwise, every number in this book that comes from a fit to data was
+obtained with one likelihood and one code. This appendix gives the exact definitions, so that
+any result can be checked independently, and explains how to rerun the analyses.
 
 % -----------------------------------------------------------------------------
 \section{Units and constants}
@@ -54,14 +54,18 @@ covariance, from the public files \texttt{desi\_gaussian\_bao\_ALL\_GCcomb}~\cit
 
 \subsection{Supernovae}
 
-Pantheon+ corrected magnitudes $m_b$ with the full statistical and systematic covariance $C$, for
-$z_{\rm HD}>0.01$, without the SH0ES Cepheid hosts~\cite{Brout2022}. With $\mu = 5\log_{10}(D_L/{\rm Mpc}) + 25$
+Pantheon+ corrected magnitudes $m_b$ with the full statistical and systematic covariance $C$, for the
+$1590$ light curves ($1473$ supernovae) with $z_{\rm HD}>0.01$~\cite{Brout2022}. Cepheid distances are not
+used. Ten of these light curves, from seven supernovae, carry the calibrator flag of the Pantheon+ table;
+removing them changes the $\Delta\chi^2$ of this book by about $0.25$ (Table~\ref{tab:exp-robust}). With $\mu = 5\log_{10}(D_L/{\rm Mpc}) + 25$
 and residuals $r = m_b - \mu$, the absolute magnitude $M$ is marginalised analytically with a flat prior:
 \[
   \chi^2_{\rm SN} = r^TC^{-1}r - \frac{(u^TC^{-1}r)^2}{u^TC^{-1}u},\qquad u = (1,\dots,1).
 \]
 This makes the supernovae sensitive only to relative distances. It is why the Hubble constant in this book
-comes from the CMB and BAO, not from the distance ladder.
+comes from the CMB and BAO, not from the distance ladder. Where the SH0ES measurement
+$H_0 = 73.04\pm1.04$\,km/s/Mpc~\cite{Riess2022} is added to a fit (Chapter~\ref{ch:limits}), this is said
+explicitly.
 
 \subsection{CMB distance priors}
 
@@ -76,12 +80,24 @@ correlation matrix
 \]
 The total is $\chi^2 = \chi^2_{\rm BAO} + \chi^2_{\rm SN} + \chi^2_{\rm CMB}$.
 
-\subsection{Validity of the distance priors}
+\subsection{Three levels of CMB information}
 
-Distance priors summarise the CMB for models that do not alter physics before recombination. For the
-dark clock this holds whenever $V/\rho_{\rm tot}$ is negligible at $z\gtrsim1000$, which is true of every
-potential fitted in Chapters~\ref{ch:expansion}--\ref{ch:clusters} (Chapter~\ref{ch:expansion}). For early-time
-modifications (Chapter~\ref{ch:limits}), the full Planck spectra were used with the Boltzmann code CLASS.
+The analyses of this book use the CMB in three different ways, which should not be confused.
+\begin{itemize}
+\item \emph{Distance priors}, defined above, for every background fit of
+  Chapters~\ref{ch:expansion}--\ref{ch:clusters}, for the curvature and the global conditions of
+  Chapter~\ref{ch:limits}, for the late-time part of the Hubble tension and for the monotonicity test of
+  Chapter~\ref{ch:information}. They summarise the CMB for models that do not alter physics before
+  recombination. For the dark clock this holds whenever $V/\rho_{\rm tot}$ is negligible at $z\gtrsim1000$,
+  which is true of every potential fitted in Chapter~\ref{ch:expansion} except the scale-free one, treated
+  separately there. The priors constrain the background up to recombination; they carry no information
+  from CMB lensing or from the late integrated Sachs--Wolfe effect.
+\item \emph{CMB spectra} for the negative well of Chapter~\ref{ch:limits} only: the Boltzmann code CLASS,
+  modified to carry the clock's fluid, with the Planck 2018 plik-lite temperature and polarisation
+  likelihood, low-multipole temperature bins and a prior on the optical depth.
+\item An \emph{approximate likelihood}, the acoustic angle and the damping scale, for the non-minimal
+  coupling $F(\varphi)R$ of Chapter~\ref{ch:limits}.
+\end{itemize}
 
 % -----------------------------------------------------------------------------
 \section{Reference results}
@@ -97,41 +113,44 @@ Model & $\chi^2$ & $k$ & Best fit\\
 \midrule
 $\Lambda$CDM & $1422.03$ & 2 & $h = 0.683$, $\omega_c = 0.1197$\\
 dark clock, $V = V_0$ & $1422.01$ & 2 & identical to $\Lambda$CDM\\
-$w_0w_a$ & $1413.50$ & 4 & $w_0 = -0.849\pm0.054$, $w_a = -0.56\pm0.20$\\
+CPL & $1413.50$ & 4 & $w_0 = -0.849\pm0.054$, $w_a = -0.56\pm0.20$, $h = 0.678$\\
 dark clock, cosine & $1415.35$ & 4 & Section~\ref{app:exp-cosine}\\
-$\rho_{\rm DE}$ at 4 spline nodes & $1410.00$ & 6 & Section~\ref{app:trace-test}\\
+$\rho_{\rm DE}$ at 4 spline nodes & $1409.89$ & 6 & Section~\ref{app:trace-test}\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \noindent
 Here $k$ counts the parameters varied in the background fit ($\omega_b$ is fixed by the CMB prior and the
-supernova magnitude is marginalised). The $w_0w_a$ result agrees with the DESI DR2 analysis with
-Pantheon+.
+supernova magnitude is marginalised). The CPL fit is close to, but not the same as, the analysis of
+the DESI collaboration with the full CMB likelihood and Pantheon+.
 
 % -----------------------------------------------------------------------------
 \section{Perturbations and haloes}
 
 \paragraph{Linear growth.} The equations of Section~\ref{app:perturbations} are integrated in $\ln a$ from $a = 10^{-2}$
 with matter-era growing-mode initial conditions ($\delta_c = \delta_b = a$, $\delta\theta/H = -a$), on the background of each
-model. The redshift-space observable is the velocity divergence, $f\sigma_8(z) = \sigma_{8,0}\,(-\delta\theta/H)/\delta_m(0)$, and the
-lensing amplitude follows from the total matter perturbation. On a $\Lambda$CDM
-background the growth rate agrees with the standard result to $1\%$.
+model. The redshift-space observable is the velocity divergence, $f\sigma_8(z) = \sigma_{8,0}\,(-\delta\theta/H)/\delta_m(0)$, with the
+same primordial amplitude for all models. On a $\Lambda$CDM background the growth rate agrees with the
+standard result to $1\%$. Weak lensing is not computed.
 
 \paragraph{Clusters.} The cluster counts of Chapter~\ref{ch:clusters} use spherical collapse in the dark-clock
 background, with the energy exchange included inside the collapsing region, which gives for each model the
 initial overdensity needed to collapse at redshift $z$; this is converted into an effective amplitude of
-fluctuations and inserted in the Sheth--Tormen mass function with an Eisenstein--Hu spectrum. Only ratios between models with the same $H(z)$ are quoted;
-absolute counts are not.
+fluctuations and inserted in the Sheth--Tormen mass function with an Eisenstein--Hu spectrum. Only ratios
+between a model and its uncoupled twin with the same $H(z)$ are quoted; absolute counts are not. The
+result is a theoretical mass function, without selection or scatter between mass and observable.
 
-\paragraph{Haloes.} Spherical collapse uses $3000$ radial shells with self-similar initial conditions
-(Section~\ref{app:bertschinger}). The multi-stream fraction uses $2\times10^6$ samples of the Doroshkevich
-distribution with an Eisenstein--Hu power spectrum normalised to $\sigma_8 = 0.81$ (Section~\ref{app:zeldovich}).
+\paragraph{Haloes.} The outer caustic is located on the self-similar infall solution, with an independent
+integration of $3000$ radial shells as a check (Section~\ref{app:bertschinger}). The first-crossing
+probability uses $2\times10^6$ samples of the Doroshkevich distribution with an Eisenstein--Hu power
+spectrum normalised to $\sigma_8 = 0.81$ (Section~\ref{app:zeldovich}). These are analytic and
+semi-analytic tools, not $N$-body simulations.
 
 % -----------------------------------------------------------------------------
 \section{Reproducing the results}
 
-All analyses are in the open repository that accompanies the book~\cite{Hertault2026c}, available at \url{https://github.com/hugohertault} and archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24877864}); the whole Dark Geometry series is collected in the Zenodo community \url{https://zenodo.org/communities/dark-geometry}. The \LaTeX\ sources of this book and its symbolic checks are in the same place.
+The analysis code, the archived outputs and the symbolic checks are publicly available in the repository that accompanies the book~\cite{Hertault2026c}, at \url{https://github.com/hugohertault}, archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24877864}); the whole Dark Geometry series is collected in the Zenodo community \url{https://zenodo.org/communities/dark-geometry}. The analyses of Chapter~\ref{ch:information} accompany the two companion papers~\cite{Hertault2026a,Hertault2026b}. The \LaTeX\ sources of this book and its symbolic checks are in the same place.
 \begin{itemize}
 \item \texttt{darkclock/} is a small Python package: constants, likelihood, dark-clock background, linear
   growth.
@@ -142,10 +161,11 @@ All analyses are in the open repository that accompanies the book~\cite{Hertault
 \item \texttt{run\_all.sh} reruns all light analyses in dependency order; \texttt{run\_scans.sh} runs the larger
   Monte Carlo scans.
 \end{itemize}
-The additional symbolic checks of the calculation sections at the end of the chapters (\texttt{a\_checks.py} to
-\texttt{d\_checks.py}) accompany the source of this book. They require Python~3.10 or later with
-\texttt{numpy}, \texttt{scipy}, \texttt{sympy} and \texttt{pandas}; the second-law test of
-Section~\ref{app:trace-test} additionally uses \texttt{emcee}.
+The additional symbolic checks of the calculation sections at the end of the chapters
+(\texttt{a\_checks.py} to \texttt{j\_checks.py}) accompany the source of this book. They require Python~3.10 or later with
+\texttt{numpy}, \texttt{scipy}, \texttt{sympy} and \texttt{pandas}; the monotonicity test of
+Section~\ref{app:trace-test} additionally uses \texttt{emcee}. The fits to the CMB spectra and the
+$F(\varphi)R$ fit of Chapter~\ref{ch:limits} need external codes and data and are run separately.
 
 \begin{keyresult}
 \textbf{Reproducibility check.} Running the reference fit should return $\chi^2 = 1422.03$ for $\Lambda$CDM. If it

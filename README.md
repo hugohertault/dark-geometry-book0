@@ -34,7 +34,7 @@ The bibliography is written by hand (`thebibliography`), so no BibTeX run is nee
 ```sh
 pip install numpy scipy sympy matplotlib
 cd book/derivations
-python3 a_checks.py      # and b_, c_, d_, h_, i_checks.py
+python3 a_checks.py      # and b_, c_, d_, h_, i_, j_checks.py
 ```
 
 `f_growth.py` and `make_fig_extra.py` use the companion code, the Python package `darkclock`, archived on Zenodo at [doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864). Set `DARKCLOCK_PATH` to the folder that contains the package:
@@ -53,6 +53,6 @@ Figures 1 to 8 are produced by the companion code itself.
 
 ## Licence
 
-Text, figures and LaTeX sources: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE`.
+Text, figures, LaTeX sources, cover and scripts: [MIT License](LICENSE).
 
 © Hugo Hertault, 2026.

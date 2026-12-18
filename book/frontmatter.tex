@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: frontmatter.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \chapter*{Author's Note}
 \addcontentsline{toc}{chapter}{Author's Note}
@@ -18,7 +18,7 @@ The idea is old in spirit and precise in its modern form. In the \emph{mimetic}
 construction, the conformal factor of the metric becomes a field constrained to
 tick as a cosmic clock. This one mode then behaves as cold dark matter and as a
 dynamical dark energy at the same time, and the exchange of energy between the
-two reproduces the latest measurements of the cosmic expansion. I call it
+two can reproduce the latest measurements of the cosmic expansion. I call it
 \textbf{the dark clock}.
 
 \medskip
@@ -85,7 +85,7 @@ they are not. It carries no evidential weight.\\
 Two examples fix the idea. ``The Lagrange multiplier of the mimetic constraint
 behaves as pressureless dust'' is established: it follows in three lines from the
 action, and Chapter~2 derives it. ``The ratio $\cos^{2}(\arcsin 1/\sqrt{3}) = 2/3$
-is close to the measured dark-energy fraction $0.685$''$^{\ast}$ is a numerical
+is close to the measured dark-energy fraction $0.70$''$^{\ast}$ is a numerical
 coincidence --- and, at the precision of current data, not even a good one.
 
 \medskip
@@ -142,13 +142,13 @@ $\varphi = t$: the conformal mode \emph{is} cosmic time. This is the clock.
 
 Two consequences follow, both established in Chapter~2. The Lagrange multiplier
 that enforces the constraint carries an energy density that dilutes as $a^{-3}$
-and exerts no pressure --- it is, to every cosmological test, cold dark matter.
+and exerts no pressure --- on cosmological scales it behaves as cold dark matter.
 And any potential $V(\varphi)$ written for the clock is a potential written in
 time: it acts as a dark energy whose history is set by the shape of $V$. The two
 are not independent. When $V$ changes with time, energy flows between the
-potential and the dust, and the total dark fluid can mimic an equation of state
-below $w=-1$ without any phantom instability, because no single component ever
-crosses it.
+potential and the dust, and the dark energy inferred by an observer who assumes
+ordinary cold dark matter can appear to cross $w=-1$ although no component of the
+clock does: the dark fluid as a whole stays between $w=-1$ and $w=0$.
 
 \section*{What it achieves}
 
@@ -157,17 +157,19 @@ Confronted with DESI DR2, Pantheon+ and Planck, the dark clock does three things
 \begin{itemize}
 \item With a constant potential it is $\Lambda$CDM exactly ($\chi^{2} = 1422.01$):
   nothing is lost.
-\item It can reproduce the dynamical dark energy preferred by DESI with a single,
-  ghost-free field, the potential drawing energy from the dust until
-  $z \approx 0.8$ and returning it afterwards, and the total dark fluid never
-  crossing $w=-1$. Since any expansion history can be realised by some potential,
-  the genuine test is a potential with few parameters: a two-parameter
-  oscillating potential captures most of the DESI preference
-  ($\Delta\chi^{2} = -6.7$, against $-8.5$ for a free $w_{0}w_{a}$ fit).
-\item It passes the growth and lensing tests (agreeing with $w_{0}w_{a}$ to 1--2\%)
-  and makes one new prediction at the level of current surveys: massive cluster
-  counts about 3\% below those of $w_{0}w_{a}$ at fixed expansion history, within
-  reach of Euclid and LSST.
+\item It can reproduce the dynamical dark energy preferred by the data with a
+  single field and no phantom component, the potential drawing energy from the
+  dust until $z \approx 0.8$ and returning it afterwards, and the total dark fluid
+  never crossing $w=-1$. Since any expansion history can be realised by some
+  potential, the genuine test is a potential with few parameters: an oscillating
+  potential with two more parameters than $\Lambda$CDM captures most of the
+  preference ($\Delta\chi^{2} = -6.7$, against $-8.5$ for the two-parameter CPL
+  form $w_{0}$, $w_{a}$).
+\item It passes the current growth test: its growth rate differs by less than
+  $1\%$ from that of a fluid dark energy with the same expansion history. And it
+  has one distinctive signature: at fixed expansion history, massive clusters are
+  about $3\%$ less abundant than for that fluid. This is a theoretical difference,
+  below the present calibration of cluster masses.
 \end{itemize}
 
 \section*{What it does not do}
@@ -181,33 +183,36 @@ Three limits are known, and each has its own chapter.
   measures --- either fails against the data or reduces to a tautology. These
   negative results are reported, because they close doors that others might
   otherwise spend years opening.
-\item \textbf{The Hubble tension.} The dark clock does not resolve it: late- and
-  early-time modifications of the potential give $H_{0} \lesssim 69$\,km/s/Mpc. A
-  non-minimal coupling $F(\varphi)R$ reduces the tension to about $2.6\sigma$, at the
-  price of a new function.
+\item \textbf{The Hubble tension.} The dark clock does not resolve it: the late-
+  and early-time modifications of the potential that were tested give
+  $H_{0}$ between $68$ and $69$\,km/s/Mpc. A non-minimal coupling $F(\varphi)R$
+  reduces the tension to about $2.6\sigma$ with an approximate treatment of the
+  microwave background, at the price of a new function.
 \item \textbf{Inside haloes.} A clock that is single-valued in the smooth universe
-  becomes multivalued where dark matter streams cross --- at the splashback radius
-  of haloes. There the dark clock is an effective description of cold dark matter,
-  not a microscopic one. Higher-derivative regularisations exist; the data
-  bound the simplest of them to $\gamma \lesssim 1$--$2\times 10^{-10}$.
+  becomes multivalued where dark matter streams cross, inside every halo. There
+  the dark clock is an effective description of cold dark matter, not a
+  microscopic one. Higher-derivative regularisations exist; small-scale structure
+  restricts the simplest of them to roughly $\gamma \lesssim 1$--$2\times 10^{-10}$.
 \end{itemize}
 
 \section*{Ideas held at arm's length}
 
 Two further ideas run through the book, and both are marked for what they are.
 \begin{itemize}
-\item That the conformal mode is fixed, at the scale of the cosmic horizon, by the
-  entanglement of causal diamonds is a conjecture$^{\dag}$ (Chapter~10). In its
-  careful form it gives $e^{2\sigma} = I$, where $I$ is the entanglement saturation
-  of a diamond, and for the Hubble diamond $I = (1-3w_{\rm tot})/10$. Its naive
-  pointwise form, $e^{4\sigma} = \Sent/\Sbek$, fails for reasons the chapter
-  explains. If $I$ obeys a second law, the thawing of dark energy suggested by DESI
-  must stop now: a sharp prediction from an idea that remains a conjecture.
+\item That the conformal mode is tied to the entanglement of causal diamonds
+  (Chapter~10). The naive pointwise form of the idea,
+  $e^{4\sigma} = \Sent/\Sbek$, fails for reasons the chapter explains. What
+  survives is a theorem: along the cosmic expansion, the weighted energy of a
+  comoving ball and the horizon entropy of its edge grow in a ratio fixed by the
+  trace of the stress tensor, which for the Hubble diamond is
+  $\mathcal{I} = (1-3w_{\rm tot})/10$. Reading that ratio as a fraction of
+  entanglement is a conjecture$^{\dag}$, and so is the statement that it never
+  decreases, which the data can test.
 \item Simple numbers built from the dimension of space, such as
   $\cos^{2}(\arcsin 1/\sqrt{3}) = 2/3$, appear close to some measured quantities.
   Where they do, they are reported as numerical coincidences$^{\ast}$, and where
-  the data have moved away from them --- the dark-energy fraction $0.685 \pm 0.007$
-  is not $2/3$ --- this is said.
+  the data have moved away from them --- the dark-energy fraction, $0.697 \pm 0.004$
+  with DESI DR2 and the CMB, is not $2/3$ --- this is said.
 \end{itemize}
 
 \section*{What would break it}
@@ -218,17 +223,20 @@ the observations that would end it.
 \item \textbf{Dark energy turns out to be a cosmological constant} with
   increasing precision. The dark clock survives --- it contains $\Lambda$CDM --- but
   its main achievement, a natural account of the DESI signal, would evaporate.
-\item \textbf{Cluster counts} from Euclid or LSST, at fixed expansion history,
-  differ from the predicted $\approx 3\%$ deficit relative to $w_{0}w_{a}$.
-\item \textbf{Dark matter has a sound speed} above the bound
-  $c_{s} \lesssim 3$\,km/s of the regularised clock, or measurable
-  self-interactions, which the clock's dust cannot have.
+\item \textbf{The total equation of state crosses $w=-1$.} The clock with a
+  positive dust density cannot do this.
+\item \textbf{Cluster counts}, once masses are calibrated to the per-cent level,
+  follow a fluid dark energy at fixed expansion history and show no deficit of
+  the predicted size.
+\item \textbf{Dark matter has a sound speed} well above the few kilometres per
+  second that the regularised clock allows, or measurable self-interactions,
+  which the clock's dust does not have.
 \item \textbf{A dark-matter particle is detected} in the laboratory with the
   abundance needed to make up the cosmological dark matter. The dark clock would
   then be, at best, a description of the remaining dark energy.
 \item \textbf{The total equation of state rises} at late times. This would not
-  touch the dark clock itself, but it would falsify the second law$^{\dag}$ of
-  Chapter~10.
+  touch the dark clock itself, but it would refute the monotonicity
+  conjecture$^{\dag}$ of Chapter~10.
 \end{itemize}
 
 \section*{How to read this book}

@@ -1,8 +1,8 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch04.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
-\chapter{Growth and Lensing}\label{ch:growth}
+\chapter{The Growth of Structure}\label{ch:growth}
 
 \begin{flushright}\itshape
 ``Gravity weighs the dark sector as a whole.\\
@@ -14,9 +14,10 @@ It does not ask how the total is divided.''
 \noindent
 The expansion history tests the dark clock through its background. The growth of
 structure tests it through its perturbations. This chapter shows that, at the
-precision of current data, the dark clock grows structure exactly as a standard
-dynamical dark energy with the same expansion history does, and explains why. The
-reason --- the \emph{dark degeneracy} --- also explains why a naive comparison of
+precision of current redshift-space-distortion data, the dark clock grows structure
+as a standard dynamical dark energy with the same expansion history does, to within
+$1\%$ in the growth rate and $2\%$ in the density perturbation, and explains why.
+The reason --- the \emph{dark degeneracy} --- also explains why a naive comparison of
 ``$\sigma_8$'' values would be misleading.
 
 % -----------------------------------------------------------------------------
@@ -58,13 +59,18 @@ has no Jeans scale, no fifth force, and no scale-dependent effective Newton cons
 Einstein's equations respond only to the total energy--momentum tensor. Any two
 models with the same total dark $T_{\mu\nu}$, background and perturbations, are
 indistinguishable by gravity alone, however they split it into ``dark matter'' and
-``dark energy''~\cite{Kunz2009}. The dark clock and an uncoupled $w_0w_a$ fluid on top
-of CDM have the same background by construction once the potential is reconstructed.
-Their perturbations differ only through the way the exchanged energy is distributed:
-in the dark clock it is uniform per proper volume; in the uncoupled model the dark
+``dark energy''~\cite{Kunz2009}. To isolate what the energy exchange does at fixed
+expansion, each dark-clock background is compared with its \emph{uncoupled twin}: a
+model with the same $H(z)$ in which the dust is conserved, $\rho_c\propto a^{-3}$,
+and the remainder is a smooth dark energy that does not cluster. For the
+reconstruction of Chapter~\ref{ch:expansion} the twin is the CPL fit itself; for the
+cosine potential it is built from the fitted background. A model and its twin have
+the same background by construction. Their perturbations differ only through the
+way the exchanged energy is distributed: in the dark clock it is uniform per proper
+volume when it is exchanged, and is then carried by the dust; in the twin the dark
 energy does not cluster at all on sub-horizon scales. In linear theory these two
-statements are almost the same, and the growth histories coincide to within a few per
-cent. Chapter~\ref{ch:clusters} shows where they finally differ: in the non-linear
+statements are almost the same, and the growth histories coincide to within two per
+cent. Chapter~\ref{ch:clusters} shows where they differ more: in the non-linear
 regime of collapsed objects.
 
 % -----------------------------------------------------------------------------
@@ -73,31 +79,54 @@ regime of collapsed objects.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig3_croissance}
-\caption{(a) The growth observable $f\sigma_8(z)$ for $\Lambda$CDM, $w_0w_a$ and the
-dark clock, compared with eBOSS DR16 redshift-space distortions. (b) The absolute
-density contrast relative to $\Lambda$CDM.}
+\caption{(a) The growth observable $f\sigma_8(z)$ for $\Lambda$CDM, CPL, the
+dark-clock reconstruction and the cosine potential, compared with eBOSS DR16
+redshift-space distortions. (b) The absolute density contrast of each dark-clock
+model relative to its uncoupled twin.}
 \label{fig:growth}
 \end{figure}
 
 \paragraph{Velocities.} The redshift-space-distortion observable $f\sigma_8(z)$
-measures the velocity field. It agrees to $1\%$ between $\Lambda$CDM, $w_0w_a$ and
-the dark clock, with $\chi^2\approx6$ for the six eBOSS DR16 points~\cite{eBOSS2021}
-in each case (Figure~\ref{fig:growth}a).
+measures the velocity field. All models are given the same primordial amplitude,
+normalised so that $\Lambda$CDM has $\sigma_8 = 0.811$. At the six redshifts of the
+eBOSS DR16 measurements~\cite{eBOSS2021}, the largest relative difference in
+$f\sigma_8$ is $0.94\%$ between the reconstruction and CPL, and $0.66\%$ between the
+cosine potential and its twin. The differences with $\Lambda$CDM are larger and are
+those of the expansion history: $1.65\%$ for the reconstruction, $1.86\%$ for CPL,
+$1.28\%$ for the cosine. All models fit the six points equally well, with
+$\chi^2 = 6.0$--$6.3$ (Figure~\ref{fig:growth}a).
 
-\paragraph{Lensing.} Gravitational lensing responds to the absolute density contrast
-$\delta\rho$. Relative to $\Lambda$CDM it differs by $0$ to $2\%$ over the whole
-history: $+2.2\%$ at $z=0$ for the dark clock, against $+1.8\%$ for $w_0w_a$
-(Figure~\ref{fig:growth}b).
+\paragraph{The density perturbation.} The gravitational potential is sourced by the
+absolute density contrast $\delta\rho$. It differs from that of the twin by less
+than $2\%$ (Figure~\ref{fig:growth}b):
+\begin{center}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lcccc}
+\toprule
+$100\times(\delta\rho/\delta\rho_{\rm twin}-1)$ & $z=0$ & $z=0.3$ & $z=0.5$ & $z=1$\\
+\midrule
+reconstruction / CPL & $+0.45$ & $-1.69$ & $-1.73$ & $-1.11$\\
+cosine / twin & $+0.73$ & $-1.43$ & $-1.32$ & $-0.65$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+While the potential draws on the dust there is slightly less of it to be compressed,
+and the perturbation lags; it catches up once the flow has reversed.
+
+\paragraph{What is not computed: weak lensing.} These are differences in the
+three-dimensional source at given redshifts. A statement about cosmic shear requires
+the projected Weyl potential, with the redshift distributions of the sources and
+the covariances of the surveys. That calculation is not done in this book, and no
+claim about lensing is made.
 
 \paragraph{A labelling effect.} If one insists on calling the whole dust ``dark
-matter'', the dark clock has $\Omega_m\simeq0.42$ today and a ``$\sigma_8$'' of
-$0.62$. These numbers look alarming and mean nothing. The dust added since
-$z\approx0.8$ by the energy exchange is uniform and does not cluster; it raises the
-mean and lowers the relative contrast, while the absolute perturbations --- which are
-what lensing and dynamics see --- are unchanged. The $S_8$ values published by weak
-lensing surveys are derived assuming $\Lambda$CDM and cannot be compared directly with
-the dark clock's labels. The meaningful comparison is the one made above, at the level
-of observables.
+matter'', the reconstruction has $\Omega_m\simeq0.42$ today and a ``$\sigma_8$'' of
+$0.62$ ($0.43$ and $0.59$ for the cosine). These numbers look alarming and are
+statements about a convention. The dust added since $z\approx0.8$ by the energy
+exchange enters the mean density but is not clustered like the rest; it raises the
+mean and lowers the relative contrast. The $S_8$ values published by weak-lensing
+surveys are derived assuming $\Lambda$CDM and cannot be compared directly with these
+labels. The meaningful comparison is at the level of observables.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Why the dark clock does not explain a low $S_8$}]
@@ -117,9 +146,10 @@ with Planck~\cite{KiDS2025}.
 \begin{itemize}
 \item The dark clock has no sound speed and no modification of gravity; its dust
   clusters like CDM on all scales.
-\item The energy exchange changes the mean dust density, not the absolute
-  perturbations. Growth and lensing agree with $w_0w_a$ at the $1$--$2\%$ level.
-\item At the precision of current data the dark clock and a standard dynamical dark
-  energy are observationally equivalent in linear theory. The difference appears in
-  collapsed objects.
+\item The energy exchange changes the mean dust density directly, and the absolute
+  perturbations only indirectly. At fixed expansion history the growth rate differs
+  from that of an uncoupled dark energy by less than $1\%$, and the density
+  perturbation by less than $2\%$.
+\item Current redshift-space-distortion data do not distinguish the two. Weak
+  lensing has not been computed. A larger difference appears in collapsed objects.
 \end{itemize}

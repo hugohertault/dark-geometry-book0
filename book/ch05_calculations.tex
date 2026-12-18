@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch05_calculations.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \section{The calculations}\label{app:clusters}
 
@@ -40,16 +40,20 @@ the potential acts as a repulsion $+Vr$, as a cosmological constant would. With 
 \begin{equation}
   \ddot r = -\frac{m_{\rm old} + m_{\rm inj}}{2r^2} + V(t)\,r - \rho_r(t)\,r .
 \end{equation}
-For the comparison model, an uncoupled dark energy with equation of state $w$, the acceleration term is
-$-\frac12\rho_{\rm DE}(1 + 3w)\,r$ and $m_{\rm inj} = 0$. Both models use the same $H(z)$.
+For the comparison model, the uncoupled twin with a dark energy of equation of state $w$, the acceleration
+term is $-\frac12\rho_{\rm DE}(1 + 3w)\,r$ and $m_{\rm inj} = 0$. Both models use the same $H(z)$.
 
 \subsubsection{Initial conditions and collapse}
 
-The shell starts at $a_i = 10^{-2}$ with a small overdensity $\delta_i$, on the growing mode:
-$r_i = a_i(1 - \delta_i/3)$, $\dot r_i = H_ir_i(1 - \delta_i/3)$. It is followed until $r$ falls below $10^{-3}r_i$,
-which defines collapse. For each collapse redshift, $\delta_i$ is found by root-finding. The ratio of the
-required $\delta_i$ to its $\Lambda$CDM value acts as a change in the effective amplitude of fluctuations
-for clusters forming at that redshift.
+The shell starts at $a_i = 10^{-2}$ on the growing mode: it contains the background mass increased by
+$\delta_i$, with $r_i = a_i$ and $\dot r_i = H_ir_i(1 - \delta_i/3)$. It is followed until $r$ falls below
+$10^{-3}r_i$, which defines collapse. For each collapse redshift, $\delta_i$ is found by root-finding. In an
+Einstein--de Sitter universe the extrapolated linear threshold obtained this way is $1.7076$, $1.6886$ and
+$1.6866$ for $a_i = 10^{-2}$, $10^{-3}$ and $10^{-4}$, converging to the exact $1.6865$; the residual at
+$a_i = 10^{-2}$ is common to all models and cancels in ratios. At fixed threshold, changing the background
+amounts to rescaling the amplitude of fluctuations by the ratio of the required $\delta_i$ to its
+$\Lambda$CDM value. The mass of a halo is the total mass inside the shell at collapse,
+$m_{\rm old} + m_{\rm inj}$.
 
 % -----------------------------------------------------------------------------
 \subsection{Why the effect is small and has a definite sign}\label{app:cl-estimate}
@@ -64,7 +68,7 @@ While the region is still close to the Hubble flow it exchanges energy like the 
 turnaround, $1 + \delta_{\rm nl}\ge9\pi^2/16\approx5.6$ (Section~\ref{app:tophat}), so it exchanges less than $18\%$ of
 the average; once virialised, with $1 + \delta_{\rm nl}\sim200$, less than $1\%$.
 
-In the dark-clock reading of DESI, the potential first \emph{drains} the dust (until $z\approx0.8$) and then
+In the dark-clock reconstruction of the CPL fit, the potential first \emph{drains} the dust (until $z\approx0.8$) and then
 \emph{refills} it. A proto-cluster loses dust during the draining phase, when it is still large, and
 recovers little of it during the refilling phase, when it has collapsed. The net effect on a cluster is a
 \emph{loss} of mass relative to the same region in an uncoupled model. The asymmetry, not the size of the
@@ -77,26 +81,29 @@ exchange, sets the sign.
 
 \begin{table}[tbp]
 \centering\small
-\caption{Spherical collapse. $\delta_i$ is the initial overdensity at $a = 10^{-2}$ needed to collapse at $z_c$;
-$m_{\rm inj}/m_{\rm old}$ is the net mass exchanged by the region at turnaround and at collapse (negative: lost).}
+\caption{Spherical collapse for $\Lambda$CDM, CPL and the dark-clock reconstruction. $\delta_i$ is the initial
+overdensity at $a = 10^{-2}$ needed to collapse at $z_c$; $m_{\rm inj}/m_{\rm old}$ is the net mass exchanged by the
+region at turnaround and at collapse (negative: lost).}
 \label{tab:app-collapse}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{cccccc}
 \toprule
-$z_c$ & $\delta_i$ $\Lambda$CDM & $\delta_i$ $w_0w_a$ & $\delta_i$ clock & $m_{\rm inj}/m_{\rm old}$ (ta) & $m_{\rm inj}/m_{\rm old}$ (coll.)\\
+$z_c$ & $\delta_i$ $\Lambda$CDM & $\delta_i$ CPL & $\delta_i$ clock & $m_{\rm inj}/m_{\rm old}$ (ta) & $m_{\rm inj}/m_{\rm old}$ (coll.)\\
 \midrule
-1.0 & 0.022789 & 0.022574 & 0.022593 & $-0.38\%$ & $-0.52\%$\\
-0.5 & 0.017929 & 0.017756 & 0.017787 & $-0.78\%$ & $-0.93\%$\\
-0.3 & 0.016148 & 0.016002 & 0.016040 & $-1.03\%$ & $-1.07\%$\\
-0.0 & 0.013746 & 0.013626 & 0.013670 & $-1.43\%$ & $-0.80\%$\\
+1.0 & 0.036660 & 0.036311 & 0.036343 & $-0.38\%$ & $-0.52\%$\\
+0.5 & 0.028784 & 0.028504 & 0.028554 & $-0.78\%$ & $-0.93\%$\\
+0.3 & 0.025904 & 0.025670 & 0.025730 & $-1.03\%$ & $-1.07\%$\\
+0.0 & 0.022030 & 0.021836 & 0.021907 & $-1.43\%$ & $-0.80\%$\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Two effects combine. The clock needs a slightly larger initial overdensity than $w_0w_a$ to collapse at
+Two effects combine. The clock needs a slightly larger initial overdensity than CPL to collapse at
 the same time, and the collapsed object ends up with $0.5$ to $1.1\%$ less mass. For objects collapsing
 today the region regains part of its loss between turnaround and collapse, because it is still fairly
-large when the refilling begins.
+large when the refilling begins. For the cosine potential the exchanged mass is smaller: $-0.15$, $-0.42$,
+$-0.63$ and $-1.09\%$ at turnaround and $-0.27$, $-0.62$, $-0.79$ and $-0.61\%$ at collapse, for the same
+four redshifts.
 
 \subsubsection{Counts}
 
@@ -110,30 +117,33 @@ The Sheth--Tormen mass function,
   f(\nu) = A\sqrt{\frac{2a}{\pi}}\,\nu\,e^{-a\nu^2/2}\big[1 + (a\nu^2)^{-p}\big],
 \]
 with $\nu = 1.686/\sigma(M)$, $a = 0.707$, $p = 0.3$, $A = 0.3222$ and an Eisenstein--Hu spectrum, gives the
-cumulative counts above a mass threshold. Table~\ref{tab:app-counts} lists the ratio of the dark clock to
-$w_0w_a$, both at the same $H(z)$.
+cumulative abundance above a mass threshold. The absolute normalisation uses the shape of the $\Lambda$CDM
+spectrum and its growth, which cancel to first order in ratios between models.
+Table~\ref{tab:app-counts} lists the ratio of each dark-clock model to its twin, both at the same $H(z)$.
 
 \begin{table}[tbp]
 \centering\small
-\caption{Counts $N(>M)$ in the dark clock divided by those of $w_0w_a$ with the same expansion history
-($M$ in $M_\odot/h$).}
+\caption{Abundance $N(>M)$ in the dark clock divided by that of the uncoupled twin with the same expansion
+history ($M$ in $M_\odot/h$).}
 \label{tab:app-counts}
-\begin{tabular}{cccc}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{ccccccc}
 \toprule
-$z$ & $M>10^{14}$ & $M>3\times10^{14}$ & $M>10^{15}$\\
+ & \multicolumn{3}{c}{reconstruction / CPL} & \multicolumn{3}{c}{cosine / twin}\\
+$z$ & $>10^{14}$ & $>3\times10^{14}$ & $>10^{15}$ & $>10^{14}$ & $>3\times10^{14}$ & $>10^{15}$\\
 \midrule
-0.0 & 0.981 & 0.972 & 0.953\\
-0.3 & 0.975 & 0.963 & 0.939\\
-0.5 & 0.976 & 0.965 & 0.940\\
-1.0 & 0.982 & 0.972 & 0.951\\
+0.0 & 0.981 & 0.972 & 0.953 & 0.987 & 0.980 & 0.968\\
+0.3 & 0.975 & 0.963 & 0.938 & 0.983 & 0.975 & 0.959\\
+0.5 & 0.976 & 0.964 & 0.940 & 0.985 & 0.978 & 0.964\\
+1.0 & 0.982 & 0.972 & 0.951 & 0.991 & 0.987 & 0.977\\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 The deficit grows with mass, as expected from the exponential tail of the mass function: for rare
 objects, $d\ln N\approx a\nu^2\,d\ln\sigma$, and $a\nu^2$ is about $6$ at $3\times10^{14}M_\odot/h$ today. It peaks
 near $z\approx0.3$--$0.5$, after the reversal of the energy flow. The ``$3\%$'' of Chapter~\ref{ch:clusters} is
-the value for $M>3\times10^{14}M_\odot/h$; the full range is $2$ to $6\%$.
+the value for the reconstruction at $M>3\times10^{14}M_\odot/h$; the full range is $1$ to $6\%$.
 
 \subsubsection{The naive reading, for comparison}
 
@@ -152,9 +162,11 @@ illustration of why the labels must not be taken literally.
   same way for both models; the \emph{ratio} is expected to be more robust than either count.
 \item \textbf{Mass definition.} Masses are total collapsed masses. Observational masses ($M_{500c}$, $M_{200m}$)
   differ, and the ratio should be recomputed for each definition.
-\item \textbf{Multi-streaming.} Inside the cluster the clock is multivalued (Chapter~\ref{ch:haloes}). The
-  correction to uniform injection is of order $|\Phi|/c^2\sim10^{-5}$ (Chapter~\ref{ch:clusters}).
+\item \textbf{Multi-streaming.} Inside the cluster the clock is multivalued (Chapter~\ref{ch:haloes}), and
+  uniform injection after shell crossing is a hypothesis. If each stream carries its own clock, the
+  correction is of order $|\Phi|/c^2\sim10^{-5}$ (Chapter~\ref{ch:clusters}).
+\item \textbf{Observables.} The abundance is a theoretical mass function, without selection or scatter
+  between mass and observable.
 \item \textbf{Calibration.} An $N$-body simulation that includes uniform injection per proper volume is
-  needed to turn the semi-analytic $2$--$6\%$ into a calibrated prediction for Euclid and the Rubin
-  Observatory.
+  needed to turn the semi-analytic figures into a calibrated prediction.
 \end{itemize}

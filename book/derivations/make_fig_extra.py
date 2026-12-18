@@ -23,15 +23,15 @@ ax[2].text(2.9,-1.23,'$w_{\\rm DE}$ (apparent)',color='#333',fontsize=8); ax[2].
 ax[2].set_ylim(-1.25,0.05); ax[2].set_title('(c) equations of state',fontsize=9)
 for x in ax: x.axvline(0.63,color=G,lw=0.6,ls=':'); x.set_xlabel('$z$'); x.invert_xaxis()
 fig.tight_layout(); fig.savefig(os.path.join(FIGS,'fig9_cosine.pdf'))
-# saturation I=(1-q)/5 across history, LCDM
+# trace ratio of the Hubble diamond, (1-q)/5, across history, LCDM
 h=0.683; omc0=0.1197; Om=(omc0+ob)/h**2; Or=OMR/h**2; OL=1-Om-Or
 zz=np.logspace(-2,5,800); x=1+zz
 E2=Or*x**4+Om*x**3+OL; wt=(Or*x**4/3-OL)/E2; I=(1-3*wt)/10
 fig,ax=plt.subplots(figsize=(4.8,2.6))
-ax.semilogx(zz,I,color=B); ax.axhline(0.4,color=G,lw=0.8,ls='--'); ax.text(2e4,0.41,'de Sitter ceiling $I=2/5$',fontsize=8,color='#333')
-ax.axhline(0.1,color=G,lw=0.6,ls=':'); ax.text(3e2,0.11,'matter era $I=1/10$',fontsize=8,color='#333')
-ax.set_xlabel('redshift $z$'); ax.set_ylabel('$I=(1-3w_{\\rm tot})/10$'); ax.invert_xaxis(); ax.set_ylim(-0.01,0.45)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS,'fig10_saturation.pdf'))
+ax.semilogx(zz,I,color=B); ax.axhline(0.4,color=G,lw=0.8,ls='--'); ax.text(2e4,0.41,'de Sitter value $\\mathcal{I}=2/5$',fontsize=8,color='#333')
+ax.axhline(0.1,color=G,lw=0.6,ls=':'); ax.text(3e2,0.11,'matter era $\\mathcal{I}=1/10$',fontsize=8,color='#333')
+ax.set_xlabel('redshift $z$'); ax.set_ylabel('$\\mathcal{I}=(1-3w_{\\rm tot})/10$'); ax.invert_xaxis(); ax.set_ylim(-0.01,0.45)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS,'fig10_trace_ratio.pdf'))
 # density fractions vs a (primer)
 aa=np.logspace(-6,0.5,800); E2=Or*aa**-4+Om*aa**-3+OL
 fig,ax=plt.subplots(figsize=(4.8,2.6))

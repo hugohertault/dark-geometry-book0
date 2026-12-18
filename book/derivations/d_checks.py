@@ -6,7 +6,7 @@ for D in [3,4,5,6]:
 G,rho,p,t=sp.symbols('G rho p t',positive=True)
 I=sp.Rational(4,1)*sp.pi/15*G*(3/(8*sp.pi*G*rho))*(rho-3*p)
 print('Hubble diamond I =',sp.simplify(I))
-# I in terms of q, and second law <=> j >= q(1+2q)
+# I in terms of q, and monotonicity <=> j >= q(1+2q)
 a=sp.Function('a')(t); H=sp.diff(a,t)/a
 q=-sp.diff(a,t,2)*a/sp.diff(a,t)**2
 j=sp.diff(a,t,3)*a**2/sp.diff(a,t)**3

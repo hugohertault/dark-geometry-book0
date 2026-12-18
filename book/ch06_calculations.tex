@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch06_calculations.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \section{The calculations}\label{app:caustics}
 
@@ -11,7 +11,7 @@
 \noindent
 This section derives the results of this chapter: why the clock must become
 multivalued, when a spherical region collapses, where the outer caustic of a growing halo
-lies, and how the fraction of multi-stream dark matter is estimated.
+lies, and how the onset of shell crossing is estimated.
 
 % -----------------------------------------------------------------------------
 \subsection{The focusing theorem for the clock}\label{app:focusing}
@@ -27,9 +27,10 @@ For the clock, $u_\mu = -\partial_\mu\varphi$ is a gradient, so $\omega_{\mu\nu}
 The shear term is non-negative. Einstein's equations give
 $R_{\mu\nu}u^\mu u^\nu = T_{\mu\nu}u^\mu u^\nu + \frac12 T$, which equals $\frac12(\rho + 3p)$ for a
 fluid at rest relative to $u$; for dust, baryons and a positive potential,
-$\frac12(\varepsilon + \rho_b - 2V)$. In a halo the potential is negligible against the local
-density ($V\sim\rho_{\rm crit}$, $\varepsilon\gtrsim200\rho_{\rm crit}$), so the strong energy
-condition holds and
+$\frac12(\varepsilon + \rho_b - 2V)$. A positive potential can make this negative: an expanding
+region dominated by $V$ does not focus. In a region that has turned around the potential soon
+becomes negligible against the local density ($V\sim\rho_{\rm crit}$, while
+$\varepsilon\gtrsim200\rho_{\rm crit}$ in a halo), so $R_{\mu\nu}u^\mu u^\nu\ge0$ and
 \[
   \dot\theta\le-\tfrac13\theta^2 \quad\Longrightarrow\quad
   \frac{d}{d\tau}\Big(\frac1\theta\Big)\ge\frac13 .
@@ -38,7 +39,7 @@ If $\theta(\tau_0) = \theta_0<0$, integrating gives $1/\theta(\tau)\ge1/\theta_0
 The right-hand side reaches $0$ at $\tau = \tau_0 + 3/|\theta_0|$, so $1/\theta$ must reach $0$
 from below no later than that: $\theta\to-\infty$ in finite proper time. Since
 $\Box\varphi = -\theta$, the clock's d'Alembertian diverges, and neighbouring flow lines intersect.
-Any initially converging region of the clock develops a caustic.
+Any converging region of the clock in which the matter density exceeds $2V$ develops a caustic.
 
 % -----------------------------------------------------------------------------
 \subsection{Spherical collapse}\label{app:tophat}
@@ -89,36 +90,60 @@ Because the problem has no scale, the turnaround radius grows as a power of time
 \[
   r_{\rm ta}(t)\propto t^{8/9},
 \]
-and all profiles are self-similar in $r/r_{\rm ta}(t)$. After turnaround, a shell falls through
-the centre and rises again to a first apocentre, which is smaller than $r_{\rm ta}$ because the
-mass inside has grown in the meantime. The outermost apocentre at any time marks a caustic:
-the density formally diverges there because shells pile up with zero radial velocity. Bertschinger
-found it at $0.364\,r_{\rm ta}$.
+and all profiles are self-similar in $r/r_{\rm ta}(t)$~\cite{FillmoreGoldreich1984,Bertschinger1985}.
+After turnaround, a shell falls through the centre and rises again to a first apocentre, which is
+smaller than $r_{\rm ta}$ because the mass inside has grown in the meantime.
 
-\subsubsection{Numerical check}
+\subsubsection{The self-similar trajectory}
 
-The calculation of Chapter~\ref{ch:haloes} follows $3000$ shells on radial orbits, with the enclosed
-mass recomputed at every step and a small softening at the centre. Shells start on the
-Hubble flow with the perturbation $\delta M/M\propto M^{-1}$. The outer caustic is located as the
-radius of the first apocentre of each shell, divided by its turnaround radius. The median over
-the $656$ shells that have completed one orbit by the end of the run is $0.359$, within $1.5\%$ of
-the self-similar value. The interior density profile has slope between $-2.2$ and $-2.3$ over
-$0.03$--$0.2\,r_{\rm ta}$, close to the self-similar $-9/4$.
+Let $\lambda = r/r_{\rm ta}(t)$ be the radius of a shell in units of the current turnaround radius and
+$\xi = \ln(t/t_{\rm ta})$ the time since that shell turned around. Every shell follows the same
+trajectory $\lambda(\xi)$, which obeys
+\begin{equation}
+  \begin{gathered}
+  \lambda'' + \tfrac79\lambda' - \tfrac{8}{81}\lambda = -\tfrac29\,\frac{M(\lambda)}{\lambda^2},\\
+  \lambda(0) = 1,\qquad\lambda'(0) = -\tfrac89,\qquad M(1) = \Big(\frac{3\pi}{4}\Big)^2,
+  \end{gathered}
+\end{equation}
+where $M(\lambda)/\lambda^3$ is the mean interior density in units of the background. The mass profile
+is itself determined by the trajectory, and the two are iterated to a fixed point. At a fixed time,
+shells that turned around earlier sit at larger $\xi$, so $\lambda(\xi)$ is also the position of a shell
+as a function of its Lagrangian label. The caustics are the local maxima of $|\lambda(\xi)|$: folds of
+the Lagrangian map, where shells pile up and the density formally diverges.
 
-\subsubsection{Splashback}
+The outermost fold is at $0.363\,r_{\rm ta}$ ($0.357$, $0.362$ and $0.363$ for integrations over
+$\xi\le4$, $5$ and $6$; changing the central softening or the tolerance moves it by less than
+$10^{-3}$), in agreement with Bertschinger's $0.364$. The next folds are at $0.235$, $0.178$ and
+$0.145\,r_{\rm ta}$, and the density slope between $0.01$ and $0.1\,r_{\rm ta}$ is $-2.3$, close to the
+asymptotic $-9/4$.
 
-The mean density inside the caustic is $73\bar\rho$. Since the self-similar profile is close to
+\subsubsection{An independent integration}
+
+An integration of $3000$ discrete shells on radial orbits, with the enclosed mass recomputed at
+every step and a small softening at the centre, gives a median first apocentre of $0.359$ in units
+of the turnaround radius at the time of the apocentre, over the $656$ shells that have completed
+one orbit. This is consistent with the self-similar value, but the first apocentre of a shell and
+the outer caustic at a fixed time are distinct objects, and the snapshots of that integration do
+not locate the outer fold in a converged way. The caustic is therefore taken from the self-similar
+solution.
+
+\subsubsection{Comparison with the splashback radius}
+
+The mean density inside the caustic is $78\bar\rho$. Since the self-similar profile is close to
 $\rho\propto r^{-9/4}$, the mean enclosed density scales as $r^{-9/4}$, and the radius enclosing
 $200\bar\rho$ is
 \[
-  \frac{R_{200m}}{r_{\rm caustic}} = \Big(\frac{73}{200}\Big)^{4/9}\approx0.64,
+  \frac{R_{200m}}{r_{\rm caustic}} \approx \Big(\frac{78}{200}\Big)^{4/9}\approx0.66,
 \]
-in agreement with the measured $0.65$. Hence $r_{\rm caustic}\approx1.5R_{200m}$, the splashback
-radius measured in simulations and in the outskirts of real clusters~\cite{More2015}. For the clock,
-this is the boundary of the region where a single time can be defined.
+in agreement with the value $0.67$ read from the profile. Hence $r_{\rm caustic}\approx1.5R_{200m}$,
+at the upper end of the range $0.8$--$1.5\,R_{200m}$ of the splashback radius measured in
+simulations~\cite{More2015}, which depends on the accretion rate. For the clock in this idealised
+halo, it is the boundary of the region where a single time can be defined. In real haloes, with
+anisotropic accretion and non-radial orbits, the position of the outer caustic requires
+simulations.
 
 % -----------------------------------------------------------------------------
-\subsection{The multi-stream fraction}\label{app:zeldovich}
+\subsection{The first-crossing probability}\label{app:zeldovich}
 
 \subsubsection{The Zel'dovich approximation}
 
@@ -146,9 +171,12 @@ For a Gaussian random field, the joint distribution of the ordered eigenvalues i
 with $I_1 = \lambda_1 + \lambda_2 + \lambda_3$, $I_2 = \lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_1\lambda_3$,
 and $\sigma$ the r.m.s.\ linear density contrast at the smoothing scale. A classic result is
 $P(\lambda_1>0) = 0.92$: $92\%$ of the matter eventually collapses along at least one axis. The
-fraction of matter that is multi-stream at redshift $z$ is then $P(\lambda_1>1/D(z))$, with
-$\sigma$ computed from the linear power spectrum up to the cutoff $k_{\max}$. Sampling $2\times10^6$
-elements reproduces $P(\lambda_1>0) = 0.920$ and gives Table~\ref{tab:multistream}.
+probability that an element has undergone a first crossing by redshift $z$ is then
+$P(\lambda_1>1/D(z))$, with $\sigma$ computed from the linear power spectrum up to the cutoff
+$k_{\max}$. Sampling $2\times10^6$ elements reproduces $P(\lambda_1>0) = 0.920$ and gives
+Table~\ref{tab:multistream}. This is an estimate of when shell crossing starts for a field smoothed
+at $k_{\max}$. It is not the mass fraction in several streams, which the Zel'dovich approximation
+does not follow once streams have crossed.
 
 \subsubsection{Why the cutoff matters so much}
 
@@ -156,9 +184,10 @@ Without a cutoff, $\sigma$ grows logarithmically as $k_{\max}\to\infty$ (the CDM
 falls as $k^{-3}\ln^2k$ at large $k$). The smallest structures therefore collapse first, and the
 redshift of first crossing depends on how far the spectrum extends. Thermal relics have a
 free-streaming cutoff; the clock, which has no velocity dispersion, has none except the scale of
-the end of inflation. This is why the minimal clock is multivalued for half of the dark matter
-already at $z\gtrsim25$ for $k_{\max} = 10^9$\,Mpc$^{-1}$, and why a higher-derivative term,
-which provides a Jeans scale (Chapter~\ref{ch:cutoff}), is the natural regulator.
+the end of inflation. This is why the first-crossing probability of the minimal clock reaches
+one half already at $z\approx24$ for $k_{\max} = 10^9$\,Mpc$^{-1}$, against $z = 4.5$ for
+$k_{\max} = 10^2$\,Mpc$^{-1}$, and why a higher-derivative term, which provides a Jeans scale
+(Chapter~\ref{ch:cutoff}), is the natural regulator.
 
 % -----------------------------------------------------------------------------
 \subsection{The higher-derivative term in a homogeneous region}\label{app:gamma-collapse}

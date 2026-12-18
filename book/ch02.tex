@@ -1,6 +1,6 @@
 % Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock (One Field, Two Regimes)
 % File: ch02.tex
-% (c) Hugo Hertault 2026, CC BY 4.0
+% (c) Hugo Hertault 2026, MIT License
 
 \chapter{The Dark Clock}\label{ch:clock}
 
@@ -292,7 +292,10 @@ The exchange equation integrates exactly:
 \paragraph{1. $\Lambda$CDM is contained exactly.} If $V = V_0$ is constant,
 \eqref{eq:exact} gives $\varepsilon = \mathcal{C}a^{-3}$: a cold dark matter whose
 abundance is set by the integration constant $\mathcal{C}$, plus a cosmological
-constant $V_0$. The dark clock is never worse than $\Lambda$CDM.
+constant $V_0$. The dark clock is never worse than $\Lambda$CDM. Note the status
+of the two numbers: $\mathcal{C}$ is an integration constant, while $V_0$ is a
+parameter of the mimetic action. The cosmological constant is an integration
+constant only in the unimodular formulation of Section~\ref{sec:unimodular}.
 
 \paragraph{2. One field, two regimes, exchanging energy.} When $V$ grows, the
 dust gives energy to the potential; when $V$ decreases, the dust receives it. The
@@ -313,9 +316,10 @@ infers from $\dot\rho_\varphi = -3H\varepsilon$ the equation of state
 Whenever the dust has given energy to the potential ($\varepsilon < \rho_c$), the
 inferred dark energy looks phantom ($w_{\rm DE} < -1$); when the flow reverses
 ($\varepsilon > \rho_c$), it looks like quintessence. An apparent crossing of
-$w = -1$ is therefore simply a reversal of the energy flow inside a single,
-healthy field. This is the physical reading of the DESI signal that the dark clock
-offers (Chapter~3).
+$w = -1$ is therefore simply a reversal of the energy flow inside a single field
+that has no phantom component. This is the physical reading of the DESI signal
+that the dark clock offers (Chapter~3). The bounds on $w_\varphi$ are conditions on
+the background; they are not a stability analysis of the theory.
 
 \paragraph{4. Any expansion history can be realised.} For any history
 $(\rho_c, \rho_{\rm DE}, w)$, the choice
@@ -365,7 +369,7 @@ Three facts follow.
 \noindent
 Around a cosmological background the clock thus carries exactly one scalar degree
 of freedom, and it is that of a pressureless dust. It has no wave-like
-excitations, no quanta to produce or detect, and no direct coupling to matter.
+excitations and no direct coupling to matter.
 
 % -----------------------------------------------------------------------------
 \section{What the dark clock is, and where it stops}\label{sec:clock-identity}
@@ -374,13 +378,14 @@ We can now say precisely what kind of object the dark clock is.
 
 \begin{enumerate}
 \item \textbf{A clock, not a particle.} The constraint fixes $\varphi$ to be the
-  proper time along a geodesic congruence. There are no quanta, no collider signal
-  and no direct-detection signal.
+  proper time along a geodesic congruence. It has no wave-like excitations and
+  no direct coupling to ordinary matter.
 \item \textbf{Its dark matter is the released trace.} The dust density $\varepsilon$
   is the part of the trace of Einstein's equations that the conformal mode no longer
-  enforces. It follows geodesics, has no pressure and no collisions, and therefore
-  passes every large-scale test that cold dark matter passes: the CMB, the matter
-  power spectrum, lensing, the Bullet Cluster.
+  enforces. It follows geodesics and has no pressure. While the flow is
+  single-valued and $V$ is constant, it obeys the same equations as cold dark
+  matter, and so shares its successes on large scales: the CMB and the linear
+  matter power spectrum.
 \item \textbf{Its dark energy is a vacuum that depends on proper time.} $V(\varphi)
   = V(t)$ is homogeneous by construction.
 \item \textbf{Global and local release are two faces of one mechanism.} Releasing
@@ -392,9 +397,10 @@ We can now say precisely what kind of object the dark clock is.
 \item \textbf{Its domain of validity.} ``$\varphi$ is cosmic time'' holds wherever
   the geodesic flow $u^\mu$ is single-valued. When dust streams cross --- in the
   collapse of every halo --- the flow develops caustics and the clock becomes
-  multivalued~\cite{CapelaRamazanov2015}. Chapter~6 shows that this happens at the
-  splashback radius. The dark clock is therefore an \emph{effective description of
-  cold dark matter outside haloes}. Inside them it is, at best, ordinary
+  multivalued~\cite{CapelaRamazanov2015}. Chapter~6 shows that in a spherical
+  halo the outermost caustic lies at about a third of the turnaround radius. The
+  dark clock is therefore an \emph{effective description of cold dark matter
+  outside haloes}. Inside them it is, at best, ordinary
   multi-stream CDM, and a more complete description is needed.
 \end{enumerate}
 
@@ -407,28 +413,30 @@ dark matter and dark energy; it does not \emph{explain} the dark-energy scale.
 % -----------------------------------------------------------------------------
 \section{What is known and what is new}\label{sec:clock-new}
 
-\paragraph{Known.} The Lagrangian $\lambda(X-1) + V(\varphi)$, with
+\paragraph{Known.} The Lagrangian $\lambda(1-X) - V(\varphi)$, with
 $X = -g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi$, was proposed as ``dust of dark
 energy''~\cite{LSV2010,CMNO2010} before it was recognised as the isolated conformal
 mode of the metric~\cite{CM2013,Golovnev2014,Barvinsky2014} and endowed with a
 potential~\cite{CMV2014}; see the reviews~\cite{SVM2017,Malaeb2026}. Dark matter as
 an integration function goes back to projectable Ho\v{r}ava--Lifshitz
 gravity~\cite{Mukohyama2009}. A unified dark fluid with vanishing sound speed that
-reproduces the DESI expansion without a phantom was proposed
-in~\cite{KouLewis2025,SilentDark2026}, and a reversal of the energy flow between the
-dark components has been reconstructed from DESI DR2~\cite{LiZhang2025}.
+reproduces the expansion preferred by DESI without a phantom, and its confrontation
+with the data, are due to Kou and Lewis~\cite{KouLewis2025}; see
+also~\cite{SilentDark2026}. A reversal of the energy flow between the dark
+components has been reconstructed from DESI DR2~\cite{LiZhang2025}.
 
 \paragraph{New in this book.} The formulation of the dark clock as the conformal mode
 released from the trace equation, with the global (unimodular) and local (mimetic)
 cases as two instances of one statement; the explicit mimetic fit to DESI DR2,
-Pantheon+ and Planck and the comparison of potential families (Chapter~3); the
-$\approx 3\%$ deficit of massive clusters relative to an uncoupled dark energy with
-the same expansion history (Chapter~5); the location of the clock's caustics at the
-splashback radius, the exact transfer function of its regularised form and the bound
-that follows (Chapters~6--8); the negative results on the value of $\Lambda$ and on
-the Hubble tension (Chapter~9); and, as a conjecture$^\dag$, an entanglement trace law
-that fixes the potential in terms of the total equation of state, with a second law
-tested against DESI (Chapter~10).
+Pantheon+ and Planck distance priors and the comparison of potential families
+(Chapter~3); the $\approx 3\%$ deficit of massive clusters relative to an uncoupled
+dark energy with the same expansion history (Chapter~5); the location of the
+clock's caustics in the self-similar halo, the exact transfer function of its
+regularised form and the range of its parameter that small-scale structure allows
+(Chapters~6--8); the negative results on the value of $\Lambda$ and on the Hubble
+tension (Chapter~9); a trace identity for comoving causal diamonds, which gives a
+variable for the potential in terms of the total equation of state, and, as a
+conjecture$^\dag$, its monotonicity, tested against DESI (Chapter~10).
 
 % -----------------------------------------------------------------------------
 \begin{tcolorbox}[colback=yellow!4,colframe=orange!60!black,boxrule=0.6pt,
@@ -442,8 +450,8 @@ coincidences, and explain why none of them is a prediction.
 \item $\cos^2\!\big(\arcsin 1/\sqrt{d}\,\big) = (d-1)/d = 2/3$ is close to the
   dark-energy fraction$^\ast$. But Planck measures $\Omega_\Lambda = 0.685\pm0.007$,
   and DESI DR2 combined with the CMB gives $\Omega_m \simeq 0.303\pm0.004$, i.e.\
-  $\Omega_\Lambda \simeq 0.697$: the value $2/3$ is excluded by many standard
-  deviations. Moreover $\Omega_\Lambda$ changes with time, so a fixed number could
+  $\Omega_\Lambda \simeq 0.697$: the value $2/3$ is then about eight standard
+  deviations away. Moreover $\Omega_\Lambda$ changes with time, so a fixed number could
   match it only at one epoch.
 \item $\sqrt{2}/(6\pi) \simeq 0.0750$ can be related to the dimensionless Newton
   coupling at the ultraviolet fixed point of asymptotically safe gravity$^\ast$. But
