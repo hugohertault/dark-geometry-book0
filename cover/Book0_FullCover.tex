@@ -1,11 +1,11 @@
 \documentclass[12pt]{article}
 % ============================================================
 %  FULL COVER — Behind the Horizon. Dark Geometry, Book Zero: The Dark Clock
-%  178 pages, KDP colour interior (0.002347 in/page) => spine 0.4178"
-%  Total width = 0.125 + 6 + 0.4178 + 6 + 0.125 = 12.6678"
+%  174 pages, KDP colour interior (0.002347 in/page) => spine 0.4084"
+%  Total width = 0.125 + 6 + 0.4084 + 6 + 0.125 = 12.6584"
 %  Total height = 9 + 2*0.125 = 9.25"
 % ============================================================
-\usepackage[paperwidth=12.6678in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage[paperwidth=12.6584in, paperheight=9.25in, margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{calc}
 \usepackage{amsmath, amssymb}
@@ -28,12 +28,12 @@
 
 \begin{document}
 \noindent%
-\begin{tikzpicture}[x=1cm, y=1cm]
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1cm,y=1cm]
 
 % ---- Dimensions (inches -> cm) ----
-\pgfmathsetmacro{\PW}{12.6678*2.54}
+\pgfmathsetmacro{\PW}{12.6584*2.54}
 \pgfmathsetmacro{\PH}{9.25*2.54}
-\pgfmathsetmacro{\spW}{0.4178*2.54}
+\pgfmathsetmacro{\spW}{0.4084*2.54}
 \pgfmathsetmacro{\pgW}{6*2.54}
 \pgfmathsetmacro{\bl}{0.125*2.54}
 
@@ -82,8 +82,7 @@
 % Derivation chain
 \node[text=midblue, font=\fontsize{11}{14}\selectfont]
   at (\FCX, {0.484*\PH})
-  {$\varphi = t \;\longrightarrow\; \text{a dust} \;+\; \text{a vacuum}
-    \;\longrightarrow\; \text{one field for the dark sector}$};
+  {$\rho_\varphi = \varepsilon + V \qquad p_\varphi = -V$};
 
 % Thin rule
 \draw[ruleblue, line width=0.4pt]
@@ -93,8 +92,8 @@
 \node[text=silver, font=\fontsize{9.5}{12}\selectfont\itshape,
       text width=11cm, align=center]
   at (\FCX, {0.390*\PH})
-  {The conformal mode of spacetime, released from Einstein's equations,\\[2pt]
-   becomes a cosmic clock that weighs as dark matter and dark energy};
+  {Can one constrained field act as a cosmic clock\\[2pt]
+   and account for both dark matter and dark energy?};
 
 % Thin rule
 \draw[ruleblue, line width=0.4pt]
@@ -104,8 +103,8 @@
 \node[text=dimgold, font=\fontsize{8.5}{11}\selectfont\itshape,
       text width=10.5cm, align=center]
   at (\FCX, {0.285*\PH})
-  {$\Lambda$CDM contained exactly $\cdot$ DESI without a phantom $\cdot$ clusters $-3\%$\\[2pt]
-   every claim derived, tested, or marked for what it is};
+  {$\Lambda$CDM expansion for constant potential $\cdot$ an apparent phantom crossing\\[2pt]
+   a cluster deficit of about $3\%$ in a spherical-collapse estimate};
 
 % ---- Author ----
 \draw[gold, line width=0.5pt]
@@ -167,33 +166,32 @@
 \node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
       text width=11.8cm, align=justify]
   at (\BCX, {0.745*\PH}) {%
-Ninety-five per cent of the universe is dark. We call one part dark matter,
-because it clusters, and the other dark energy, because it pushes. What if
-they were not two substances at all, but one piece of spacetime geometry
-that general relativity had always contained and never used?
+About ninety-five per cent of the cosmic energy budget is dark. We
+call the part that clusters dark matter. We call the part associated
+with the acceleration of the universe dark energy. Could one field
+account for both?
   };
 
 \node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
       text width=11.8cm, align=justify]
   at (\BCX, {0.612*\PH}) {%
-That piece is the conformal mode of the metric, the overall scale of space
-and time. Released from the trace of Einstein's equations, it becomes a
-field that ticks at exactly one second per second: \textbf{the dark clock}.
-Its constraint makes it a pressureless dust; its potential makes it a
-dark energy; and the energy they exchange can reproduce the evolving dark
-energy that the DESI data prefer, with no phantom component.
+In a mimetic extension of general relativity a scalar field tied to the
+conformal factor of the metric measures proper time along a freely
+falling flow. This is \textbf{the dark clock}. Its constraint gives
+pressureless dust. Its potential adds a vacuum term. Their energy
+exchange can mimic the evolving dark energy suggested by some
+combinations of DESI, supernova and microwave background data.
   };
 
 \node[text=deepblue, font=\fontsize{8.8}{13.0}\selectfont,
       text width=11.8cm, align=justify]
   at (\BCX, {0.462*\PH}) {%
-This book builds the dark clock from first principles, confronts it with the
-expansion of the universe, the growth of structure and the abundance of
-galaxy clusters, follows it into galactic haloes, and states plainly what it
-cannot do: it does not explain the value of the cosmological constant, and it
-does not resolve the Hubble tension. Three primers make it accessible;
-every derivation is given in full, and every number can be reproduced with
-open code. Conjectures and numerical coincidences are marked as such.
+This book follows the clock from the expansion of the universe to
+the growth of structure, galaxy clusters and the crossing of streams
+inside haloes. The clock leaves the value of the cosmological constant
+unexplained and the Hubble tension unresolved. Three primers introduce
+the physics. The calculations, numerical checks and conjectures show
+how far the idea goes and where the evidence ends.
   };
 
 % Key results line
@@ -205,7 +203,7 @@ open code. Conjectures and numerical coincidences are marked as such.
   at (\BCX, {0.318*\PH}) {%
 $\rho = \varepsilon + V,\ \ p = -V\ \ \cdot\ \
 \nabla_\mu(\varepsilon u^\mu) = -V'(\varphi)\ \ \cdot\ \
-\gamma \sim 10^{-10}$
+\varepsilon = -2\lambda$
   };
 
 \draw[ruleblue, line width=0.4pt]
@@ -215,7 +213,7 @@ $\rho = \varepsilon + V,\ \ p = -V\ \ \cdot\ \
       text width=12cm, align=center]
   at (\BCX, {0.228*\PH}) {%
 ``A theory is worth something only if it can be broken.\\
-The dark clock can be broken in several places, and this book names them.''
+The Opening Essay names the tests and the limits.''
   };
 
 % Separator (left half only — right half reserved for barcode)

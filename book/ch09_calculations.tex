@@ -23,15 +23,15 @@ $H_\Lambda = \sqrt{\rho_\Lambda/3}$ and $x = \frac32H_\Lambda t$,
   \Omega_\Lambda = \tanh^2x
 \]
 (checked).
-The integration constant $\mathcal{C}$ appears only in the normalisation of $a$. In a flat universe that
-normalisation is a convention, so $\mathcal{C}$ has no observable consequence: two universes with different
-$\mathcal{C}$ and the same $\rho_\Lambda$ are the same universe. Every dimensionless observable is a function of
-$x$ alone. The present epoch is $x_0 = {\rm artanh}\sqrt{\Omega_{\Lambda,0}} = 1.19$, and the coincidence problem is
-the question of why we live at $x\approx1$, not why two constants are related.
+On $\mathbb R^3$, with no reference scale or epoch, varying the positive
+total dust amplitude changes only the normalisation of $a$. The present
+epoch for $\Omega_{\Lambda,0}=0.69$ is
+$x_0={\rm artanh}\sqrt{\Omega_{\Lambda,0}}\simeq1.19$.
 
-\begin{proposition}[The total dust amplitude is not physical]
-In a flat dust-plus-$\Lambda$ universe, a time-independent relation $F(\rho_\Lambda,\mathcal{C}) = 0$ either places no
-constraint on observables or involves a third physical scale.
+\begin{proposition}[Scale-factor normalisation]
+For positive dust and vacuum density on flat $\mathbb R^3$, no invariant
+relation between $\rho_\Lambda$ and $\mathcal C$ alone selects a positive
+$\mathcal C$.
 \end{proposition}
 
 \begin{proof}
@@ -52,14 +52,17 @@ the baryons is physical; none of the conditions of Table~\ref{tab:global} addres
 With curvature, the density parameters scale as $\Omega_\Lambda\propto H^{-2}$, $\Omega_m\propto a^{-3}H^{-2}$ and
 $\Omega_k\propto a^{-2}H^{-2}$. The combination
 \[
-  \mu = \frac{\Omega_\Lambda\,\Omega_m^2}{|\Omega_k|^3} = \frac{\rho_\Lambda\,\rho_{m,0}^2}{27\,|k|^3}
-  \qquad\text{(checked)}
+  \mu = \frac{\Omega_\Lambda\,\Omega_m^2}{|\Omega_k|^3}
+  = \frac{\rho_\Lambda\,\mathcal C^2}{27\,|k|^3},
+  \qquad \mathcal C=\rho_m a^3 .
 \]
-is therefore constant in time; it is the only dimensionless invariant of the model, and it equals
-$4/27$ of the constant of motion $\alpha = 27\,\Omega_\Lambda\Omega_m^2/(4\Omega_k^3)$ of Lake~\cite{Lake2005} in
-absolute value. For the Einstein static universe, $\rho_\Lambda = \rho_m/2$ and $k/a^2 = \rho_m/2$, which gives
-$\mu = 4/27$. The observed values ($\Omega_\Lambda = 0.69$, $\Omega_m = 0.31$, $|\Omega_k| = 0.0023$) give
-$\mu_{\rm obs}\approx5\times10^6$, with $\mu>7\times10^5$ at $2\sigma$ and $\mu = \infty$ allowed. A condition
+This is time independent and equals $4/27$ times the absolute value
+of Lake's constant $\alpha$~\cite{Lake2005}. At $H=0$ use the density
+expression. For the Einstein static universe $\rho_\Lambda=\rho_m/2$
+and $k/a^2=\rho_m/2$, giving $\mu=4/27$. Taking the rounded values
+$\Omega_\Lambda=0.69$, $\Omega_m=0.31$, $|\Omega_k|=0.0023$ gives
+$\mu\simeq5.4\times10^6$. This estimate is very sensitive to small
+curvature, diverging in the flat limit. A condition
 $\mu = \mu_*$ fixes the curvature once the closure relation $\Omega_m + \Omega_\Lambda + \Omega_k = 1$ and the
 sign of $k$ are imposed. At the observed ratio $\Omega_m/\Omega_\Lambda = 0.31/0.69$ it requires
 $\Omega_k = -3.3$ for $\mu_* = 4/27$, and $+0.29$ (open) or $-0.68$ (closed) for $\mu_* = 1$: two to three
@@ -67,9 +70,14 @@ orders of magnitude above the measured value. Refitting $h$ and $\omega_c$ with 
 the condition (open case) gives $\Delta\chi^2 = +9.6\times10^3$ for $\mu_* = 1$, $+1.1\times10^3$ for
 $\mu_* = 10^3$ and $-4.4$ for $\mu_* = 10^6$ ($\Omega_k = 0.0040$), relative to the flat fit.
 
-The lesson is that $\mu$ is large for the same reason the universe is flat. If inflation lasted $N$ e-folds
-more than the minimum, $|\Omega_k|$ is suppressed by $e^{-2N}$ and $\mu$ enhanced by $e^{6N}$. A relation between
-the dark clock's integration constants cannot replace inflation, and inflation makes it untestable.
+For an entire closed three-sphere with $k=+1$, restore $G$ and write
+$M=2\pi^2 a^3\rho_m$ for the dust rest mass. Then
+$GM\sqrt{\Lambda}=3\pi\sqrt{3\mu}/4$. Setting this to unity gives
+$\mu=16/(27\pi^2)\simeq0.0600$, below the closed-branch infimum
+$0.69(0.31)^2\simeq0.0663$ at the stated ratio.
+At fixed subsequent expansion history an extra $N$ e-folds of
+quasi-de Sitter inflation suppress $|\Omega_k|$ by about $e^{-2N}$
+and enhance $\mu$ by about $e^{6N}$ near flatness.
 
 % -----------------------------------------------------------------------------
 \subsection{The anthropic calculation}\label{app:lim-anthropic}
@@ -81,10 +89,11 @@ value $\rho_\Lambda$ is
 \[
   dP\propto P_{\rm prior}(\rho_\Lambda)\;n_{\rm obs}(\rho_\Lambda)\;d\rho_\Lambda ,
 \]
-where $n_{\rm obs}$ is the number of observers per unit comoving volume. It is taken proportional to the
-fraction of matter that ends up in haloes massive enough to host galaxies, integrated over cosmic time with
-a uniform weight: here the clock $\varphi = t$ provides a natural, physical time in which to count. In the
-Press--Schechter approximation the collapsed fraction is
+where $n_{\rm obs}$ is the observer weight per comoving volume.
+Use the increment $dF$ of the collapsed fraction as a proxy for new
+hosts, with a finite observation window for each cohort as specified
+below. Integrating the fraction itself over all future time would diverge
+when it tends to a positive constant. In the Press--Schechter approximation
 \[
   F(>M,t) = {\rm erfc}\Big(\frac{\delta_c}{\sqrt2\,\sigma(M)\,D(t;\rho_\Lambda)}\Big),
 \]
@@ -93,13 +102,13 @@ $\sigma(M)$ is fixed at early times by the observed primordial spectrum, so that
 
 \subsubsection{Priors}
 
-The prior is the main freedom. In the unimodular reading $\rho_\Lambda$ is conjugate to the four-volume, and
-quantum cosmology suggests measures of the form $e^{\pm S_E}$ with $S_E = 3\pi/(G\Lambda)\approx3.3\times10^{122}$ for
-the observed value. The Hartle--Hawking sign is not normalisable at $\Lambda\to0^+$ without a regulator and
-concentrates the probability there, so it predicts a value far below the observed one; the tunnelling sign
-favours large $\Lambda$, where galaxies do not form. A flat prior over the narrow
-anthropic window, the assumption of Weinberg, is the only one that does not require tuning, because any
-smooth prior is flat over a window $10^{120}$ times smaller than its natural scale.
+For the Euclidean de Sitter four-sphere the conventional action is
+$S_E=-3\pi/(G\Lambda)$. The weights $e^{\pm|S_E|}$ respond steeply to
+the vacuum density. The increasing exponential in $|S_E|$ requires
+a regulator near $\Lambda=0^+$, while the opposite sign favours larger
+$\Lambda$. The table assumes a prior approximately constant across the
+range relevant to galaxy formation. Neither the clock nor smoothness
+alone selects this prior.
 
 \subsubsection{Results}
 
@@ -118,75 +127,81 @@ $10^{12}$ & 3, 10 & 0.080 & 13 & 0.07\\
 \bottomrule
 \end{tabular}}
 \end{center}
-The distribution of $\rho_\Lambda$ is centred at $10$ to $30$ times the observed value, and
-$P(\rho_\Lambda<\rho_{\rm obs})$ lies between $4$ and $8\%$, depending mainly on the minimum galaxy mass. The value of
-$\Lambda$ is predicted to within an order of magnitude, which is a remarkable reduction of a $10^{122}$
-problem. The distribution of the observed $\Omega_\Lambda$ at the time of observation is less favourable: a
-typical observer sees $\Omega_\Lambda\gtrsim0.95$, and our $0.69$ lies at the $3$ to $7\%$ quantile. These
+The two medians are $13$ and $31$ times the observed density.
+The probabilities below the observed density are $8\%$ and $3.6\%$,
+respectively. For the vacuum fraction at observation, $0.69$ lies
+at the $3$ to $7\%$ quantile. These
 quantiles are quoted as such, without conversion into standard deviations. They are conditional on
 $\Lambda>0$: if a fraction $q$ of observers lives with $\Lambda<0$ and the positive branch is unchanged, the
 probability of a value below the observed one becomes $q + (1-q)P_+$, larger than $P_+$; $q$ was not
 computed. The coincidence is reduced, not explained.
 
 % -----------------------------------------------------------------------------
-\subsection{The limit on $H_0$ from late physics}\label{app:lim-late}
+\subsection{Late histories and \texorpdfstring{$H_0$}{H0}}\label{app:lim-late}
 
-Three measurements combine. The CMB fixes the sound horizon $r_d$ from early physics. BAO measure
+Three measurements combine. A standard early model calibrates $r_d$ with CMB data. BAO measure
 $D_M(z)/r_d$ and $D_H(z)/r_d$, hence $H(z)r_d$ and therefore, with $r_d$ known, $H(z)$ at $z\approx0.3$--$2.3$.
 Supernovae, with their magnitude marginalised, measure the shape of $D_L(z)$ down to $z\approx0.01$. A
 late-time modification can change $H(z)$ only in ways that keep the BAO and supernova distances, which
 leaves little room to raise $H_0 = H(z=0)$: this is the ``inverse distance ladder''. Fitting a free dark-energy
-density at four nodes gives $H_0 = 67.8$\,km/s/Mpc without the SH0ES measurement and $69.2$ with it. Any
-dark-clock potential, which by the reconstruction theorem can realise any of these histories, is subject to
-the same limit.
+density at four nodes gives $H_0 = 67.8$\,km/s/Mpc without SH0ES and
+$69.2$ with it. These fits illustrate the restriction for this family.
+They give no universal upper bound for a free potential.
 
 % -----------------------------------------------------------------------------
-\subsection{Why an early bump cannot help}\label{app:lim-bump}
+\subsection{What an early bump leaves behind}\label{app:lim-bump}
 
-Raising $H_0$ from the CMB requires a smaller sound horizon, which requires extra energy before
-recombination that disappears quickly afterwards, faster than radiation. For the clock, the exchange
-equation gives
+At fixed sound speed and drag epoch a larger early $H$ reduces the
+sound horizon. The exchange equation for the clock gives
 \[
   \frac{d}{d\ln a}(\varepsilon + V) = -3\varepsilon
   \quad\Longrightarrow\quad
   \frac{d}{d\ln a}\big[a^3(\varepsilon + V)\big] = 3a^3V .
 \]
-For $V\ge0$ the comoving energy of the dark sector, $a^3\rho_\varphi$, never decreases. A bump in $V$ does raise
-$H$ briefly and shorten the sound horizon, but the energy it adds does not go away: it is returned to the
-dust and survives as extra dark matter, diluting as $a^{-3}$, more slowly than radiation. That extra dark
-matter shifts matter--radiation equality and the late expansion, which the CMB and BAO reject. The fits,
-with distance priors and SH0ES included, give $H_0\le68.4$\,km/s/Mpc.
+A positive bump relative to a reference potential, starting at the same
+comoving density and ending at the same potential, leaves an excess
+$3\int a^3\Delta V\,d\ln a$ of comoving dust. The resulting change in
+the expansion can affect equality and late distances. In the fits with
+distance priors and SH0ES we find $H_0\le68.4$\,km/s/Mpc.
 
 % -----------------------------------------------------------------------------
-\subsection{Why an early well raises $S_8$}\label{app:lim-well}
+\subsection{How an early well can raise \texorpdfstring{$S_8$}{S8}}\label{app:lim-well}
 
-With $V<0$ the comoving dark energy decreases: the well removes dust from the background. In the gauge
-$\varphi = t$, however, $\delta V = 0$ (Section~\ref{app:perturbations}): the removal is uniform per unit proper
-volume and the absolute perturbation $\delta\rho_c$ is unaffected. The background has less dark matter but the
-potential wells are as deep as before, so the relative amplitude of fluctuations, and with it $S_8$, rises.
-Conversely, a bump lowers both $H_0$ and $S_8$. In the dark clock the two tensions are pushed in opposite
-directions by the same mechanism, which is why the fit to the CMB spectra stops at $H_0 = 68.5$\,km/s/Mpc
-without SH0ES, and at $68.7$--$68.9$ with it.
+With $V<0$ the total comoving clock energy decreases.
+In the gauge $\varphi=t$, $\delta V=0$ (Section~\ref{app:perturbations}).
+The uniform transfer drops out of the perturbed energy equation after
+subtracting the background. The remaining compression term still depends
+on the background density. A smaller mean density can enhance the relative
+contrast even when the absolute perturbation changes. The rise of $S_8$
+is a result of the particular fits reported here.
 
 % -----------------------------------------------------------------------------
-\subsection{Fluctuating $\Lambda$: the scalings}\label{app:lim-sorkin}
+\subsection{Fluctuating \texorpdfstring{$\Lambda$}{Lambda}: the scalings}\label{app:lim-sorkin}
 
-If spacetime consists of $N$ discrete elements per four-volume $V$, with $N = V/\ell_P^4$ on average and
-Poisson fluctuations $\Delta N\sim\sqrt N$, and if $\Lambda$ is conjugate to $N$, then $\Lambda\sim\Delta N/V\sim
-1/\sqrt V$ in Planck units~\cite{ADGS2004}. With $V$ the four-volume of the past light cone, $V\sim H^{-4}$, this gives
-$\Lambda\sim H^2$: the right order of magnitude today. The four structural obstacles of
-Chapter~\ref{ch:limits} follow from this scaling.
+In flat dust plus $\Lambda$ the past volume at $t_0$ is
+\[
+  V(t_0)=\frac{4\pi}{3}\int_0^{t_0} a^3(t)
+  \left[\int_t^{t_0}\frac{dt'}{a(t')}\right]^3 dt .
+\]
+For the full diamond from the bang to future infinity, replace the
+bracket by the smaller of $\int_0^t dt'/a$ and $\int_t^\infty dt'/a$,
+and cut only the outer integral at the specified time.
+For a Poisson sprinkling with mean $\bar N=V/\ell_P^4$, the count
+fluctuation has rms $\sqrt{\bar N}$. A stochastic action model can
+then posit a fluctuation of order $1/\sqrt V$ in $\Lambda$ in Planck
+units~\cite{ADGS2004}. The following estimates apply to these prescriptions.
 \begin{enumerate}
 \item A quantity quadratic in the fluctuations, such as $(\Delta N)^2/V^2$, scales as $1/V\sim H^4$, which
   is $10^{-122}$ times too small today.
-\item A signed quantity, linearly smoothed, has zero mean, and smoothing over the past does not reduce its
-  spread. At a fixed volume history the process is $\Lambda = \alpha B(V)/V$ with $B$ a Brownian motion; for a
+\item A linear average of a centred process retains zero mean.
+  For a prescribed volume history take $\Lambda=\alpha B(V)/V$ with $B$ a Brownian motion. For a
   causal kernel $e^{-u/\delta}/\delta$ in $u = \ln(V/V')$, the variance of the smoothed value is $2/(2-\delta)$
   times the unsmoothed one ($0<\delta<2$), because earlier values of $\Lambda$ are larger.
-\item The typical magnitude $|\Delta N|/V\sim H^2$ tracks the critical density in every era, so that
-  $\Omega_\Lambda$ is of order one at all times, which the CMB and nucleosynthesis exclude.
+\item During power-law expansion $V\propto H^{-4}$ for the past cone.
+  An order-one vacuum fraction tracking radiation through the early
+  universe would conflict with the CMB and nucleosynthesis.
 \item A source integrated in time is smooth and can fit the data, but its amplitude is a free rate: the
   prediction of the magnitude is lost.
 \end{enumerate}
-The ``success'' $\Lambda_0\sqrt{V_0} = 0.74$ is the coincidence restated: in $\Lambda$CDM, $\Lambda\sqrt V$ is a monotonic
-function of $x$ alone, and $0.74$ is its value at $x_0 = 1.19$.
+In the flat dust--$\Lambda$ solution the dimensionless product depends
+only on the epoch. At $x_0=1.20$ it is about $0.743$.

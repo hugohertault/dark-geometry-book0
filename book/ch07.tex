@@ -12,18 +12,17 @@ survive, and differ from what we already have.''
 \bigskip
 
 \noindent
-Chapter~\ref{ch:haloes} showed that the single clock fails inside haloes. Several
-modifications of mimetic gravity have been proposed to prevent or soften caustics. This
-chapter confronts every one we found with the one place where a regularisation would
-matter observationally: the centres of galaxies, where dark matter is often observed to
-have a core of roughly constant density instead of the steep cusp of simulated CDM
-haloes.
+Chapter~\ref{ch:haloes} showed why one velocity field fails after
+shell crossing. Several extensions of mimetic gravity aim to prevent
+or soften caustics. Here we ask a second question. Can they account
+for the approximately constant-density cores inferred in some galaxies?
 
 % -----------------------------------------------------------------------------
 \section{The comparison}\label{sec:reg-table}
 
-Table~\ref{tab:reg} compares the regularisations with core data, using NFW haloes with
-the Dutton--Macci\`o concentration relation~\cite{DuttonMaccio2014}.
+Table~\ref{tab:reg} distinguishes proposed mechanisms from predictions
+for haloes. For a scale estimate we use NFW haloes with the
+Dutton--Macci\`o concentration relation~\cite{DuttonMaccio2014}.
 
 \begin{table}[t]
 \centering\small
@@ -35,22 +34,23 @@ centres of haloes.}
 \toprule
 Regularisation & Avoids caustics? & Inner profile & Status\\
 \midrule
-$\gamma(\Box\varphi)^2$~\cite{CMV2014,CapelaRamazanov2015,Mirzagholi2015}
- & no & NFW cusp above the cutoff; pressure core $\le r_p$
- & $r_p = 0.4$--$19$\,pc for $c_s = 2$--$3$\,km/s, $10$--$1000$ times too small;
-   ghost or gradient instability\\
+$(\gamma/2)(\Box\varphi)^2$~\cite{CMV2014,CapelaRamazanov2015,Mirzagholi2015}
+ & no general protection & NFW pressure estimate
+ & $r_p\simeq0.4$--$20$\,pc for $c_s=2$--$3$\,km/s.
+   Stability problems~\cite{Ijjas2016}\\
 limiting curvature $f(\Box\varphi)$~\cite{CM2017}
- & bounce if $|\Box\varphi|\to\chi_m$, shown only in high symmetry~\cite{Brahma2018}
- & universal core density $\rho_0 = \rho_{\max}$
- & disfavoured: observed $\rho_0$ varies by a factor $100$~\cite{Donato2009}\\
-several fields or streams & yes, as in CDM & NFW & same as CDM; no single clock\\
+ & bounce in symmetric examples~\cite{Brahma2018}
+ & density cap in the homogeneous example
+ & a common saturated central density would be hard to reconcile
+   with core fits~\cite{Donato2009}\\
+several streams & accommodates crossings & depends on dynamics & single velocity lost\\
 complex scalar~\cite{BabichevRamazanov2017}
- & yes (quantum pressure) & soliton + NFW
- & same as fuzzy dark matter, disfavoured as the origin of dwarf cores~\cite{Benito2025}\\
+ & wave regularisation & model dependent
+ & a fuzzy dark matter interpretation faces dwarf core tests~\cite{Benito2025}\\
 vorticity~\cite{Mirzagholi2015,Gorji2025} & structural criterion only & no prediction
  & one-dimensional pancakes carry no vorticity\\
-projectable Ho\v{r}ava~\cite{Mukohyama2009caustic} & UV bounce & no effect at halo scales
- & equivalent to CDM\\
+projectable Ho\v{r}ava~\cite{Mukohyama2009caustic} & proposed UV bounce & undetermined
+ & halo signature unestablished\\
 second field~\cite{Kanambaye2025} & claimed qualitatively & none & no halo analysis\\
 \bottomrule
 \end{tabular}}
@@ -59,48 +59,48 @@ second field~\cite{Kanambaye2025} & claimed qualitatively & none & no halo analy
 % -----------------------------------------------------------------------------
 \section{Two cases in detail}\label{sec:reg-detail}
 
-\paragraph{The higher-derivative term.} Grant it the most favourable assumption: that
-$\gamma(\Box\varphi)^2$ acts like a gas with sound speed $c_s$, as the gradient
-expansion suggests~\cite{Mirzagholi2015}. Pressure can then support matter only where
-the circular velocity falls below $c_s$. In an NFW cusp, $v_c^2 = 2\pi G\rho_s r_s\,r$,
-so pressure support sets in inside
+\paragraph{The higher-derivative term.} As a scale estimate,
+suppose $(\gamma/2)(\Box\varphi)^2$ acts like gas pressure with
+sound speed $c_s$~\cite{Mirzagholi2015}. In the inner NFW cusp,
+$v_c^2\simeq 2\pi G\rho_s r_s\,r$. Comparing it with $c_s^2$ gives
+a characteristic radius
 \begin{equation}
   r_p = \frac{c_s^2}{2\pi G\rho_s r_s}.
 \end{equation}
-Because $\rho_s r_s$ varies little across haloes ($17$ to $370\,M_\odot$\,pc$^{-2}$ from
-$10^8$ to $10^{15}M_\odot$), the resulting ``core'' is nearly independent of mass and
-tiny. Kiloparsec cores in dwarf galaxies would require $c_s\approx30$\,km/s, that is
-$\gamma\sim2\times10^{-8}$, a hundred times above the range that small-scale structure
-allows (Chapter~\ref{ch:cutoff}).
+Taking $\rho_s r_s=17$--$370\,M_\odot\,{\rm pc}^{-2}$ and
+$c_s=2$--$3$\,km/s gives radii of about $0.4$--$20$\,pc.
+A kiloparsec at $\rho_s r_s\simeq33\,M_\odot\,{\rm pc}^{-2}$ would
+require about $30$\,km/s or $\gamma\sim2\times10^{-8}$, well above
+the indicative range of Chapter~\ref{ch:cutoff}. This comparison
+does not solve the halo equilibrium equations.
 
-\paragraph{Limiting curvature.} Bounding $\Box\varphi$ bounds the density,
-$\varepsilon_{\max} = 2\chi_m^2$. A core then forms wherever the cusp would exceed
-$\rho_{\max}$, which predicts \emph{the same central density in every galaxy and
-cluster}. Observed cores span $\rho_0\simeq0.005$--$0.5\,M_\odot$\,pc$^{-3}$ at nearly
-constant surface density $\rho_0 r_0$~\cite{Donato2009}, in conflict with a universal
-value. Dwarf cores
-would moreover require $\chi_m\sim10^3H_0$, a new astrophysical scale rather than the
-Planck scale the construction intends.
+\paragraph{Limiting curvature.} In the homogeneous example of
+\cite{CM2017} the limiting scale sets a characteristic density
+$\varepsilon_{\max}=2\chi_m^2$ in the conventions used there.
+A bound on $|\Box\varphi|$ alone does not fix the central density
+of an inhomogeneous halo. One would also need to show that every
+core saturates the same bound. That extra assumption is in tension
+with the spread in core densities at approximately common surface
+density reported in~\cite{Donato2009}.
 
 % -----------------------------------------------------------------------------
 \section{Verdict}\label{sec:reg-verdict}
 
 \begin{keyresult}
-None of the regularisations examined gives a halo core that is both viable and
-distinct from CDM, fuzzy dark matter or self-interacting dark matter. We found no
-published calculation of the inner profile of a halo in any regularised mimetic theory.
+The examples reviewed here have yet to establish a distinct, viable
+halo core for the dark clock. A calculation of the nonlinear inner
+profile is needed to decide the question.
 \end{keyresult}
 
 \noindent
-This is a limit, not a failure of the large-scale picture. Halo cores in dwarf galaxies
-can be produced by baryonic feedback in standard CDM, and the dark clock is at best
-multi-stream CDM inside haloes. What the dark clock does \emph{not} offer is an explanation of cores of its own.
+Baryonic feedback can change the central profile even for cold dark
+matter. The single-stream clock makes no separate prediction for cores.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries An open hint$^\dag$}]
-The observed surface density of dark-matter cores is nearly universal,
-$2\pi G\Sigma_0\approx cH_0/5.4$, an acceleration of order $cH_0$. A regularisation
-triggered by an \emph{acceleration} rather than by a density would be needed to
-reproduce this. We know of no such construction within the dark clock, and this remark
-is a hint, not a result.
+For a representative fitted core surface density
+$\Sigma_0\simeq140\,M_\odot\,{\rm pc}^{-2}$, $2\pi G\Sigma_0$ is about
+$1.2\times10^{-10}\,{\rm m\,s^{-2}}$, of order $cH_0/5$.
+This numerical scale motivates asking about an acceleration criterion.
+The data do not require that mechanism or exact universality.
 \end{tcolorbox}

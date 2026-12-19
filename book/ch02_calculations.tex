@@ -65,11 +65,9 @@ after the same integration by parts,
   \frac12\int\sqrt{-g}\,R = \frac12\int\sqrt{-\hat g}\,\Big(\Omega^2\hat R
   + 6\,\hat g^{\mu\nu}\partial_\mu\Omega\,\partial_\nu\Omega\Big).
 \end{equation}
-The conformal mode is a scalar with negative kinetic energy coupled to the curvature of
-$\hat g$. In Einstein's theory it does not propagate, because its equation of motion,
-obtained by varying $\Omega$, is the trace equation.
-
-\subsubsection{The trace equation fixes the conformal mode}
+The negative time-derivative term here belongs to a constrained metric.
+Counting the physical polarisations requires the full theory.
+\subsubsection{Variation of the conformal factor}
 
 Vary the action $\frac12\int\sqrt{-g}R + S_{\rm m}$ with respect to $\Omega$ at fixed
 $\hat g$. Since $\delta g_{\mu\nu} = 2\,g_{\mu\nu}\,\delta\Omega/\Omega$,
@@ -81,10 +79,8 @@ $\hat g$. Since $\delta g_{\mu\nu} = 2\,g_{\mu\nu}\,\delta\Omega/\Omega$,
 \end{aligned}
 \]
 using $g_{\mu\nu}G^{\mu\nu} = -R$. The equation of motion of the conformal mode is
-exactly the trace of Einstein's equations, $R + T = 0$. This is the precise sense in which
-the conformal mode is \emph{slaved to the trace}: removing $\Omega$ from the variables
-removes this one equation and nothing else.
-
+exactly the trace of Einstein's equations, $R + T = 0$. Thus a free variation of scale probes the trace. Restricting the variation or
+introducing a singular change of variables requires a separate derivation.
 % -----------------------------------------------------------------------------
 \subsection{Unimodular gravity in detail}\label{app:unimodular}
 
@@ -92,7 +88,7 @@ removes this one equation and nothing else.
 
 If $\sqrt{-g} = 1$ is imposed, the allowed variations satisfy
 $\delta\sqrt{-g} = -\frac12\sqrt{-g}\,g_{\mu\nu}\delta g^{\mu\nu} = 0$, i.e.\ they are traceless.
-The variation of the action is $\int(G_{\mu\nu} - T_{\mu\nu})\delta g^{\mu\nu}$, and its
+The variation of the action is $\frac12\int d^4x\,\sqrt{-g}\,(G_{\mu\nu}-T_{\mu\nu})\delta g^{\mu\nu}$, and its
 vanishing for all traceless $\delta g^{\mu\nu}$ means only that the traceless part of
 $G_{\mu\nu} - T_{\mu\nu}$ vanishes:
 \[
@@ -112,10 +108,9 @@ Varying $\mathcal{T}^\mu$ gives $\partial_\mu\Lambda = 0$: $\Lambda$ is a consta
 not a fixed one. Varying $g^{\mu\nu}$ gives $G_{\mu\nu} + \Lambda g_{\mu\nu} = T_{\mu\nu}$.
 Varying $\Lambda$ gives $\sqrt{-g} = \partial_\mu\mathcal{T}^\mu$, which says that the
 spacetime volume of a region is a boundary term, $\int\sqrt{-g} = \oint\mathcal{T}^\mu
-d\Sigma_\mu$: the cosmological time $\mathcal{T}^0$ is conjugate to $\Lambda$.
-This form makes visible that the global release of the conformal mode introduces a
-clock as well: a single, global one, the four-volume of the past.
-
+d\Sigma_\mu$. The integrated variable $\int_\Sigma d^3x\,\mathcal{T}^0$
+is conjugate to $\Lambda$ in this convention. Its change measures four-volume
+between slices if the lateral boundary flux vanishes.
 % -----------------------------------------------------------------------------
 \subsection{The mimetic construction in detail}\label{app:mimetic}
 
@@ -123,15 +118,17 @@ clock as well: a single, global one, the four-volume of the past.
 
 In the original formulation~\cite{CM2013}, the action is the Einstein--Hilbert action of
 $g_{\mu\nu}(\tilde g,\varphi)$, and the independent variables are $\tilde g_{\mu\nu}$ and
-$\varphi$. Write $P \equiv \tilde g^{\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi$,
-so $g_{\mu\nu} = -P\,\tilde g_{\mu\nu}$. Under $\delta\tilde g^{\alpha\beta}$,
+$\varphi$. Write $P\equiv-\tilde g^{\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi>0$,
+so $g_{\mu\nu}=P\,\tilde g_{\mu\nu}$. Under $\delta\tilde g^{\alpha\beta}$,
 \[
-  \delta g_{\mu\nu} = -\delta P\,\tilde g_{\mu\nu} - P\,\delta\tilde g_{\mu\nu}
-  = -\partial_\alpha\varphi\partial_\beta\varphi\,\delta\tilde g^{\alpha\beta}\,\tilde g_{\mu\nu}
-  + P\,\tilde g_{\mu\alpha}\tilde g_{\nu\beta}\,\delta\tilde g^{\alpha\beta}.
+\begin{aligned}
+  \delta g_{\mu\nu}&=\tilde g_{\mu\nu}\,\delta P+P\,\delta\tilde g_{\mu\nu}\\
+ &= -\big(\partial_\alpha\varphi\partial_\beta\varphi\,\tilde g_{\mu\nu}
+ +P\,\tilde g_{\mu\alpha}\tilde g_{\nu\beta}\big)\,\delta\tilde g^{\alpha\beta}.
+\end{aligned}
 \]
 Inserting this into $\delta S = -\frac12\int\sqrt{-g}\,(G^{\mu\nu} - T^{\mu\nu})\,\delta g_{\mu\nu}$
-and using $g^{\mu\nu} = -P^{-1}\tilde g^{\mu\nu}$ gives, after contraction,
+and using $g^{\mu\nu} = P^{-1}\tilde g^{\mu\nu}$ gives, after contraction,
 \begin{equation}
   G_{\mu\nu} - T_{\mu\nu} = -(G - T)\,u_\mu u_\nu ,\qquad u_\mu = -\partial_\mu\varphi .
   \label{eq:app-mim}
@@ -201,7 +198,7 @@ $\rho_{\rm m} = \rho_0/a^3$ (Lagrangian $-N\rho_0$ per unit comoving volume),
 \subsubsection{The four equations}
 
 \paragraph{$\lambda$:} $\partial L/\partial\lambda = Na^3(1 - \dot\varphi^2/N^2) = 0$, so
-$\dot\varphi = \pm N$. Choosing the future-directed sign and the gauge $N = 1$, $\varphi = t$.
+$\dot\varphi = \pm N$. Choosing the future-directed sign, matching the origins and setting $N=1$, $\varphi = t$.
 
 \paragraph{$N$:} $\partial L/\partial N = 3a\dot a^2/N^2 + a^3[\lambda(1 + \dot\varphi^2/N^2) - V] - \rho_0$.
 At $N = 1$, $\dot\varphi = 1$:
@@ -231,7 +228,7 @@ The dust contributes no pressure: $\lambda$ has disappeared from the spatial equ
 
 Differentiate the Friedmann equation: $6H\dot H = \dot\varepsilon + \dot V + \dot\rho_{\rm m}$.
 Substitute $\dot\varepsilon + \dot V = -3H\varepsilon$ and $\dot\rho_{\rm m} = -3H\rho_{\rm m}$:
-$2\dot H = -(\varepsilon + \rho_{\rm m})$. With $\dot H = \ddot a/a - H^2$ and
+$2\dot H = -(\varepsilon + \rho_{\rm m})$ for $H\ne0$. With $\dot H = \ddot a/a - H^2$ and
 $3H^2 = \varepsilon + V + \rho_{\rm m}$, this is $2\ddot a/a + H^2 = V$. The four equations are
 consistent, and only three are independent, as expected from time-reparametrisation invariance.
 
@@ -242,7 +239,7 @@ Multiplying the exchange equation by $a^3$ gives $\frac{d}{dt}(a^3\varepsilon) =
   a^3\varepsilon(t) = \mathcal{C} - \int_{t_i}^t a^3(t')\,\dot V(t')\,dt' .
 \]
 
-\paragraph{Constant potential.} With $V = V_0$ and no baryons, $\varepsilon = \mathcal{C}/a^3$ and
+\paragraph{Constant potential.} On the expanding branch with $V=V_0>0$, $\mathcal C>0$ and no other fluids, $\varepsilon = \mathcal{C}/a^3$ and
 the Friedmann equation is that of $\Lambda$CDM. Its solution is
 \begin{equation}
   a(t) = \Big(\frac{\mathcal{C}}{V_0}\Big)^{1/3}\sinh^{2/3}\!\Big(\frac32\sqrt{\frac{V_0}{3}}\;t\Big)
@@ -273,9 +270,9 @@ Defining $w_{\rm DE}$ by $\dot\rho_{\rm DE} = -3H(1 + w_{\rm DE})\rho_{\rm DE}$,
 \begin{equation}
   1 + w_{\rm DE} = \frac{\varepsilon - \rho_c}{\rho_{\rm DE}} .
 \end{equation}
-The sign of $1 + w_{\rm DE}$ is the sign of $\varepsilon - \rho_c$: whether the clock's dust today
+For positive $\rho_{\rm DE}$ the sign of $1 + w_{\rm DE}$ is the sign of $\varepsilon - \rho_c$: whether the clock's dust today
 holds more or less energy than a conserved dust with the same normalisation. A crossing of
-$w_{\rm DE} = -1$ occurs exactly when $\varepsilon = \rho_c$. Nothing in the total fluid crosses
+$w_{\rm DE} = -1$ occurs when $\varepsilon-\rho_c$ changes sign. Nothing in the total fluid crosses
 anything: its own equation of state, $w_\varphi = -V/(\varepsilon + V)$, stays in $[-1,0]$ as long
 as $\varepsilon\ge0$ and $V\ge0$.
 
@@ -283,7 +280,7 @@ as $\varepsilon\ge0$ and $V\ge0$.
 \subsection{Reconstruction theorem}\label{app:reconstruction}
 
 \begin{proposition}
-Let $H(t)$ be any expansion history with $3H^2 = \rho_b + \rho_c + \rho_{\rm DE}$, where
+Let $H(t)>0$ be a smooth flat expansion history with $3H^2 = \rho_b + \rho_c + \rho_{\rm DE}$, where
 $\rho_b,\rho_c\propto a^{-3}$ and $\rho_{\rm DE}$ obeys
 $\dot\rho_{\rm DE} = -3H(1 + w)\rho_{\rm DE}$ for some function $w(t)$. Then the dark clock with
 \[
@@ -308,7 +305,7 @@ The acceleration equation then follows from the consistency argument above.
 
 \noindent
 Two conditions keep the reconstruction physical: $\varepsilon\ge0$ (no negative dust) and
-$V\ge0$. The second is $w\le0$; the first is $(1 + w)\rho_{\rm DE}\ge-\rho_c$, which allows
+$V\ge0$. For $\rho_{\rm DE}>0$ the second is $w\le0$, and the first is $(1 + w)\rho_{\rm DE}\ge-\rho_c$, which allows
 apparent phantom behaviour as long as the dust can pay for it. For our best-fitting CPL background
 both hold over the whole past (Chapter~\ref{ch:expansion}).
 
@@ -318,7 +315,7 @@ both hold over the whole past (Chapter~\ref{ch:expansion}).
 \subsubsection{Covariant equations along the flow}
 
 Use the flow $u^\mu$ itself as the time direction: a dot means $u^\mu\nabla_\mu$, and
-$\theta = \nabla_\mu u^\mu$. Three exact equations hold.
+$\theta = \nabla_\mu u^\mu$. For comoving perfect fluids and pressureless baryons the following equations hold.
 \begin{enumerate}
 \item The exchange equation, $\dot\varepsilon + \theta\varepsilon = -\dot V$.
 \item Baryon conservation after decoupling, $\dot\rho_b + \theta_b\rho_b = 0$.
@@ -333,9 +330,9 @@ $\sum(\rho + 3p) = \varepsilon + \rho_b + V - 3V = \varepsilon + \rho_b - 2V$.
 
 \subsubsection{Linearisation}
 
-On sub-horizon scales, after decoupling, the baryons share the flow ($\theta_b = \theta$).
+On sub-horizon scales, after decoupling, we approximate the baryons as sharing the flow ($\theta_b = \theta$).
 Write $\varepsilon = \bar\varepsilon(1 + \delta_c)$, $\rho_b = \bar\rho_b(1 + \delta_b)$,
-$\theta = 3H + \delta\theta$, and drop the shear, which is second order. In the gauge
+$\theta = 3H + \delta\theta$, and drop the shear squared, which is second order. In the gauge
 $\varphi = t$ the potential is unperturbed, $\delta V = 0$. Using the background equations
 $\dot{\bar\varepsilon} = -3H\bar\varepsilon - \dot V$, $\dot{\bar\rho}_b = -3H\bar\rho_b$ and
 $\dot H + H^2 = -\frac16(\bar\varepsilon + \bar\rho_b - 2V)$, the first-order terms give
@@ -359,12 +356,11 @@ the total dark-plus-baryon perturbation $\delta\rho = \delta\rho_c + \bar\rho_b\
   \frac{d}{dt}\big(a^3\delta\rho\big) = -a^3\big(\bar\varepsilon + \bar\rho_b\big)\,\delta\theta,
   \qquad \dot{\delta\theta} + 2H\delta\theta = -\tfrac12\,\delta\rho .
 \]
-This closed pair is the whole linear dynamics. In $\Lambda$CDM, $\bar\varepsilon = \bar\rho_c$ and
+This pair closes in the stated matter approximation. In $\Lambda$CDM, $\bar\varepsilon = \bar\rho_c$ and
 the pair reduces to the familiar $\ddot\delta + 2H\dot\delta = \frac12\bar\rho\,\delta$. The dark clock
 differs only through the background coefficient $\bar\varepsilon$ in front of $\delta\theta$: there is
-no new force, no scale dependence and no sound speed. Since $\bar\varepsilon\neq\bar\rho_c$ only
-for $z\lesssim1$, the differences in growth are at the per-cent level (Chapter~\ref{ch:growth}).
-
+no new force or pressure scale in this approximation. Chapter~\ref{ch:growth}
+quantifies the differences for the fitted histories.
 \subsubsection{Gravitational waves}
 
 The tensor perturbations $h_{ij}^{\rm TT}$ do not couple to $\varphi$ at linear order: the
@@ -377,7 +373,7 @@ $\ddot h + 3H\dot h + k^2h/a^2 = 0$, with propagation speed $c$.
 
 Adding $\frac{\gamma}{2}(\Box\varphi)^2$ to the action, with
 $\Box\varphi = -\frac{1}{Na^3}\frac{d}{dt}\big(a^3\dot\varphi/N\big)$ in FLRW, and repeating the
-minisuperspace variation (the Lagrangian now contains $\ddot\varphi$ and $\ddot a$, so the
+minisuperspace variation (the new term contains $\ddot\varphi$, $\dot a$ and $\dot N$, so the
 Euler--Lagrange equations acquire second-derivative terms) gives, at $N = 1$, $\varphi = t$,
 \begin{align}
   \Big(1 - \frac{3\gamma}{2}\Big)\Big(2\frac{\ddot a}{a} + H^2\Big) &= V ,\\
@@ -386,5 +382,8 @@ Euler--Lagrange equations acquire second-derivative terms) gives, at $N = 1$, $\
 \end{align}
 The spatial equation is the one of the minimal theory with Newton's constant rescaled by
 $(1 - 3\gamma/2)^{-1}$; for $\gamma\sim10^{-10}$ (Chapter~\ref{ch:cutoff}) this is utterly
-negligible in the background. Its only relevant effect is on perturbations, where it gives the
-dust the sound speed $c_s^2 = \gamma/(2 - 3\gamma)$~\cite{CMV2014}.
+negligible in the background. The formal scalar sound speed is
+$c_s^2=\gamma/(2-3\gamma)$~\cite{CMV2014}. A positive value does not establish
+stability of the quadratic action~\cite{Ijjas2016}. Chapter~\ref{ch:cutoff}
+uses it as a phenomenological description of a cutoff.
+

@@ -5,28 +5,33 @@
 \chapter{Data, Likelihood and Reproducibility}\label{app:methods}
 
 \noindent
-Unless stated otherwise, every number in this book that comes from a fit to data was
-obtained with one likelihood and one code. This appendix gives the exact definitions, so that
-any result can be checked independently, and explains how to rerun the analyses.
+The reference distance fits share a likelihood. This appendix gives its
+conventions and separates the checks in the book sources from analyses
+requiring companion software, data or an external Boltzmann code.
 
 % -----------------------------------------------------------------------------
 \section{Units and constants}
 
-Distances are in Mpc, $c = 1$, and the Hubble rate is written $H = h/\mathcal{D}$ with
-$\mathcal{D} = c/(100\,{\rm km\,s^{-1}}) = 2997.92458$\,Mpc. Densities are expressed in units in which
-$H^2 = \sum_i\rho_i$ (that is, $8\pi G/3$ is absorbed), so that $\rho_i = \omega_i\,a^{-3(1+w_i)}/\mathcal{D}^2$ for a
-component with physical density parameter $\omega_i = \Omega_ih^2$. The radiation density is
+Distances are in Mpc. In units $c=1$ write $H_0=h/\mathcal D$ with
+$\mathcal D=c/(100\,\mathrm{km\,s^{-1}\,Mpc^{-1}})=2997.92458$\,Mpc.
+The background code absorbs $8\pi G/3$ into densities, so in flat space
+$H^2=\sum_i\rho_i$. For a separately conserved component of constant
+$w_i$, $\rho_i=\omega_i a^{-3(1+w_i)}/\mathcal D^2$, with
+$\omega_i=\Omega_{i,0}h^2$. The clock follows the exchange equation.
+The radiation density is
 $\omega_r = \omega_\gamma(1 + 0.2271N_{\rm eff})$ with $\omega_\gamma = 2.4728\times10^{-5}$ ($T_{\rm CMB} = 2.7255$\,K)
 and $N_{\rm eff} = 3.044$. Neutrinos are treated as massless.
 
 % -----------------------------------------------------------------------------
 \section{Distances}
 
-On a grid in $\ln a$, the comoving distance is
+The line-of-sight comoving distance is
 \[
-  D_M(a) = \int_a^1\frac{d\ln a'}{a'H(a')},
+  \chi(a)=\int_a^1\frac{d\ln a'}{a'H(a')}.
 \]
-replaced by $\sinh(\sqrt{\Omega_k}H_0D_M)/(\sqrt{\Omega_k}H_0)$ (or $\sin$) when curvature is free.
+For $\Omega_k=0$ set $D_M=\chi$. Otherwise, writing
+$\kappa=H_0\sqrt{|\Omega_k|}$, use $D_M=\sinh(\kappa\chi)/\kappa$
+for $\Omega_k>0$ and $D_M=\sin(\kappa\chi)/\kappa$ for $\Omega_k<0$.
 Then $D_H = 1/H$, $D_V = (zD_M^2D_H)^{1/3}$ and $D_L = (1 + z_{\rm hel})D_M(z_{\rm HD})$, where $z_{\rm hel}$ and
 $z_{\rm HD}$ are the heliocentric and Hubble-diagram redshifts of each supernova.
 
@@ -36,9 +41,10 @@ $z_{\rm HD}$ are the heliocentric and Hubble-diagram redshifts of each supernova
 \]
 The redshifts of recombination $z_*$ and of the drag epoch $z_d$ are computed with the fitting formulas
 of Hu and Sugiyama and of Eisenstein and Hu, and the two horizons are rescaled by constant factors so
-that a Planck 2018 cosmology gives $r_s(z_*) = 144.43$\,Mpc and $r_d = 147.09$\,Mpc. The rescaling
-removes the known per-cent offsets of the fitting formulas and leaves derivatives with respect to the
-late-time expansion unchanged.
+that a Planck 2018 cosmology gives $r_s(z_*)=144.43$\,Mpc and
+$r_d=147.09$\,Mpc. This fixes the offsets at the reference point and
+preserves logarithmic derivatives. It does not calibrate responses to
+changes in early physics.
 
 % -----------------------------------------------------------------------------
 \Needspace{12\baselineskip}
@@ -60,12 +66,13 @@ used. Ten of these light curves, from seven supernovae, carry the calibrator fla
 removing them changes the $\Delta\chi^2$ of this book by about $0.25$ (Table~\ref{tab:exp-robust}). With $\mu = 5\log_{10}(D_L/{\rm Mpc}) + 25$
 and residuals $r = m_b - \mu$, the absolute magnitude $M$ is marginalised analytically with a flat prior:
 \[
-  \chi^2_{\rm SN} = r^TC^{-1}r - \frac{(u^TC^{-1}r)^2}{u^TC^{-1}u},\qquad u = (1,\dots,1).
+  \chi^2_{\rm SN} = r^TC^{-1}r - \frac{(u^TC^{-1}r)^2}{u^TC^{-1}u},\qquad u = (1,\dots,1)^T .
 \]
-This makes the supernovae sensitive only to relative distances. It is why the Hubble constant in this book
-comes from the CMB and BAO, not from the distance ladder. Where the SH0ES measurement
-$H_0 = 73.04\pm1.04$\,km/s/Mpc~\cite{Riess2022} is added to a fit (Chapter~\ref{ch:limits}), this is said
-explicitly.
+This expression drops an additive constant independent of the model
+for fixed covariance and sample. Only relative distances are constrained.
+Where SH0ES $H_0=73.04\pm1.04$\,km/s/Mpc~\cite{Riess2022} is included,
+it is an additional input. Sample overlap or common calibrations can
+induce correlations that a separate Gaussian term would neglect.
 
 \subsection{CMB distance priors}
 
@@ -87,12 +94,14 @@ The analyses of this book use the CMB in three different ways, which should not 
 \item \emph{Distance priors}, defined above, for every background fit of
   Chapters~\ref{ch:expansion}--\ref{ch:clusters}, for the curvature and the global conditions of
   Chapter~\ref{ch:limits}, for the late-time part of the Hubble tension and for the monotonicity test of
-  Chapter~\ref{ch:information}. They summarise the CMB for models that do not alter physics before
-  recombination. For the dark clock this holds whenever $V/\rho_{\rm tot}$ is negligible at $z\gtrsim1000$,
-  which is true of every potential fitted in Chapter~\ref{ch:expansion} except the scale-free one, treated
-  separately there. The priors constrain the background up to recombination; they carry no information
-  from CMB lensing or from the late integrated Sachs--Wolfe effect.
-\item \emph{CMB spectra} for the negative well of Chapter~\ref{ch:limits} only: the Boltzmann code CLASS,
+  Chapter~\ref{ch:information}. These priors approximate geometric
+  constraints when early physics remains close to the reference model.
+  A small early $V/\rho_{\rm tot}$ alone cannot guarantee this. The
+  matter density, perturbations and recombination history matter too.
+  The compression supplies no separate test of the predicted lensing
+  or late integrated Sachs--Wolfe signals. The inverse-square scan and
+  the early trials in Chapter~9 require particular caution.
+\item \emph{CMB spectra} for the negative well of Chapter~\ref{ch:limits}, using the Boltzmann code CLASS,
   modified to carry the clock's fluid, with the Planck 2018 plik-lite temperature and polarisation
   likelihood, low-multipole temperature bins and a prior on the optical depth.
 \item An \emph{approximate likelihood}, the acoustic angle and the damping scale, for the non-minimal
@@ -112,7 +121,7 @@ The analyses of this book use the CMB in three different ways, which should not 
 Model & $\chi^2$ & $k$ & Best fit\\
 \midrule
 $\Lambda$CDM & $1422.03$ & 2 & $h = 0.683$, $\omega_c = 0.1197$\\
-dark clock, $V = V_0$ & $1422.01$ & 2 & identical to $\Lambda$CDM\\
+dark clock, $V = V_0$ & $1422.01$ & 2 & same background family\\
 CPL & $1413.50$ & 4 & $w_0 = -0.849\pm0.054$, $w_a = -0.56\pm0.20$, $h = 0.678$\\
 dark clock, cosine & $1415.35$ & 4 & Section~\ref{app:exp-cosine}\\
 $\rho_{\rm DE}$ at 4 spline nodes & $1409.89$ & 6 & Section~\ref{app:trace-test}\\
@@ -121,18 +130,22 @@ $\rho_{\rm DE}$ at 4 spline nodes & $1409.89$ & 6 & Section~\ref{app:trace-test}
 \end{table}
 
 \noindent
-Here $k$ counts the parameters varied in the background fit ($\omega_b$ is fixed by the CMB prior and the
-supernova magnitude is marginalised). The CPL fit is close to, but not the same as, the analysis of
-the DESI collaboration with the full CMB likelihood and Pantheon+.
+Here $k$ counts parameters varied in the background fit. The reference
+runs hold $\omega_b$ at the prior mean and marginalise over the supernova
+magnitude. The $0.02$ offset for constant $V$ is a numerical discrepancy
+between fits of equivalent backgrounds. The CPL fit uses compressed CMB
+information and differs from the collaboration's full analysis.
 
 % -----------------------------------------------------------------------------
 \section{Perturbations and haloes}
 
 \paragraph{Linear growth.} The equations of Section~\ref{app:perturbations} are integrated in $\ln a$ from $a = 10^{-2}$
 with matter-era growing-mode initial conditions ($\delta_c = \delta_b = a$, $\delta\theta/H = -a$), on the background of each
-model. The redshift-space observable is the velocity divergence, $f\sigma_8(z) = \sigma_{8,0}\,(-\delta\theta/H)/\delta_m(0)$, with the
-same primordial amplitude for all models. On a $\Lambda$CDM background the growth rate agrees with the
-standard result to $1\%$. Weak lensing is not computed.
+model. Write $C_8=0.811/\delta_{m,\Lambda{\rm CDM}}(z=0)$ in this
+normalisation. The common initial amplitude gives the velocity observable
+$-C_8\,\delta\theta/H$ and a model-dependent $\sigma_{8,0}=C_8\delta_m(0)$
+in the scale-independent approximation. This comparison does not
+include a new CMB amplitude fit or a weak-lensing calculation.
 
 \paragraph{Clusters.} The cluster counts of Chapter~\ref{ch:clusters} use spherical collapse in the dark-clock
 background, with the energy exchange included inside the collapsing region, which gives for each model the
@@ -150,7 +163,11 @@ semi-analytic tools, not $N$-body simulations.
 % -----------------------------------------------------------------------------
 \section{Reproducing the results}
 
-The analysis code, the archived outputs and the symbolic checks are publicly available in the repository that accompanies the book~\cite{Hertault2026c}, at \url{https://github.com/hugohertault}, archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24877864}); the whole Dark Geometry series is collected in the Zenodo community \url{https://zenodo.org/communities/dark-geometry}. The analyses of Chapter~\ref{ch:information} accompany the two companion papers~\cite{Hertault2026a,Hertault2026b}. The \LaTeX\ sources of this book and its symbolic checks are in the same place.
+The companion archive~\cite{Hertault2026c} is identified by
+\url{https://doi.org/10.5281/zenodo.24877864}. Related analyses of
+Chapter~\ref{ch:information} are described in
+Refs.~\cite{Hertault2026a,Hertault2026b}. The paths below refer to
+the companion analysis project, separate from the book sources.
 \begin{itemize}
 \item \texttt{darkclock/} is a small Python package: constants, likelihood, dark-clock background, linear
   growth.
@@ -161,14 +178,15 @@ The analysis code, the archived outputs and the symbolic checks are publicly ava
 \item \texttt{run\_all.sh} reruns all light analyses in dependency order; \texttt{run\_scans.sh} runs the larger
   Monte Carlo scans.
 \end{itemize}
-The additional symbolic checks of the calculation sections at the end of the chapters
-(\texttt{a\_checks.py} to \texttt{j\_checks.py}) accompany the source of this book. They require Python~3.10 or later with
-\texttt{numpy}, \texttt{scipy}, \texttt{sympy} and \texttt{pandas}; the monotonicity test of
-Section~\ref{app:trace-test} additionally uses \texttt{emcee}. The fits to the CMB spectra and the
-$F(\varphi)R$ fit of Chapter~\ref{ch:limits} need external codes and data and are run separately.
+The book sources include eight scripts ending in \texttt{\_checks.py}
+in \texttt{book/derivations/}. The last, \texttt{k\_checks.py},
+recomputes selected backgrounds, growth ratios, volumes and de Sitter
+quantities from fixed inputs. The monotonicity scan uses \texttt{emcee}
+in the companion analysis. The CMB spectra and $F(\varphi)R$ fits require
+separate codes and data.
 
 \begin{keyresult}
-\textbf{Reproducibility check.} Running the reference fit should return $\chi^2 = 1422.03$ for $\Lambda$CDM. If it
-does, the data files and the likelihood are correctly installed, and every other number in the book can be
-regenerated from the corresponding script.
+\textbf{Reproducibility check.} The reference $\Lambda$CDM result is
+$\chi^2\simeq1422.03$. Reproducing it tests one combination of data,
+conventions and numerical settings. Each extension requires a separate check.
 \end{keyresult}

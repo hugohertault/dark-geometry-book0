@@ -37,7 +37,7 @@ length, with a geometric factor.
 
 Dilate the ball by $\sigma\to\sigma + \delta\sigma$, so that
 $\ell\propto e^\sigma$ and $V\propto e^{(D-1)\sigma}$. A perfect fluid with equation of state $w$,
-transported adiabatically, obeys $d\rho/\rho = -(1 + w)\,dV/V$, so
+separately conserved with constant $w$, obeys $d\rho/\rho = -(1 + w)\,dV/V$, so
 $\rho\propto e^{-(D-1)(1+w)\sigma}$. Then
 \[
   K\propto\rho V\ell\propto e^{[-(D-1)(1+w) + (D-1) + 1]\sigma} = e^{[1 - (D-1)w]\sigma}.
@@ -75,9 +75,11 @@ velocity of comoving observers. With the proper radius $\ell = a\chi_0$,
 \[
   K = 2\pi\int\frac{\chi_0^2 - \chi^2}{2\chi_0}\,a\,\rho\;a^{D-1}d^{D-1}\chi = \frac{2\pi\rho V\ell}{D+1}
 \]
-exactly, for any size of the ball. The edge is a flat sphere of radius $\ell$. Because the trace
-of the stress tensor is not zero, $K$ depends on the slice; the slice of constant cosmic time is
-part of its definition.
+exactly, for any radius on the slice. The boundary is a round sphere
+in a spatially flat geometry. For a source with nonzero trace the
+conformal Killing current is generally not conserved, so the slice
+matters. Complete null tips require $\eta_0\pm\chi_0$ to be in the
+conformal time interval.
 
 \subsubsection{Curvature form and numerical check}
 
@@ -95,10 +97,14 @@ identity to one part in $10^6$.
 
 \subsubsection{Closed and open universes}
 
-With spatial metric $a^2(d\chi^2 + s_k^2(\chi)d\Omega^2)$, $s_{+1} = \sin\chi$, $s_{-1} = \sinh\chi$, the weighted
-energy of a comoving ball is again proportional to $\rho a^4$ at fixed $\chi_0$, and the argument of
-Theorem~\ref{thm:tracelaw} is unchanged. For a ball of areal radius $\ell = a\,s_k(\chi_0)$ in four
-dimensions,
+For spatial metric $a^2(d\chi^2+s_k^2(\chi)d\Omega^2)$, take
+$s_{+1}=\sin\chi$, $s_{-1}=\sinh\chi$, and $c_k=ds_k/d\chi$.
+Use the conformal diamond weight
+$a[c_k(\chi)-c_k(\chi_0)]/[k\,s_k(\chi_0)]$, excluding the overall
+$2\pi$, on the central slice. At fixed $\chi_0$ this makes $K$
+proportional to $\rho a^4$ in four dimensions. Integrating with
+volume element $4\pi a^3s_k^2\,d\chi$ and using the areal radius
+$\ell=a\,s_k(\chi_0)$ gives
 \begin{gather*}
   \mathcal{I} = \frac{R\,a^2}{6}\,g_k(\chi_0),\qquad
   g_0 = \frac{\chi_0^2}{5},\\
@@ -110,16 +116,22 @@ $g_k\to\chi_0^2/5$ for small balls, and $\mathcal{I}\to R\ell^2/30$ (checked).
 
 \subsubsection{De Sitter space}
 
-De Sitter space of radius $L$ has $R = 12/L^2$, and the identity for the vacuum is
-$\mathcal{I} = \frac{2}{15}\Lambda\ell^2$.
+De Sitter space of radius $L$ has $R=12/L^2$ in four dimensions.
 
-\emph{Flat slicing.} $\mathcal{I} = \frac25(\ell/L)^2$. The diamond of the ball lies within the spacetime
-for $\ell\le L$, where its future tip reaches future infinity and $\mathcal{I} = 2/5$. The value one would
-need $\ell/L = \sqrt{5/2}\simeq1.581$, outside that range.
+\emph{Flat slicing.} $\mathcal I=2\Lambda\ell^2/15=(2/5)(\ell/L)^2$.
+A finite future tip in this patch requires $\ell<L$. At $\ell=L$ the
+tip approaches future infinity and $\mathcal I=2/5$. The formal value
+$\ell/L=\sqrt{5/2}\simeq1.581$ at ratio one belongs to the spatial
+integral only.
 
 \emph{Closed slicing, at the moment of time symmetry.} The slice is a three-sphere of radius $L$; a
 ball has areal radius $\ell = L\sin\theta$ with $0<\theta\le\pi/2$, and $\theta = \pi/2$ is the horizon of the static
-patch. With $S_0 = \pi L^2/G$,
+patch. Here $a=L\cosh(t/L)$. Exactly at $t=0$ both $\dot K_\Lambda$
+and $\dot S_{\rm BH}$ vanish. At fixed angle $K_\Lambda\propto a^D$
+and $S_{\rm BH}\propto a^{D-2}$, so the continuous limit of their
+derivative ratio is $D K_\Lambda/[(D-2)S_{\rm BH}]$ evaluated at
+$t=0$. The condition $\dot\Phi=0$ there alone selects nothing.
+With $S_0=\pi L^2/G$ the four-dimensional result is
 \begin{gather*}
   \frac{K_\Lambda}{S_0} = \sin^2\theta - 3\cot\theta\,J(\theta),\qquad \frac{S_{\rm BH}}{S_0} = \sin^2\theta,\\
   \mathcal{I} = 2 - \frac{6\cot\theta\,J(\theta)}{\sin^2\theta}.
@@ -134,18 +146,24 @@ Visser~\cite{JacobsonVisser2019} reads
   \quad\Longleftrightarrow\quad
   \mathcal{I}_{\rm S} = 1 - \frac{(D-1)\,kV}{(D-2)\,A},
 \]
-with $k$ the mean curvature of the edge (checked by direct integration for $D = 3,\dots,7$). For small
-balls $\mathcal{I}_{\rm S} = R\ell^2/60$ in four dimensions; on the horizon $k = 0$ and $\mathcal{I}_{\rm S} = 1$ exactly.
-Comparing with the closed slicing, $\mathcal{I} = (D/2)\,\mathcal{I}_{\rm S}$: the flow at fixed $\Lambda$ weighs the
-vacuum term by $D$, the family with $\Lambda\propto\ell^{-2}$ weighs it by $2$.
+with $k$ the trace of the extrinsic curvature of the edge within
+the spatial slice (direct integration for $D=3,\dots,7$). In four
+dimensions $\mathcal I_{\rm S}=R\ell^2/60+O((\ell/L)^4)$ for small
+caps. At the horizon $k=0$, giving $\mathcal I_{\rm S}=1$.
+The preceding comoving limit is $(D/2)\mathcal I_{\rm S}$. In a
+homothety across de Sitter solutions at fixed opening angle,
+$\Lambda\propto L^{-2}$ and both $K_\Lambda$ and $S_{\rm BH}$ scale as
+$L^{D-2}$. This is a different variation.
 
 \emph{Edge displaced in the static patch$^\dag$.} Imposing the stationarity of
 $\Phi/S_0 = (1 - I)\sin^2\theta - 3\cot\theta\,J$ with respect to $\theta$ at fixed $L$ gives
-$I = -\frac12 + 3J/(2\sin^3\theta\cos\theta)$, which equals one at $\ell = 0.877\,L$ and has no stationary point
-on the horizon. These are the entries of Table~\ref{tab:dS-families}.
+$I=-\tfrac12+3J/(2\sin^3\theta\cos\theta)$, equal to one at
+$\ell\simeq0.877\,L$. As $\theta\to\pi/2$ the area derivative vanishes
+while $\partial_\theta(\Phi/S_0)\to3\pi/4$. The ratio diverges and no
+finite $I$ produces a stationary point there.
 
 % -----------------------------------------------------------------------------
-\subsection{The stationary points$^\dag$}\label{app:trace-eq}
+\subsection{The stationary points\texorpdfstring{$^\dag$}{†}}\label{app:trace-eq}
 
 \subsubsection{Stationarity}
 
@@ -164,8 +182,8 @@ For the vacuum alone $\Phi = k\,e^{D\sigma} - s\,e^{(D-2)\sigma}$ with $k,s>0$. 
 point is $e^{2\sigma_*} = (D-2)s/(Dk)$, with $\Phi''(\sigma_*) = 2(D-2)s\,e^{(D-2)\sigma_*}>0$ and
 $\Phi_* = -2S_*/D<0$. For vacuum only, $-T^\mu{}_\mu = D\rho_\Lambda$, hence
 $\rho_\Lambda = (D-2)(D^2-1)I/(8\pi GD\ell^2)$, which is $15I/(16\pi G\ell^2)$ for $D = 4$. With the uniform
-Bekenstein weight $2\pi\ell$ in place of $(\ell^2-r^2)/2\ell$ the coefficient changes by a factor five:
-only the form is robust.
+Bekenstein weight $2\pi\ell$ in place of $2\pi(\ell^2-r^2)/(2\ell)$,
+the coefficient of $I/(G\ell^2)$ is divided by five in four dimensions.
 
 \subsubsection{Vacuum and dust: two stationary points}
 
@@ -175,9 +193,9 @@ point satisfies
   \Phi'' = 2D\,K_\Lambda - (D-3)\,K_{\rm m},\qquad
   \Phi_* = -\frac2D\,S_* + \frac{D-1}{D}\,K_{\rm m} + K_{\rm r}
 \]
-(checked for $D = 3,\dots,7$). In four dimensions $\Phi'' = 8K_\Lambda - K_{\rm m}$, which is negative where the
-dust dominates. For example, $\Phi = x^4 + m\,x - x^2$ with $x = e^\sigma$ and $m = 0.01$ has a local maximum at
-$x = 0.0050$ and a local minimum at $x = 0.7046$, where the dust term is $2.9\%$ of the vacuum term.
+(checked for $D = 3,\dots,7$). In four dimensions $\Phi''=8K_\Lambda-K_{\rm m}$ is negative only if the
+dust term exceeds eight times the vacuum term. For example, $\Phi = x^4 + m\,x - x^2$ with $x = e^\sigma$ and $m = 0.01$ has a local maximum at
+$x = 0.0050$ and a local minimum at $x = 0.7046$, where the dust term is $2.9\%$ of the vacuum term. In this normalisation the cubic $4x^3-2x+m$ has two positive roots only for $0<m<4/(3\sqrt6)$. At equality they coalesce at $x=1/\sqrt6$.
 
 \subsubsection{Why an energy functional would not do}
 
@@ -187,7 +205,7 @@ energy of an entropy of weight zero. Its stationary point relies on two choices 
 invariant: the sign $+TS$, which treats entropy as an energy cost, and the normalisation of time.
 With the thermodynamic sign, in reference time, or in the dimensionless form $K - S$ with $S$ of
 weight zero, the derivative is positive everywhere and there is no stationary point (checked for
-$D = 3,4,5$). A stationary point exists in the principle of this chapter only because the entropy
+$D = 3,4,5$). For a pure positive vacuum the balance is possible because the entropy
 carries a non-zero conformal weight.
 
 % -----------------------------------------------------------------------------
@@ -238,7 +256,7 @@ $\rho_{\rm tot}' = (10\,\mathcal{I} - 4)\rho_{\rm tot}$ and $\rho_r' = -4\rho_r$
   \qquad\text{(checked).}
 \end{equation}
 Where $1/10<\mathcal{I}<2/5$ the product is negative, so an extremum of $V$ requires $\mathcal{I}'>0$. A
-maximum of the potential, where the flow of energy between dust and potential reverses
+maximum of the potential in this interval, where the flow of energy between dust and potential reverses
 (Chapter~\ref{ch:expansion}), always occurs while the trace ratio is rising. The reversal of the
 flow and a decrease of $\mathcal{I}$ are distinct events.
 
@@ -249,9 +267,9 @@ The conjecture $\dot{\mathcal{I}}\ge0$ is $\dot q\le0$, that is
 \begin{equation}
   j\ge q\,(1 + 2q).
 \end{equation}
-In $\Lambda$CDM, $j = 1$ at all times and $q\in[-1,\frac12]$ after radiation domination, so
+With only dust and $\Lambda$ in flat space, $j=1$ and $q\in[-1,\frac12]$, so
 $q(1 + 2q)\le1$ and the condition holds, with equality only in the matter-dominated and de Sitter
-limits. Equivalently, with $X = \ln(1+z)$ and $D_H = 1/H$,
+limits. Including radiation gives $j=1+2\Omega_r$. Monotonicity then follows from the nonnegative variance of the density slopes below. Equivalently, with $X = \ln(1+z)$ and $D_H = 1/H$,
 \begin{equation}
   \frac{d\ln D_H}{dX} = 5\,\mathcal{I} - 2,\qquad
   \frac{d^2\ln D_H}{dX^2} = 5\,\frac{d\mathcal{I}}{dX}\le0 :
@@ -265,8 +283,8 @@ without assuming a model of dark energy.
 \paragraph{Model.} The test of Chapter~\ref{ch:information} uses the likelihood of
 Appendix~\ref{app:methods}. The logarithm of the dark-energy density,
 $F = \ln(\rho_{\rm DE}/\rho_{\rm DE,0})$, is a cubic spline in $\ln a$ through four free nodes, with
-$F' = 0$ at the last node and $F$ constant beyond. A cubic spline has a continuous second
-derivative, so that $d\mathcal{I}/dt$ is continuous; with a piecewise-linear interpolation $w_{\rm DE}$
+$F' = 0$ at the last node and $F$ constant beyond. On the spline interval $F$ has a continuous second
+derivative. At the join to the constant extension $F''$ can jump. The test ends before that join. With piecewise-linear interpolation $w_{\rm DE}$
 would jump at the nodes and the derivative of $\mathcal{I}$ would not be defined there.
 
 \paragraph{Why three splines.} For components with logarithmic slopes $s_i = (\ln\rho_i)'$, that is
@@ -275,7 +293,7 @@ $-3$, $-4$ and $F'$, and $L = \ln\rho_{\rm tot}$,
   10\,\mathcal{I}' = L'' = \sum_i\Omega_i\,(s_i - L')^2 + \Omega_{\rm DE}\,F''
   \qquad\text{(checked).}
 \end{equation}
-The first term is a variance of the slopes and is positive. Monotonicity can fail only where $F''$
+The first term is a nonnegative variance of the slopes. Monotonicity can fail only where $F''$
 is sufficiently negative. A spline with the natural condition $F'' = 0$ at $z = 0$ therefore has
 $\mathcal{I}'>0$ today for every value of its parameters: the sign of the present slope is then fixed by
 the parametrisation and is not a result. The three families differ by one ingredient each:
@@ -287,7 +305,7 @@ Family & Free nodes & Condition at $z = 0$\\
 \midrule
 reference & $z = 0.5,\ 1,\ 1.5,\ 2.5$ & natural, $F'' = 0$\\
 shifted nodes & $z = 0.4,\ 0.8,\ 1.4,\ 2.5$ & natural, $F'' = 0$\\
-other boundary & $z = 0.5,\ 1,\ 1.5,\ 2.5$ & not-a-knot, $F''(0)$ free\\
+other boundary & $z = 0.5,\ 1,\ 1.5,\ 2.5$ & not-a-knot, $F''(0)$ inferred\\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -298,7 +316,7 @@ ensemble sampler \texttt{emcee}: $40$ walkers and $10\,000$ steps, of which the 
 discarded and one in ten is kept, leaving $32\,000$ samples; the autocorrelation times are $66$
 to $92$ steps. A history is called monotone if $d\mathcal{I}/dz\le0$ at each of $2001$ points on
 $0\le z\le2$, with the derivative computed analytically. The cost of monotonicity is the difference
-between the unconstrained minimum of $\chi^2$ and its minimum under these inequality constraints.
+between the constrained minimum of $\chi^2$ and the free minimum, in that order. A finite grid alone cannot certify monotonicity between samples.
 
 \paragraph{Results.} Table~\ref{tab:monotone} of the chapter gives the main numbers. Some
 complements:
@@ -309,17 +327,21 @@ complements:
   $0.75$ and $0.15$ in the three families: the departures are not uniformly small.
 \item With the free boundary condition $\mathcal{I}$ increases today in $97\%$ of the samples.
 \item Between $z = 1$ and $z = 0.5$ the rise of $\mathcal{I}$ is $0.012^{+0.026}_{-0.029}$,
-  $-0.001^{+0.026}_{-0.026}$ and $0.027^{+0.016}_{-0.016}$, smaller than the $\Lambda$CDM value $0.054$ and
-  compatible with a plateau.
+  $-0.001^{+0.026}_{-0.026}$ and $0.027^{+0.016}_{-0.016}$. All three medians are below the $\Lambda$CDM value $0.054$. The first two intervals are
+  compatible with a plateau. The third quoted interval excludes zero.
 \item The maximum of the potential lies at $z = 1.05$, $0.92$ and $1.02$ (medians), and
   $\mathcal{I}'$ is positive there in every sample, as the relation above requires.
 \end{itemize}
 
-\paragraph{What not to conclude.} Among $200\,000$ draws from the prior only $94$, $59$ and $61$ are
-monotone in the three families: flat priors on the nodes produce strongly oscillating histories.
-The ratio between posterior and prior fractions reflects this and is not a Bayes factor. The
-posterior fractions measure the interplay of the data with the prior on functions that each spline
-carries; none of them is a probability for the conjecture.
+\paragraph{What not to conclude.} Among $200\,000$ prior draws per
+family only $94$, $59$ and $61$ pass the grid test. Within each family
+the posterior fraction is a conditional probability for this finite
+event. With a properly normalised prior restricted to that event,
+the posterior-to-prior fraction ratio is the Bayes factor of the
+restricted model against its parent. This follows directly from Bayes'
+rule. It is sensitive to the parametrisation, especially when so few
+prior samples pass. It gives no prior-independent probability for a
+universal law.
 
 \paragraph{A check without interpolation.} For three successive measurements of
 $Y = \ln(D_H/r_d)$ at $X_1<X_2<X_3$, with $\lambda = (X_2 - X_1)/(X_3 - X_1)$, concavity requires the central

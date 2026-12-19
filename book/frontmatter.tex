@@ -9,48 +9,40 @@
 \noindent
 This book defends one idea: that the dark sector of the universe --- the
 ninety-five percent of its energy that we cannot see --- may be described by a
-single degree of freedom of spacetime geometry, the conformal mode of the metric.
+constrained scalar field tied to the conformal factor of the metric.
 It is the founding volume of the Dark Geometry series.
 
 \medskip
 \noindent
 The idea is old in spirit and precise in its modern form. In the \emph{mimetic}
-construction, the conformal factor of the metric becomes a field constrained to
-tick as a cosmic clock. This one mode then behaves as cold dark matter and as a
-dynamical dark energy at the same time, and the exchange of energy between the
-two can reproduce the latest measurements of the cosmic expansion. I call it
+construction, a scalar tied to the conformal factor of the metric is constrained
+to tick as a cosmic clock. With a potential it can mimic cold dark matter and
+a dynamical dark energy at the same time. The exchange of energy between the
+two can reproduce the expansion histories studied here. I call it
 \textbf{the dark clock}.
 
 \medskip
 \noindent
-I have tried to write the book I would want to read as a sceptic. For every claim
-I have asked three questions: is it derived, is it tested, and does it survive the
-data? What passes is developed in full. What does not pass is either left out or,
-when the failure is instructive, reported as a negative result. Numerical
-agreements that no equation forces are flagged as coincidences, with the
-convention explained on the next page. Where a result belongs to others --- and
-the mimetic framework belongs, first of all, to Chamseddine and Mukhanov, and
-before them to Lim, Sawicki and Vikman --- I say so, and I say exactly what is
-new.
+I have tried to write the book I would want to read as a sceptic.
+What follows from the equations? What has been tested? What
+survives the data? When a failure is instructive I have kept it.
+I owe the mimetic construction to Chamseddine and Mukhanov and
+the earlier fluid formulation to Lim, Sawicki and Vikman.
 
 \medskip
 \noindent
-A theory is worth something only if it can be broken. The dark clock can be
-broken in several places, and the last section of the Opening Essay names them.
-It also has limits that are already known: it does not explain the value of the
-cosmological constant, it does not resolve the Hubble tension, and inside
-galactic haloes it ceases to be a single-valued clock. These limits are stated
-plainly, not hidden in an appendix. A framework that is honest about where it
-stops is one that others can build on. Whether it survives is not mine to
-decide. It is the universe's.
+A theory is worth something only if it can be broken. The Opening
+Essay names the tests and the limits. The clock leaves the value of
+the cosmological constant unexplained. It does not resolve the Hubble
+tension. At shell crossing one clock no longer suffices. Whether the
+idea survives is not mine to decide. It is the universe's.
 
-\vspace{1.5em}
 \begin{flushright}
 \itshape Hugo Hertault\\
 Papeete, Tahiti, 2026
 \end{flushright}
 
-\cleardoublepage
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\newpage\fi
 
 % ---------- READING CONVENTIONS ----------
 \chapter*{How to Read the Claims in This Book}
@@ -58,8 +50,8 @@ Papeete, Tahiti, 2026
 \markboth{Reading Conventions}{Reading Conventions}
 
 \noindent
-Every statement of substance in this book carries, explicitly or by default, one
-of three statuses.
+Two marks distinguish conjectures and numerical coincidences from the
+other statements in this book.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
@@ -68,11 +60,11 @@ of three statuses.
 \toprule
 \textbf{Mark} & \textbf{Meaning}\\
 \midrule
-(none) & \textbf{Established.} Derived in the text from stated assumptions, and,
-where it concerns observations, checked against the data quoted.\\
-$^{\dag}$ & \textbf{Conjecture.} Physically motivated and consistent with what
-is known, but not derived. Stated because it may guide future work. Nothing
-established in this book depends on it.\\
+(none) & \textbf{Read the assumptions.} The text distinguishes definitions,
+derivations, approximations, observations and results of fits. The last
+two depend on the data and model used.\\
+$^{\dag}$ & \textbf{Conjecture.} An idea that goes beyond the derivation.
+Its status is independent of any numerical agreement.\\
 $^{\ast}$ & \textbf{Numerical coincidence.} A numerical agreement that no
 equation in this book forces. It is reported for the reader's interest, and
 because coincidences are sometimes the first sign of a law --- but more often
@@ -95,7 +87,7 @@ DESI DR2 baryon acoustic oscillations, the Pantheon+ supernova compilation, and
 Planck 2018 distance priors, analysed with the open code that accompanies this
 book (Appendix~\ref{app:methods}).
 
-\cleardoublepage
+\clearpage\ifodd\value{page}\else\thispagestyle{empty}\null\newpage\fi
 
 % ---------- OPENING ESSAY ----------
 \chapter*{Opening Essay: One Field, Two Regimes}
@@ -118,10 +110,10 @@ $\Lambda$CDM, describes both with remarkable economy --- a cold, collisionless
 substance and a cosmological constant --- but it says nothing about what either
 of them is, and it treats them as unrelated.
 
-The claim of this book is deliberately narrow: \textbf{a single degree of freedom of spacetime geometry can play both
-roles at once.} That degree of freedom is the conformal mode of the metric --- the
-overall scale of lengths and times at each point --- once it is promoted from a
-gauge redundancy to a constrained field.
+The hypothesis of this book is that \textbf{one constrained scalar field
+can play both roles}. It enters through the conformal factor of a metric.
+The mimetic construction adds a scalar degree of freedom to general
+relativity. Its rescaling symmetry acts on an auxiliary metric.
 
 \section*{The dark clock}
 
@@ -131,68 +123,63 @@ physical metric as a conformal rescaling of an auxiliary metric $\tilde g_{\mu\n
   g_{\mu\nu} \;=\; -\big(\tilde g^{\alpha\beta}\,\partial_\alpha\varphi\,
   \partial_\beta\varphi\big)\,\tilde g_{\mu\nu},
 \]
-so that the conformal factor is carried entirely by a scalar $\varphi$. The
-physical metric then automatically satisfies
+on the branch where the gradient is timelike in the auxiliary metric.
+The physical metric then satisfies
 \[
   g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi \;=\; -1 .
 \]
-This constraint says that $\varphi$ advances at exactly one second per second along
-the worldlines orthogonal to its level surfaces. In a homogeneous universe,
-$\varphi = t$: the conformal mode \emph{is} cosmic time. This is the clock.
+On the future-directed branch $\varphi$ advances at one second per
+second along the flow normal to its level surfaces. In a homogeneous
+universe, choosing the origin gives $\varphi=t$. This is the clock.
+It is a continuous field. Its unit rate specifies no microscopic period
+or quantum of time.
 
-Two consequences follow, both established in Chapter~2. The Lagrange multiplier
-that enforces the constraint carries an energy density that dilutes as $a^{-3}$
-and exerts no pressure --- on cosmological scales it behaves as cold dark matter.
-And any potential $V(\varphi)$ written for the clock is a potential written in
-time: it acts as a dark energy whose history is set by the shape of $V$. The two
-are not independent. When $V$ changes with time, energy flows between the
-potential and the dust, and the dark energy inferred by an observer who assumes
-ordinary cold dark matter can appear to cross $w=-1$ although no component of the
-clock does: the dark fluid as a whole stays between $w=-1$ and $w=0$.
+Chapter~2 derives two terms. The multiplier gives pressureless dust,
+whose density dilutes as $a^{-3}$ for constant potential. The potential
+$V(\varphi)$ gives a vacuum term. When $V$ varies, energy flows between
+them. An observer assuming separately conserved cold dark matter can
+infer an apparent crossing of $w=-1$. For non-negative dust and potential
+and positive total density the combined clock stays in $-1\le w_\varphi\le0$.
 
 \section*{What it achieves}
 
-Confronted with DESI DR2, Pantheon+ and Planck, the dark clock does three things
-(Chapters~3--5).
+The main distance fits use DESI DR2, Pantheon+ and Planck distance priors.
+Chapters~3--5 compare the following predictions.
 \begin{itemize}
-\item With a constant potential it is $\Lambda$CDM exactly ($\chi^{2} = 1422.01$):
-  nothing is lost.
+\item With a constant potential the homogeneous expansion matches that
+  of $\Lambda$CDM for matched densities ($\chi^2\simeq1422$).
 \item It can reproduce the dynamical dark energy preferred by the data with a
   single field and no phantom component, the potential drawing energy from the
   dust until $z \approx 0.8$ and returning it afterwards, and the total dark fluid
-  never crossing $w=-1$. Since any expansion history can be realised by some
-  potential, the genuine test is a potential with few parameters: an oscillating
+  never crossing $w=-1$ over the interval tested. A free potential can
+  reproduce many histories. A more restrictive test uses an oscillating
   potential with two more parameters than $\Lambda$CDM captures most of the
   preference ($\Delta\chi^{2} = -6.7$, against $-8.5$ for the two-parameter CPL
   form $w_{0}$, $w_{a}$).
-\item It passes the current growth test: its growth rate differs by less than
-  $1\%$ from that of a fluid dark energy with the same expansion history. And it
-  has one distinctive signature: at fixed expansion history, massive clusters are
-  about $3\%$ less abundant than for that fluid. This is a theoretical difference,
-  below the present calibration of cluster masses.
+\item At the six redshifts tested, the velocity observable quoted as
+  $f\sigma_8$ differs by less than $1\%$ from the matched uncoupled
+  models. For the CPL reconstruction a spherical-collapse estimate
+  suggests about $3\%$ fewer massive clusters. This estimate still
+  needs numerical calibration.
 \end{itemize}
 
 \section*{What it does not do}
 
-Three limits are known, and each has its own chapter.
+Three limits recur in the book.
 \begin{itemize}
-\item \textbf{The value of $\Lambda$.} The potential contains the cosmological
-  constant; it does not explain it. Every attempt explored for this book ---
-  global constraints linking $\Lambda$ to the mimetic dust, everpresent-$\Lambda$
-  models from causal sets, curvature invariants, quantum-cosmological
-  measures --- either fails against the data or reduces to a tautology. These
-  negative results are reported, because they close doors that others might
-  otherwise spend years opening.
-\item \textbf{The Hubble tension.} The dark clock does not resolve it: the late-
-  and early-time modifications of the potential that were tested give
-  $H_{0}$ between $68$ and $69$\,km/s/Mpc. A non-minimal coupling $F(\varphi)R$
-  reduces the tension to about $2.6\sigma$ with an approximate treatment of the
-  microwave background, at the price of a new function.
-\item \textbf{Inside haloes.} A clock that is single-valued in the smooth universe
-  becomes multivalued where dark matter streams cross, inside every halo. There
-  the dark clock is an effective description of cold dark matter, not a
-  microscopic one. Higher-derivative regularisations exist; small-scale structure
-  restricts the simplest of them to roughly $\gamma \lesssim 1$--$2\times 10^{-10}$.
+\item \textbf{The value of $\Lambda$.} The potential can contain a
+  constant. Even when a constant arises through integration its value
+  remains free. None of the prescriptions examined in Chapter~9 gives
+  a robust prediction of the observed density.
+\item \textbf{The Hubble tension.} The minimal examples tested do not
+  reconcile the distance fits with SH0ES once early changes are checked
+  against the spectra. A non-minimal coupling $F(\varphi)R$ reduces the
+  separation to about $2.6\sigma$ in an approximate treatment of the CMB.
+\item \textbf{Inside haloes.} Once trajectories cross, a single smooth
+  clock cannot describe the distinct velocities at the same point.
+  For one higher-derivative extension, small-scale estimates suggest
+  $\gamma\lesssim(1\text{--}2)\times10^{-10}$ under the assumptions of
+  Chapter~8. Its stability remains a separate question.
 \end{itemize}
 
 \section*{Ideas held at arm's length}
@@ -202,35 +189,38 @@ Two further ideas run through the book, and both are marked for what they are.
 \item That the conformal mode is tied to the entanglement of causal diamonds
   (Chapter~10). The naive pointwise form of the idea,
   $e^{4\sigma} = \Sent/\Sbek$, fails for reasons the chapter explains. What
-  survives is a theorem: along the cosmic expansion, the weighted energy of a
-  comoving ball and the horizon entropy of its edge grow in a ratio fixed by the
-  trace of the stress tensor, which for the Hubble diamond is
+  survives is a classical identity in flat FLRW. Differentiate the
+  weighted energy with respect to $A/(4G)$ along a comoving ball, then
+  evaluate at physical radius $H^{-1}$. The result is
   $\mathcal{I} = (1-3w_{\rm tot})/10$. Reading that ratio as a fraction of
   entanglement is a conjecture$^{\dag}$, and so is the statement that it never
   decreases, which the data can test.
 \item Simple numbers built from the dimension of space, such as
   $\cos^{2}(\arcsin 1/\sqrt{3}) = 2/3$, appear close to some measured quantities.
   Where they do, they are reported as numerical coincidences$^{\ast}$, and where
-  the data have moved away from them --- the dark-energy fraction, $0.697 \pm 0.004$
+  the data have moved away from them --- the flat $\Lambda$CDM vacuum fraction, $0.697 \pm 0.004$
   with DESI DR2 and the CMB, is not $2/3$ --- this is said.
 \end{itemize}
 
-\section*{What would break it}
+\section*{What would test it}
 
-The dark clock is a falsifiable description, and it is worth naming in advance
-the observations that would end it.
+Each observation below tests a particular assumption. The consequences
+range from losing a motivation to excluding the minimal model.
 \begin{itemize}
 \item \textbf{Dark energy turns out to be a cosmological constant} with
   increasing precision. The dark clock survives --- it contains $\Lambda$CDM --- but
   its main achievement, a natural account of the DESI signal, would evaporate.
-\item \textbf{The total equation of state crosses $w=-1$.} The clock with a
-  positive dust density cannot do this.
-\item \textbf{Cluster counts}, once masses are calibrated to the per-cent level,
-  follow a fluid dark energy at fixed expansion history and show no deficit of
-  the predicted size.
-\item \textbf{Dark matter has a sound speed} well above the few kilometres per
-  second that the regularised clock allows, or measurable self-interactions,
-  which the clock's dust does not have.
+\item \textbf{The total equation of state crosses $w=-1$.}
+  In flat general relativity with positive total density, non-negative
+  clock dust and ordinary matter satisfying $\rho+p\ge0$, this is
+  impossible. A crossing inferred for a fitted dark-energy component
+  is a different test.
+\item \textbf{Cluster counts} could challenge a specific reconstruction
+  if a calibrated prediction at fixed expansion and matched initial
+  conditions were inconsistent with the observed counts.
+\item \textbf{Intrinsic pressure or self-interactions} of the dark
+  matter in the single-stream regime would challenge the minimal dust
+  interpretation.
 \item \textbf{A dark-matter particle is detected} in the laboratory with the
   abundance needed to make up the cosmological dark matter. The dark clock would
   then be, at best, a description of the remaining dark energy.
@@ -256,9 +246,9 @@ imagination is allowed to run ahead of the equations.
 
 Most chapters end with a section called \emph{The calculations}, which gives the
 derivations line by line and can be skipped on a first reading. A single appendix
-describes the data, the likelihood and the code needed to reproduce every number.
-Each identity marked ``checked'' has
-been verified with computer algebra.
+describes the data, likelihood and companion code. The accompanying
+scripts check selected identities and numerical examples. Repeating the
+observational fits requires the data and the corresponding likelihoods.
 
 \vspace{1em}
 \begin{flushright}

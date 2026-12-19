@@ -13,10 +13,10 @@ The places that have already collapsed receive less of it.''
 
 \noindent
 Linear theory barely tells the dark clock from a standard dynamical dark energy
-(Chapter~\ref{ch:growth}). Collapsed objects do better. This chapter derives the one
-quantity for which the energy exchange leaves a difference of more than $2\%$ at
-fixed expansion history: massive galaxy clusters are about $3\%$ less abundant than
-for an uncoupled dark energy. A unified dark fluid was already found to give fewer
+(Chapter~\ref{ch:growth}). In the spherical-collapse calculation,
+the clock reconstruction gives roughly $3\%$ fewer massive clusters
+than CPL at the same expansion history. A unified dark fluid was
+already found to give fewer
 massive haloes, by a few per cent, with a Press--Schechter estimate~\cite{KouLewis2025};
 the calculation here follows the mass exchanged inside the collapsing region.
 
@@ -48,9 +48,9 @@ $8\pi G\rho/3$ and $m = \rho r^3$:
   \ddot r &= -\frac{m_{\rm old}+m_{\rm inj}}{2r^2} + V\,r - \rho_r\,r,\\
   \dot m_{\rm inj} &= -\dot V\,r^3 .
 \end{align}
-The second equation is the local exchange law: the injected mass grows in proportion to
-the proper volume $r^3$. It is exact before shell crossing and a hypothesis afterwards
-(Section~\ref{sec:clusters-robust}). Each dark-clock background is compared with its
+The second equation uses the proper volume of the top-hat, approximated by
+$4\pi r^3/3$ in the weak-field limit. The local source law holds in a
+smooth single stream (Section~\ref{sec:clusters-robust}). Each background is compared with its
 uncoupled twin, the model with the same $H(z)$ and a conserved dust
 (Chapter~\ref{ch:growth}): the CPL fit for the reconstruction, and the twin built from
 the fitted background for the cosine potential. Integrating from the linear regime to
@@ -59,11 +59,11 @@ collapse gives three results.
 \begin{itemize}
 \item \textbf{Cluster masses} change little. The mass exchanged inside the collapsing
   region is $-0.5$ to $-1.1\%$ at collapse for the reconstruction and $-0.3$ to
-  $-0.8\%$ for the cosine, while the background dust has gained $39\%$ and $45\%$:
-  collapsed regions capture almost none of the dust added since $z\approx0.8$.
-\item \textbf{The baryon fraction} of clusters therefore stays within about $1\%$ of
-  its early value, the one the CMB measures, although the cosmic mean dust density
-  has risen.
+  $-0.8\%$ for the cosine at the four collapse redshifts shown. For
+  comparison the corresponding background excesses relative to conserved
+  dust are $39\%$ and $45\%$ \emph{today}.
+\item \textbf{The baryon fraction} changes by about $1\%$ or less in this
+  calculation with conserved baryons. Gas loss and feedback are omitted.
 \item \textbf{The abundance} of massive clusters, computed with the Sheth--Tormen mass
   function, is lower than that of the twin (Figure~\ref{fig:clusters}):
 \end{itemize}
@@ -96,18 +96,15 @@ relative to CPL. Dashed: cosine potential relative to its twin.}
 
 Two limitations must be stated.
 
-\paragraph{Clusters are multi-stream.} Inside a halo the clock becomes multivalued
-(Chapter~\ref{ch:haloes}), and the field equation of a single clock no longer says
-how the exchange with the potential is shared between streams. The calculation
-assumes a multi-stream completion in which each stream carries its own clock and
-exchanges energy at the homogeneous rate per unit proper volume. In such a
-completion the clocks of different streams differ by
-$\Delta\varphi/t\sim|\Phi|/c^2 - v^2/2c^2$, which is $10^{-6}$ for galaxies and
-$10^{-5}$ for clusters, and for potentials that vary over a Hubble time the exchange
-rate changes by the same relative amount. Uniform injection is then accurate to
-$10^{-5}$. The smallness of the offsets does not, however, derive the prescription: a
-conservation law for the multi-stream regime is needed, and uniform injection after
-shell crossing is a hypothesis.
+\paragraph{Clusters are multi-stream.} A single clock has only one
+velocity at each regular point. After streams cross, the field equation
+no longer tells us how to distribute the exchange. We assume that the
+\emph{total} source per unit proper volume remains $-\dot V$. Assigning
+the full source to each overlapping stream would count that volume
+several times. Weak-field differences in clock rates are of order
+$|\Phi|/c^2+v^2/(2c^2)$, typically around $10^{-5}$ for clusters.
+They do not bound the uncertainty in this prescription. Even a small
+time offset can give a large fractional change near a zero of $\dot V$.
 
 \paragraph{Spherical collapse is an approximation.} The figures above are the
 output of a semi-analytic calculation, with a theoretical mass function. Simulations
@@ -117,18 +114,17 @@ prediction (Chapter~\ref{ch:limits}, research directions).
 % -----------------------------------------------------------------------------
 \section{Observability}\label{sec:clusters-obs}
 
-A $3\%$ shift in the abundance of massive clusters is below the current uncertainty of
-cluster cosmology (about $\pm7\%$ for eROSITA~\cite{eROSITA2024}). Whether surveys such
-as Euclid and LSST can reach it depends on the selection function, on the scatter of
+A theoretical abundance shift cannot be compared directly with a survey's
+error on a cosmological parameter~\cite{eROSITA2024}. Whether surveys
+such as Euclid and LSST can detect it depends on the selection function, on the scatter of
 the relation between mass and observable, and on the mass calibration, none of which
 is modelled here. The test is clean in principle: fix $H(z)$ from BAO and supernovae,
 then compare the measured counts with those of an uncoupled dark energy with the same
 history.
 
 \begin{keyresult}
-\textbf{Signature.} At fixed expansion history, the theoretical abundance of haloes
-with $M>3\times10^{14}\,M_\odot/h$ is $2$ to $4\%$ lower in the dark clock than for an
-uncoupled dark energy, and the deficit grows with mass. It is the only observable
-studied in this book for which the energy exchange leaves a difference of more than
-$2\%$ at fixed expansion.
+\textbf{Conditional prediction.} For $M>3\times10^{14}\,M_\odot/h$ the
+estimated deficit is $2.8$--$3.7\%$ for the reconstruction and
+$1.3$--$2.5\%$ for the cosine across the four tabulated redshifts.
+The predicted deficit increases with the mass threshold.
 \end{keyresult}

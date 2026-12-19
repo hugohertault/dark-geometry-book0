@@ -40,13 +40,14 @@ tension is larger.
 
 \subsection{Two lessons}
 
-The example carries two lessons that apply unchanged to the dark clock.
+Two features of the example are worth separating.
 \begin{enumerate}
-\item \textbf{The multiplier has a physical meaning.} It is the force the constraint exerts. One never
-  has to specify it in advance, but once the motion is known, it can be measured.
-\item \textbf{A constraint removes some equations and adds others.} The pendulum has one degree of
-  freedom instead of two, but its multiplier is a new quantity with its own equation. Which equations
-  are lost and which are gained is the whole content of the construction.
+\item \textbf{The multiplier has a physical interpretation.}
+  The inward rod force has magnitude $-2\lambda\ell$ in tension.
+  In the clock action the multiplier instead fixes a density.
+\item \textbf{The constraint changes the initial data.} The pendulum
+  has one independent position coordinate. In the field theory we
+  must count the added variables as well as the constraints.
 \end{enumerate}
 
 % -----------------------------------------------------------------------------
@@ -62,7 +63,7 @@ $g^{\mu\nu}p_\mu p_\nu = -m^2$, so $S$ obeys the relativistic Hamilton--Jacobi e
 \begin{equation}
   g^{\mu\nu}\,\partial_\mu S\,\partial_\nu S = -m^2 .
 \end{equation}
-Define $\varphi = S/m$ (up to a sign chosen so that $\varphi$ increases to the future). Then
+For future-directed momentum choose $\varphi=-S/m$, so that $\varphi$ increases to the future. Then
 \begin{equation}
   g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi = -1 .
 \end{equation}
@@ -100,8 +101,8 @@ flat spacetime. It is a first hint that a constrained clock field naturally desc
 
 \paragraph{Two crossing streams.} Take one stream moving right and one moving left. At points where
 both are present, two particles with different clocks are at the same place, and no single function
-$\varphi(x)$ can describe both. The constraint can only describe a \emph{single-stream} flow. When
-streams cross, which gravity makes inevitable inside every galaxy, the description breaks down. This is
+$\varphi(x)$ can describe both velocities. The smooth constraint describes
+one irrotational stream. Its breakdown at shell crossing is
 the subject of Chapter~\ref{ch:haloes}.
 
 % -----------------------------------------------------------------------------
@@ -126,10 +127,10 @@ Write $\varepsilon = -2\lambda$ and $u_\mu = -\partial_\mu\varphi$. Then
   T_{\mu\nu} = \varepsilon\,u_\mu u_\nu,\qquad \nabla_\mu(\varepsilon u^\mu) = 0 .
 \]
 This is precisely the energy--momentum tensor of dust with density $\varepsilon$ and four-velocity $u^\mu$,
-and the conservation law of its particle number. The multiplier, like the tension of the pendulum, is
-determined by the motion and has a physical meaning: it is the energy density of the dust. Its value is
-set by initial conditions, which is why the amount of dark matter in the dark clock is an integration
-constant rather than a parameter of the theory.
+and the continuity equation for its rest density. In this convention
+the multiplier determines the density through $\varepsilon=-2\lambda$.
+Its initial profile is part of the data. In a homogeneous universe the
+conserved dust amplitude is an integration constant.
 
 \subsection{Adding a potential}
 
@@ -152,43 +153,43 @@ we had a theory in which only the combination $\ddot x = 0$ is imposed. The solu
 $x = x_0 + y_0t$, but now $y_0$ appears as a constant of integration rather than as a variable with
 its own equation.
 
-In field theory the same thing happens with more structure. If an equation is removed from a system
-but an identity relates its derivative to the others, the identity guarantees that the removed
-quantity is conserved. It reappears as a constant if it is a number, or as a function transported
-along a flow if it depends on position.
+In a field theory an identity may force a quantity to be constant
+throughout spacetime, or an evolution equation may transport initial
+data along a flow. Which happens depends on the equations one retains.
 
 \subsection{Applied to gravity}
 
-In general relativity, the identity is the contracted Bianchi identity, and the equation that can be
-removed is the trace equation. Chapter~\ref{ch:clock} shows the two cases:
+Chapter~\ref{ch:clock} distinguishes two constructions.
 \begin{itemize}
-\item if the spacetime volume is fixed globally (unimodular gravity), the trace returns as a
-  \emph{constant}, the cosmological constant;
-\item if the conformal mode is tied to a clock field (mimetic gravity), the trace returns as a
-  \emph{function} carried along the clock's flow, the dust density $\varepsilon$.
+\item In unimodular gravity the trace-free Einstein equations, matter
+  conservation and the contracted Bianchi identity leave a constant,
+  identified with the cosmological constant.
+\item In mimetic gravity a new scalar constraint gives a dust density
+  whose evolution follows a continuity equation, with a source if
+  the potential varies.
 \end{itemize}
-The dark matter and dark energy of this book are, in this sense, the integration constants and
-functions of the trace equation.
+A prescribed potential remains an input of the action.
 
 % -----------------------------------------------------------------------------
 \section{Counting degrees of freedom}
 
-General relativity has two propagating degrees of freedom: the two polarisations of gravitational
-waves. The mimetic construction adds one. It is not a wave, because the constraint removes the
-kinetic term of $\varphi$ that would make it propagate: perturbations of the dust have zero sound speed
-and simply fall. It is a degree of freedom in the sense of the initial data: one must specify the
-dust density everywhere at the start, as for any cold dark matter.
+The mimetic construction adds a scalar degree of freedom to the two
+gravitational wave polarisations. The action contains a derivative
+term multiplied by $\lambda$. Its constraint fixes the norm of the
+gradient. The minimal dust has zero sound speed, so density perturbations
+can grow without propagating as ordinary acoustic waves.
 
-The construction contains no phantom component. A phantom field has $w<-1$ and a negative kinetic
-energy. The clock field has no kinetic term at all, and with $\varepsilon\ge0$ and $V\ge0$ its fluid stays
-between $w = -1$ and $w = 0$. The energy density of its dust is positive if it is positive initially and
-$V$ does not drain it below zero; both conditions are checked in every fit of this book, over the range of
-the data. These are conditions on the background, not a stability analysis of the full theory.
+For $\varepsilon\ge0$, $V\ge0$ and $\varepsilon+V>0$ one has
+$-1\le w_\varphi=-V/(\varepsilon+V)\le0$. A variable potential can
+drain the dust, so positivity must be checked throughout the chosen
+history. The negative well explored in Chapter~9 lies outside the
+assumption $V\ge0$. These background conditions alone cannot establish
+stability of perturbations.
 
 \begin{keyresult}
-\textbf{What to retain.} A Lagrange multiplier enforces a constraint and measures the force it exerts.
+\textbf{What to retain.} A Lagrange multiplier enforces a constraint. Its physical meaning depends on the action.
 The constraint $g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi = -1$ is the Hamilton--Jacobi equation of free
-particles, so its solutions are clocks carried by free-falling dust, and its multiplier is that dust's
-density. A potential turns the clock into a time-dependent vacuum energy that exchanges energy with the
-dust. The description holds as long as the dust moves in a single stream.
+particles. Its smooth solutions give clocks carried by free-falling dust
+with density $-2\lambda$. A potential adds a vacuum term that can exchange
+energy with the dust. The description requires single-stream flow.
 \end{keyresult}

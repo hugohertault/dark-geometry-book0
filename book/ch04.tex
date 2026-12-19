@@ -12,11 +12,10 @@ It does not ask how the total is divided.''
 \bigskip
 
 \noindent
-The expansion history tests the dark clock through its background. The growth of
-structure tests it through its perturbations. This chapter shows that, at the
-precision of current redshift-space-distortion data, the dark clock grows structure
-as a standard dynamical dark energy with the same expansion history does, to within
-$1\%$ in the growth rate and $2\%$ in the density perturbation, and explains why.
+The expansion history tests the dark clock through its background. The growth of structure
+tests its perturbations. At the sampled redshifts our examples agree
+with their uncoupled counterparts to within $1\%$ in the velocity observable
+$f\sigma_8$ and $2\%$ in the absolute density perturbation.
 The reason --- the \emph{dark degeneracy} --- also explains why a naive comparison of
 ``$\sigma_8$'' values would be misleading.
 
@@ -25,7 +24,8 @@ The reason --- the \emph{dark degeneracy} --- also explains why a naive comparis
 
 In the gauge where the clock is the time coordinate ($\delta\varphi = 0$, the
 synchronous gauge comoving with the dust), the potential is exactly homogeneous,
-$\delta V = 0$. The linear equations for the dust contrast $\delta_c$, the baryon
+$\delta V = 0$. On sub-horizon scales after decoupling, neglecting radiation
+perturbations and relative baryon motion, the linear equations for the dust contrast $\delta_c$, the baryon
 contrast $\delta_b$ and the perturbed expansion rate $\delta\theta$ are
 (Chapter~\ref{ch:clock}, Section~\ref{sec:clock-perturbations})
 \begin{align}
@@ -37,8 +37,8 @@ contrast $\delta_b$ and the perturbed expansion rate $\delta\theta$ are
 \end{align}
 Two features matter.
 
-\paragraph{The extra term is a relabelling.} The term $\Gamma\delta_c$ in
-\eqref{eq:growth-c} looks like a new effect, but it is not. The \emph{absolute}
+\paragraph{The exchange and the mean density.} The term $\Gamma\delta_c$ in
+\eqref{eq:growth-c} reflects the evolving mean density. The \emph{absolute}
 perturbation of the dust density obeys
 \begin{equation}
   \frac{d}{dt}\big(a^3\,\bar\varepsilon\,\delta_c\big) = -a^3\,\bar\varepsilon\,\delta\theta,
@@ -49,9 +49,10 @@ changes the mean density $\bar\varepsilon$, and therefore the \emph{relative} co
 $\delta_c$, without changing the absolute density perturbation $\delta\varepsilon$
 directly.
 
-\paragraph{No scale dependence.} There is no pressure term and no sound speed. The
-dust clusters identically on all scales, and gravity is not modified: the dark clock
-has no Jeans scale, no fifth force, and no scale-dependent effective Newton constant.
+\paragraph{No scale dependence.} The minimal clock has zero sound speed.
+In the approximation above the growth equations contain no wavenumber.
+There is no pressure-supported Jeans scale or direct fifth force from
+the clock. The initial spectrum can still depend on scale.
 
 % -----------------------------------------------------------------------------
 \section{The dark degeneracy}\label{sec:growth-degeneracy}
@@ -69,8 +70,7 @@ the same background by construction. Their perturbations differ only through the
 way the exchanged energy is distributed: in the dark clock it is uniform per proper
 volume when it is exchanged, and is then carried by the dust; in the twin the dark
 energy does not cluster at all on sub-horizon scales. In linear theory these two
-statements are almost the same, and the growth histories coincide to within two per
-cent. Chapter~\ref{ch:clusters} shows where they differ more: in the non-linear
+statements are almost the same, and the absolute density perturbations in our examples agree to within two per cent at the redshifts tabulated below. Chapter~\ref{ch:clusters} shows where they differ more: in the non-linear
 regime of collapsed objects.
 
 % -----------------------------------------------------------------------------
@@ -131,9 +131,10 @@ labels. The meaningful comparison is at the level of observables.
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Why the dark clock does not explain a low $S_8$}]
 A lower clustering amplitude than predicted by the CMB was reported for several years
-by weak-lensing surveys. The dark clock cannot produce it in its minimal form: it has
-no sound speed and no scale-dependent gravity, so it cannot suppress small-scale power.
-Adding a higher-derivative term $\gamma(\Box\varphi)^2$ gives the dust a sound speed,
+by weak-lensing surveys. In the fitted minimal examples, the exchange
+changes the gravitational source only slightly at fixed expansion. There
+is no pressure cutoff that selectively suppresses small scales.
+Adding the term $(\gamma/2)(\Box\varphi)^2$ gives the dust a sound speed,
 but the value needed to lower $S_8$ would erase the small-scale structure seen in the
 Lyman-$\alpha$ forest (Chapter~\ref{ch:cutoff}). The question has in any case lost
 much of its urgency: the final Kilo-Degree Survey analysis finds an $S_8$ consistent
@@ -145,9 +146,9 @@ with Planck~\cite{KiDS2025}.
 
 \begin{itemize}
 \item The dark clock has no sound speed and no modification of gravity; its dust
-  clusters like CDM on all scales.
+  has no intrinsic linear Jeans scale before shell crossing.
 \item The energy exchange changes the mean dust density directly, and the absolute
-  perturbations only indirectly. At fixed expansion history the growth rate differs
+  perturbations only indirectly. At fixed expansion history the velocity observable differs
   from that of an uncoupled dark energy by less than $1\%$, and the density
   perturbation by less than $2\%$.
 \item Current redshift-space-distortion data do not distinguish the two. Weak

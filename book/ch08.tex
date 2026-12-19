@@ -13,12 +13,12 @@ The dark clock would keep erasing them.''
 
 \noindent
 The simplest extension of the dark clock adds a higher-derivative term
-$\tfrac{\gamma}{2}(\Box\varphi)^2$ to the action. It does not prevent caustics
-(Chapter~\ref{ch:haloes}) and does not produce viable cores
-(Chapter~\ref{ch:regularise}), but it does something distinctive on small scales: it
-gives the dust a sound speed, and the resulting cutoff in the matter power spectrum
-\emph{grows with time}. This chapter derives that behaviour and uses it to estimate
-how large $\gamma$ can be.
+$\tfrac{\gamma}{2}(\Box\varphi)^2$ to the action. The homogeneous
+example in Chapter~\ref{ch:haloes} still collapses. The linear scalar
+equation nevertheless suggests a distinctive effect. In a fluid
+description with constant sound speed the comoving cutoff length
+\emph{grows with time} during matter domination. We estimate its size
+and the range of $\gamma$ it would probe.
 
 % -----------------------------------------------------------------------------
 \section{Sound speed and Jeans scale}\label{sec:cutoff-jeans}
@@ -27,7 +27,11 @@ With $\gamma\ne0$ the dark-clock dust acquires a sound speed~\cite{CMV2014,Mirza
 \begin{equation}
   c_s^2 = \frac{\gamma}{2-3\gamma}.
 \end{equation}
-Below its Jeans length, pressure prevents collapse. The comoving Jeans wavenumber is
+A positive squared speed for $0<\gamma<2/3$ does not by itself give
+a healthy scalar. The simple action has a perturbative stability
+problem~\cite{Ijjas2016}. We use a phenomenological Jeans equation
+to estimate the cutoff. Balancing the dust's own gravity against
+the pressure term gives the comoving wavenumber
 \begin{equation}
   k_J = \sqrt{\tfrac{3}{2}\Omega_c}\,\frac{aH}{c_s},
 \end{equation}
@@ -46,7 +50,7 @@ contrast of the dust.
 \begin{table}[t]
 \centering
 \caption{Half-mode mass $M_{\rm hm}$ [$M_\odot/h$] of the cutoff induced by
-$\gamma(\Box\varphi)^2$.}
+$(\gamma/2)(\Box\varphi)^2$ in the linear fluid approximation.}
 \label{tab:hm}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{lcccc}
@@ -70,22 +74,23 @@ is the thermal-relic limit $M_{\rm hm}<3\times10^7\,M_\odot/h$ of~\cite{Enzi2021
 \label{fig:cutoff}
 \end{figure}
 
-The scaling is $M_{\rm hm}\propto\gamma^{3/2}$, with a growth by a factor of about $14$
-between $z=6$ and $z=0$. This sign is the signature of the model. For warm dark matter
-the cutoff is set by free streaming in the early universe and $M_{\rm hm}$ is constant;
-for fuzzy dark matter the Jeans mass \emph{decreases} as $a^{-3/4}$. A cutoff that grows
-with time is specific to a dust with a constant sound speed, such as the dark clock with
-$\gamma$.
+For small positive $\gamma$, $M_{\rm hm}\propto\gamma^{3/2}$ and
+grows by a factor of about $14$ between $z=6$ and today. A thermal
+relic has an approximately fixed late comoving transfer cutoff.
+The instantaneous Jeans mass of fuzzy dark matter decreases as
+$a^{-3/4}$ in matter domination. These measures are related but
+distinct. Other constant-sound-speed fluids can also give a growing cutoff.
 
 % -----------------------------------------------------------------------------
-\section{How large can $\gamma$ be?}\label{sec:cutoff-bound}
+\section{How large can \texorpdfstring{$\gamma$}{gamma} be?}\label{sec:cutoff-bound}
 
 For a thermal relic, satellite counts, strong gravitational lenses and the
 Lyman-$\alpha$ forest together require $M_{\rm hm}<3\times10^7\,M_\odot/h$ at $95\%$
-confidence~\cite{Enzi2021}, a limit that applies mostly at $z\approx3$--$6$. Applying it
-to the evolving cutoff of Table~\ref{tab:hm} at $z = 3$ and $z = 6$ gives
+confidence~\cite{Enzi2021}. The probes span different epochs. As
+illustrations, matching the evolving mass in Table~\ref{tab:hm} to
+that threshold at $z=3$ and $z=6$ gives
 \begin{equation}
-  \gamma\lesssim1.3\text{--}2.2\times10^{-10},\qquad
+  \gamma\lesssim(1.3\text{--}2.2)\times10^{-10},\qquad
   c_s\lesssim2.4\text{--}3.2\ \text{km/s},\qquad
   c_s^2\lesssim10^{-10}.
   \label{eq:gammabound}
@@ -94,27 +99,28 @@ This is an indicative range rather than a bound, for three reasons. The publishe
 limit assumes a thermal cutoff fixed in time, and its confidence level does not carry
 over to a cutoff that moves. The half-mode mass used here comes from the linear
 contrast of the dust, taken as a proxy for the transfer function of total matter. And
-the abundance of haloes below a moving Jeans mass has not been simulated: haloes
-formed early stay above the local Jeans mass, so only late accretion is affected. The
-range is about ten times lower than what one gets by requiring linear growth to
-survive to $k = 10\,h$/Mpc ($\gamma\lesssim2\times10^{-9}$).
+the abundance of haloes below a moving Jeans mass has not been simulated
+here. The survival and accretion of objects that formed before the cutoff
+reached their mass are nonlinear questions.
 
-\paragraph{Consistency with the CMB.} The Planck bound on the sound speed of generalised
+\paragraph{Consistency with the CMB.} A Planck constraint on the sound speed of generalised
 dark matter, $c_s^2<3.21\times10^{-6}$ at $99.7\%$
-confidence~\cite{TKS2016,KoppSkordisThomas2016}, comes from CMB scales only. Small-scale
-structure probes much smaller scales and points to the much lower
-range~\eqref{eq:gammabound}. The two are consistent, and we use
-$c_s^2\lesssim10^{-10}$ as a working value wherever a sound speed of the dust matters.
+confidence~\cite{TKS2016,KoppSkordisThomas2016}, applies to a different
+fluid parametrisation. The illustrative values in~\eqref{eq:gammabound}
+are numerically smaller. A CMB test of this extension would require its
+own perturbation equations and likelihood.
 
 % -----------------------------------------------------------------------------
 \section{Consequences}\label{sec:cutoff-consequences}
 
-\paragraph{No help with $S_8$.} Lowering the clustering amplitude to $S_8\approx0.79$
-would need $\gamma\approx3\times10^{-7}$, which erases $99\%$ of the power at
-$k\ge3\,h$/Mpc at $z=3$ and is excluded by the Lyman-$\alpha$ forest
-(Figure~\ref{fig:s8lya}). Within the range \eqref{eq:gammabound} the effect is
-negligible: $\Delta S_8 = 1.2\times10^{-4}$ for $\gamma = 10^{-9}$ and $1.2\times10^{-5}$
-for $\gamma = 10^{-10}$.
+\paragraph{Little leverage on $S_8$.} In this numerical example,
+lowering $S_8$ to about $0.79$ takes $\gamma\sim3\times10^{-7}$ and
+strongly suppresses power on Lyman-$\alpha$ scales at $z=3$
+(Figure~\ref{fig:s8lya}). A likelihood analysis of the forest would
+be needed for a formal exclusion. The estimated changes in magnitude
+are $|\Delta S_8|=1.2\times10^{-5}$ at $\gamma=10^{-10}$ and
+$1.2\times10^{-4}$ at $10^{-9}$, already above the indicative range
+in the latter case.
 
 \begin{figure}[t]
 \centering
@@ -131,8 +137,8 @@ $\gamma = 10^{-10}$, $M_{\rm hm}(z=0.5) = 8.1\times10^7\,M_\odot/h$, inside the 
 lenses probe~\cite{Nadler2026}. Simulations are needed to quantify the observable effect.
 
 \begin{keyresult}
-\textbf{Indicative range.} $\gamma\lesssim1$--$2\times10^{-10}$, equivalently
-$c_s\lesssim3$\,km/s, from small-scale structure, with the caveats stated above. If
-$\gamma$ is non-zero, the small-scale cutoff grows with time, unlike that of warm or
-fuzzy dark matter.
+\textbf{Indicative range.} Matching the thermal benchmark at the two
+chosen epochs suggests upper scales of $(1.3$--$2.2)\times10^{-10}$
+for $\gamma$, or roughly $2$--$3$\,km/s for $c_s$. A statistical limit
+would require a model-specific analysis.
 \end{keyresult}

@@ -2,7 +2,7 @@
 % Master file. Compile with: pdflatex main (three times)
 % (c) Hugo Hertault 2026, MIT License
 \documentclass[11pt,openany]{book}
-\usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in,headheight=15pt]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{mathpazo}
@@ -108,5 +108,7 @@ License.\\[1em]
 \appendix
 \input{appendix_data}
 \backmatter
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{References}
 \input{bibliography}
 \end{document}

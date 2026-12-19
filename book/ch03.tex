@@ -22,13 +22,13 @@ rather than reconstructed, actually do so?
 % -----------------------------------------------------------------------------
 \section{Data and method}\label{sec:exp-method}
 
-\paragraph{The likelihood.} All background fits in this book use the same
+\paragraph{The likelihood.} The reference fits of this chapter use the same
 likelihood, implemented in the open code that accompanies it~\cite{Hertault2026c}.
 \begin{itemize}
 \item \textbf{BAO}: DESI DR2~\cite{DESI2025}, the ratios $D_V/r_d$, $D_M/r_d$ and
   $D_H/r_d$ at seven effective redshifts, with their full covariance.
 \item \textbf{Supernovae}: the $1590$ light curves of the Pantheon+
-  compilation~\cite{Brout2022} with $z>0.01$, with the absolute magnitude
+  compilation~\cite{Brout2022} with $z_{\rm HD}>0.01$, with the absolute magnitude
   marginalised analytically. Cepheid distances are not used.
 \item \textbf{CMB}: Planck 2018 distance priors on the shift parameter $R$, the
   acoustic multipole $\ell_A$ and $\omega_b$~\cite{Chen2019}, with $n_s$
@@ -64,34 +64,29 @@ $1580$ (calibrator flag removed) & free & $-7.56$ & $-6.06$\\
 \end{tabular}}
 \end{table}
 
-\paragraph{Why distance priors suffice.} Compressed CMB likelihoods are reliable
-when a model changes only the late-time background and leaves pre-recombination
-physics and early perturbations untouched. Both hold for the dark clock as used
-here. Every potential fitted in this chapter has $V\lesssim\rho_{\rm crit,0}$, so
-$V/\rho_{\rm tot}\lesssim2\times10^{-9}$ at recombination; and before the energy
-exchange becomes active, the dust has zero sound speed and $\delta V = 0$, so its
-perturbations obey the CDM equations exactly. The priors then encode the acoustic
-scale and the distance to last scattering. They do not contain the information of
-the CMB that depends on late-time growth, namely CMB lensing and the late
-integrated Sachs--Wolfe effect, to which a late exchange of energy can contribute;
-these are not tested in this book. The approximation would also fail for an
-early-time potential; Chapter~\ref{ch:limits} treats that case with a Boltzmann
-code and the CMB spectra.
+\paragraph{Scope of the distance priors.} For the late-time benchmarks
+the potential contributes at most a few parts in $10^9$ at recombination.
+The exchange is then negligible, and the early dust follows the CDM
+equations to excellent accuracy. The compressed CMB likelihood is useful
+for the acoustic scale and distance to last scattering in that regime.
+It does not test the predicted lensing spectrum or late integrated
+Sachs--Wolfe effect. The inverse-square potential is an exception even
+at early times. For that model the distance-prior fit is only a diagnostic.
+Chapter~\ref{ch:limits} uses CMB spectra for a separate early-time example.
 
 \paragraph{Integration.} The background is integrated in $\ln a$ with the exact
 solution of the exchange equation, $a^3\varepsilon = \mathcal{C} - \int a^3\dot V\,dt$
-(Chapter~\ref{ch:clock}). Checks: a constant potential gives $\chi^2 = 1422.01$, the
-$\Lambda$CDM value; the exact integral is reproduced to $2\times10^{-3}$ for a
+(Chapter~\ref{ch:clock}). The constant-potential fit returns $\chi^2=1422.01$,
+within $0.02$ of the reference. The exact integral is reproduced to $2\times10^{-3}$ for a
 potential linear in $t$; the growth rate of $\Lambda$CDM is recovered to $1\%$.
 
 % -----------------------------------------------------------------------------
-\section{$\Lambda$CDM is contained}\label{sec:exp-lcdm}
+\section{\texorpdfstring{$\Lambda$}{Lambda}CDM is contained}\label{sec:exp-lcdm}
 
-With $V = V_0$, the dark clock is $\Lambda$CDM exactly: the dust dilutes as $a^{-3}$
+With $V=V_0$ the background is exactly that of $\Lambda$CDM: the dust dilutes as $a^{-3}$
 with an amplitude set by the integration constant $\mathcal{C}$, and $V_0$ is the
 cosmological constant. The fit returns $\chi^2 = 1422.01$, indistinguishable from
-the $\Lambda$CDM reference. Whatever else the dark clock does, it starts from the
-best simple model of cosmology and loses nothing.
+the $\Lambda$CDM reference within the numerical accuracy of the fit.
 
 % -----------------------------------------------------------------------------
 \Needspace{12\baselineskip}
@@ -99,12 +94,12 @@ best simple model of cosmology and loses nothing.
 
 \subsection{Reconstruction: a consistency check}
 
-Because $\varphi = t$, any expansion history can be realised by a suitable $V(t)$
+The reconstruction theorem lets us realise the specified CPL history with $V(t)$
 (Chapter~\ref{ch:clock}, consequence~4). Reproducing the CPL fit,
 $\chi^2 = 1413.50$, is therefore true by construction, and it is \emph{not} by itself
 evidence for the dark clock. The non-trivial content of the reconstruction lies
-elsewhere: the dust density required stays \emph{positive} at all times, so this
-expansion is realised by a single field with $-1<w_\varphi\le0$.
+elsewhere. Throughout the fitted past the two reconstructed densities are
+positive, and $-1<w_\varphi\le0$.
 
 \begin{figure}[t]
 \centering
@@ -120,21 +115,21 @@ $w=-1$ at $z = 0.37$; the total dark fluid of the dark clock stays above it.}
 \begin{table}[t]
 \centering
 \caption{Potential and dust in the dark-clock reconstruction of the CPL fit;
-$\rho_c\propto a^{-3}$ is the conserved dust of that fit. The dust density stays
-positive everywhere (its minimum is $0.37$ of the total density), so $w_\varphi>-1$
-at all times.}
+$\rho_c\propto a^{-3}$ is the conserved dust of that fit. In the range
+shown, $\varepsilon/\rho_{\rm tot}$ falls to $0.367$ today. Far into
+radiation domination the dust fraction tends to zero.}
 \label{tab:exp-recon}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{cccc}
 \toprule
 $z$ & $V/\rho_{\rm crit,0}$ & $\varepsilon/\rho_c$ & energy flow\\
 \midrule
-3     & 0.560 & 0.993 & dust $\to$ potential\\
+3     & 0.561 & 0.993 & dust $\to$ potential\\
 1     & 0.768 & 0.958 & dust $\to$ potential\\
 0.783 & 0.775 & 0.955 & reversal (maximum of $V$)\\
-0.5   & 0.758 & 0.970 & potential $\to$ dust\\
+0.5   & 0.759 & 0.970 & potential $\to$ dust\\
 0.367 & 0.736 & 1.000 & potential $\to$ dust ($w_{\rm DE} = -1$)\\
-0.2   & 0.687 & 1.090 & potential $\to$ dust\\
+0.2   & 0.686 & 1.091 & potential $\to$ dust\\
 0     & 0.584 & 1.394 & potential $\to$ dust\\
 \bottomrule
 \end{tabular}}
@@ -143,17 +138,15 @@ $z$ & $V/\rho_{\rm crit,0}$ & $\varepsilon/\rho_c$ & energy flow\\
 \subsection{Reading the reconstruction}
 
 Figure~\ref{fig:exp-recon} and Table~\ref{tab:exp-recon} show the two regimes.
-Before $z\approx0.8$ the potential grows by drawing on the dust: an observer who
-assumes standard CDM sees a dark energy that grows, that is, a phantom
-($w_{\rm DE}<-1$, Eq.~\eqref{eq:wDE-apparent}). After $z\approx0.8$ the potential
-decreases and returns energy to the dust: the same observer sees a dark energy with
-$w_{\rm DE}>-1$. Two events should be kept apart. The potential is maximal, and
-the energy flow reverses, at $z = 0.783$, where the dust is lowest relative to the
+As the universe expands, the potential first draws energy from the dust.
+The potential reaches its maximum and the energy flow reverses
+at $z = 0.783$, where the dust is lowest relative to the
 reference, $\varepsilon/\rho_c = 0.955$. The CPL dark energy crosses $w = -1$ later,
 at $z = 0.367$, where $\varepsilon = \rho_c$. Today the dust density exceeds the
 reference dust by $39\%$, and the comoving dust mass $a^3\varepsilon$ has grown by
-$46\%$ since its minimum. The apparent crossing of the phantom divide is the
-consequence of a reversal of the energy flow inside one field.
+$46\%$ since its minimum. Between the two events the dust is already
+recovering, yet it still falls short of the reference. The observer who
+assumes conserved CDM therefore still infers $w_{\rm DE}<-1$.
 
 This is a genuine advantage over the simplest alternative. A single quintessence
 field cannot cross $w=-1$ without a pathology; the dark clock never needs to,
@@ -172,7 +165,7 @@ does not remove it.
 % -----------------------------------------------------------------------------
 \section{Potentials chosen in advance}\label{sec:exp-potentials}
 
-The genuine test is to fix the \emph{form} of the potential before looking at the
+A more restrictive test is to fix the \emph{form} of the potential before looking at the
 data, and to ask how well each family fits. Table~\ref{tab:exp-pot} and
 Figure~\ref{fig:exp-pot} summarise the results.
 
@@ -189,8 +182,8 @@ from the total.}
 Potential & Added scale & $\Delta\chi^2$ vs $\Lambda$CDM & $w_{\rm eff}(z=0)$\\
 \midrule
 $V = 0$ & none & $+10\,276$ & no acceleration\\
-$V = 3\alpha/\varphi^2$ (scale-free) & none & $>+5\times10^3$ for all $\alpha$ & --\\
-$V = m^2\varphi^2/2$ & $m\approx2.2H_0$ & $+986$, $\varepsilon<0$ & $-1.7$\\
+$V = 3\alpha/\varphi^2$ (scale-free) & none & $>+5\times10^3$ (scan) & --\\
+$V = m^2\varphi^2/2$ & $[m]={\rm time}^{-2}$ & $+986$, $\varepsilon<0$ & $-1.7$\\
 $V = V_0$ & $V_0\sim\rho_{\rm crit}$ & $0$ & $-1$\\
 $V = V_0(\varphi/t_0)^n$ & $V_0\sim\rho_{\rm crit}$ & $-0.1$ & $-0.99$\\
 $V = V_0 e^{-\varphi/\tau}$ & $V_0\sim\rho_{\rm crit}$, $\tau\approx9/H_0$ & $-1.0$ & $-0.97$\\
@@ -211,19 +204,21 @@ $\Lambda$CDM (symmetric logarithmic scale).}
 
 \paragraph{No potential, no acceleration.} Without a potential the dark clock is pure
 dust, and the universe decelerates; this is excluded by $\Delta\chi^2>10^4$ (the
-fit is driven to $\omega_c = 0.199$ and $h = 0.47$). Some vacuum energy is needed, as
-in every model.
+fit is driven to $\omega_c = 0.199$ and $h = 0.47$). Dust alone cannot
+supply the negative pressure required in this model.
 
-\paragraph{The only scale-free potential is excluded.} $V = 3\alpha/\varphi^2$ is the
-only potential that introduces no new scale: since $\varphi = t$, it is
-$V\propto1/t^2\propto H^2$. In an era where $a\propto t^p$ it keeps
-$V/\rho_{\rm tot} = \alpha/p^2$ constant, $4\alpha$ in the radiation era and
-$9\alpha/4$ in the matter era, so it cannot become dominant only recently. The fit
-gives $\Delta\chi^2>+5\times10^3$ for every $\alpha>0$, with a minimum of
+\paragraph{The scale-free test.} In units $8\pi G=1$, a nonzero homogeneous
+potential of the clock alone with no other scale has the form
+$V=3\alpha/\varphi^2$. With the origin at the big bang, $V\propto t^{-2}$.
+It tracks $H^2$ exactly during power-law expansion, $a\propto t^p$.
+Then $V/\rho_{\rm tot}=\alpha/p^2$, or $4\alpha$ in the radiation limit
+and $9\alpha/4$ in the matter limit. The scan over positive $\alpha$
+gives $\Delta\chi^2>5\times10^3$, with a minimum of
 $+5.8\times10^3$ near $\alpha = 5\times10^{-3}$ that requires a negative dust density
 in the radiation era; as $\alpha\to0$ the fit returns to the dust-only universe.
-This is the dark-clock analogue of a vacuum energy that tracks the Hubble rate, and
-it fails for the same reason (Chapter~\ref{ch:limits}).
+The negative dust already rules out that best fit on the positive-density
+branch. The large distance residuals do not provide a calibrated significance
+for models with modified early physics.
 
 \paragraph{The benchmark: an oscillating potential.} The axion-like potential
 \begin{equation}
@@ -251,13 +246,13 @@ potential, with three more parameters, does even better: $\Delta\chi^2 = -12.6$,
 a bump of width $0.16$\,Gyr centred at $t = 7.0$\,Gyr ($z\approx0.8$) and $2.4$ times
 as high as the constant term. This optimum lies on the boundary $\varepsilon = 0$ of
 the physical domain: for a short time the potential absorbs essentially all the
-dust. A feature this narrow, at the edge of the allowed domain, is fitting
-individual BAO points. We regard it as over-fitting and do not use it.
+dust. Such a narrow feature can fit individual BAO points. We treat it as
+a risk of over-fitting and do not use it.
 
 \begin{keyresult}
-Every potential that fits the data contains an amplitude of order $\rho_{\rm crit,0}$
-and a duration of order $t_0$. The dark clock \emph{unifies} dark matter and dark
-energy and gives a reading of the DESI signal without a phantom component; it does
+Our successful smooth, time-dependent benchmarks introduce a density of
+order $\rho_{\rm crit,0}$ and a time scale comparable to $t_0$. The clock
+gives a reading of the DESI signal without a phantom component. It does
 not \emph{explain} the dark-energy scale.
 \end{keyresult}
 
@@ -265,32 +260,32 @@ not \emph{explain} the dark-energy scale.
 \section{Density and curvature}\label{sec:exp-density}
 
 The critical density today is $\rho_{\rm crit}\simeq8.8\times10^{-27}$\,kg\,m$^{-3}$,
-about five protons per cubic metre, of which $4.8\%$ are baryons. How the rest is
-split between dark matter and dark energy is a matter of convention: $26\%/70\%$ in
-$\Lambda$CDM and $37\%/58\%$ in the dark-clock reconstruction of the CPL fit --- for
-nearly \emph{the same universe}, with expansion histories that the data barely
-distinguish. This is the dark degeneracy at the level of the
-background: gravity measures only the total.
+about five proton masses per cubic metre. Baryons account for about $4.8\%$
+of the critical density. Today's split between cold dark matter and dark
+energy depends on the model. The reference $\Lambda$CDM fit gives about
+$26\%/70\%$, the clock reconstruction about $37\%/58\%$. The exact
+background degeneracy holds between the latter and its CPL twin. Within
+the clock model itself, the dark pressure fixes $V$ and the remaining
+density fixes $\varepsilon$.
 
 With free spatial curvature, the likelihood of this book gives
 $\Omega_k = 0.0026\pm0.0011$ for $\Lambda$CDM and $0.0018\pm0.0013$ for CPL; the
 combination of DESI DR2 with the full CMB gives
 $\Omega_k = 0.0023\pm0.0011$~\cite{ChenZaldarriaga2025}. The dark clock makes no
-prediction for curvature; it reappears in Chapter~\ref{ch:limits} as the only scale
-that could make a relation between the amplitude of the dust and the vacuum energy
-testable.
+prediction for curvature. In Chapter~\ref{ch:limits} curvature gives an
+additional scale against which to compare dust and vacuum.
 
 % -----------------------------------------------------------------------------
 \section{Summary}
 
 \begin{itemize}
-\item With a constant potential the dark clock is $\Lambda$CDM ($\chi^2 = 1422.01$).
+\item Constant $V$ gives the $\Lambda$CDM background ($\chi^2 = 1422.01$).
 \item It can realise the expansion of the CPL fit with a single field and a positive
   dust density: the dust feeds the potential until $z\approx0.8$ and is fed by it
   afterwards, and the total dark fluid never crosses $w=-1$.
 \item Among potentials chosen in advance, an oscillating potential with two more
   parameters than $\Lambda$CDM captures most of the preference of the data
-  ($\Delta\chi^2 = -6.7$, against $-8.5$ for CPL); the only scale-free potential is
-  excluded.
+  ($\Delta\chi^2 = -6.7$, against $-8.5$ for CPL). The inverse-square
+  potential fails the tests described above.
 \item The dark-energy scale is an input of the potential, not an output.
 \end{itemize}

@@ -36,16 +36,16 @@ With $N = \ln a$ as time variable and $\Theta\equiv\delta\theta/H$, the system b
   \frac{d\delta_b}{dN} &= -\Theta,\\
   \frac{d\Theta}{dN} &= -\Big(2 + \frac{d\ln H}{dN}\Big)\Theta - \frac32\,\frac{\bar\varepsilon\delta_c + \bar\rho_b\delta_b}{H^2}, &&
 \end{align}
-where densities are in units of $H^2$ ($8\pi G/3$ absorbed, so that $4\pi G\rho = \frac32\rho$). Initial
+where each density in this system denotes $(8\pi G/3)\rho_{\rm physical}$. Initial
 conditions at $a = 10^{-2}$ are the matter-era growing mode, $\delta_c = \delta_b = a$, $\Theta = -a$.
 
-\subsubsection{The $\Lambda$CDM limit}
+\subsubsection{The \texorpdfstring{$\Lambda$}{Lambda}CDM limit}
 
-For $\Gamma = 0$ and $\delta_b = \delta_c = \delta$, eliminating $\Theta$ gives
+Returning to $8\pi G=1$, set $\Gamma=0$ and $\delta_b=\delta_c=\delta$. Eliminating $\Theta$ gives
 \[
   \ddot\delta + 2H\dot\delta = \tfrac12\bar\rho_m\,\delta = 4\pi G\bar\rho_m\,\delta,
 \]
-the standard growth equation. In $\Lambda$CDM its growing solution is the Heath integral
+the standard growth equation. In dust plus $\Lambda$, neglecting radiation, its growing solution is the Heath integral
 \[
   D(a)\propto H(a)\int_0^a\frac{da'}{\big(a'H(a')\big)^3}.
 \]
@@ -60,24 +60,31 @@ consistent with the standard $0.55$.
 In the Newtonian gauge, $ds^2 = -(1 + 2\Psi)dt^2 + a^2(1 - 2\Phi)d\vec x^{\,2}$, the difference
 $\Phi - \Psi$ is sourced by the anisotropic stress, the traceless part of $T^i{}_j$. The clock contributes
 $\varepsilon u^iu_j - V\delta^i{}_j$. The second term is isotropic. The first is quadratic in the velocity
-perturbation $u^i$, hence second order. At linear order the clock has no anisotropic stress, so
+perturbation $u^i$, hence second order. If other anisotropic stresses, including those of free-streaming radiation, can be neglected, the linear result is
 \[
   \Phi = \Psi .
 \]
 Light deflection is governed by $\Phi + \Psi$ and dynamics by $\Psi$; with no slip both are fixed by the
 Poisson equation $k^2\Phi = -\frac12a^2\,\delta\rho$ (comoving-gauge $\delta\rho$, $8\pi G = 1$). In the
 language of modified-gravity tests, $\mu = \Sigma = 1$: the dark clock is general relativity with a
-particular dark fluid. Any detection of $\mu\neq1$ or $\Sigma\neq1$ on linear scales would exclude it.
-
+particular dark fluid. The reference density must include the full clustering
+source. Using an assumed conserved dust density can mimic a departure from
+unity even within general relativity.
 % -----------------------------------------------------------------------------
 \subsection{What is observable}\label{app:growth-obs}
 
-\subsubsection{Three quantities that coincide in $\Lambda$CDM}
+\subsubsection{How density and velocity are related}
 
-In $\Lambda$CDM three quantities are proportional to each other at each time: the relative matter
-contrast $\delta_m$, the absolute density perturbation $\delta\rho = \bar\rho_m\delta_m$, and the velocity
-divergence $-\delta\theta$. When the dark matter exchanges energy with a homogeneous component they
-separate, and only two of them are observable.
+For a single growing mode in $\Lambda$CDM the relative contrast, the
+absolute perturbation and the velocity divergence have simple conversion
+factors. In the clock model define $\bar\rho_m=\bar\varepsilon+\bar\rho_b$
+and $\delta_m=\delta\rho/\bar\rho_m$. The linear equations give
+\[
+ \frac{d\delta_m}{d\ln a}
+ =-\frac{\delta\theta}{H}+\frac{\dot V}{H\bar\rho_m}\,\delta_m .
+\]
+The two terms explain why a velocity measurement and the logarithmic
+growth rate of the relative contrast can tell different stories.
 \begin{itemize}
 \item \textbf{The gravitational potential}, and through it lensing, responds to $\delta\rho$, through the
   Poisson equation.
@@ -91,11 +98,10 @@ separate, and only two of them are observable.
 
 The cosine model of Section~\ref{app:exp-cosine} makes the point vividly. After $z = 0.63$ the potential
 gives energy back to the dust, uniformly per unit proper volume, and the mean dust density rises to
-$45\%$ above a conserved CDM by $z = 0$. The absolute perturbation $\delta\rho$ is unaffected by this
-uniform addition, so the relative contrast $\delta_m$ is diluted. The ``growth rate'' defined from it,
-$d\ln\delta_m/d\ln a$, becomes \emph{negative} today ($-1.29$), as if structures were dissolving. Nothing of
-the kind happens: the velocities and the potentials grow normally, within $2\%$ of $\Lambda$CDM.
-
+$45\%$ above a conserved CDM by $z = 0$. The source cancels from the equation for the absolute perturbation, while the
+evolving mean density still affects compression. At present the cosine model
+has $d\ln\delta_m/d\ln a\simeq-1.30$. The increasing comoving mass dilutes
+the contrast even as peculiar velocities continue to converge.
 The same effect produces the alarming labels quoted in Chapter~\ref{ch:growth}: if the whole dust is
 called dark matter, $\Omega_m\simeq0.42$ and the relative amplitude gives ``$\sigma_8$''$\,= 0.62$ for the
 reconstruction ($0.43$ and $0.59$ for the cosine). These are statements about a convention. A survey that
@@ -106,18 +112,20 @@ itself, which this book does not compute.
 % -----------------------------------------------------------------------------
 \subsection{Why the clock and an uncoupled fluid nearly agree}\label{app:growth-degeneracy}
 
-Compare the dark clock with a model that has the same background but uncoupled CDM and a dark-energy
-fluid with sound speed $c_s = 1$. In the second model the dark energy is smooth on sub-horizon scales
-($\delta_{\rm DE}\sim(aH/k)^2\delta_m$) and the matter obeys
+In the uncoupled comparison we impose the same expansion history
+and neglect dark-energy clustering on sub-horizon scales. This
+smooth-component approximation does not prescribe how a microscopic
+fluid would traverse $w=-1$. Its conserved CDM obeys
 \[
   \frac{d}{dt}\big(a^3\delta\rho_c\big) = -a^3\bar\rho_c\,\delta\theta .
 \]
 In the dark clock the same equation holds with $\bar\varepsilon$ in place of $\bar\rho_c$
 (Section~\ref{app:perturbations}). The two differ only by the factor $\bar\varepsilon/\bar\rho_c$ in front of
-the compression term. Physically: in both models the exchanged energy is homogeneous when it is created,
-but in the clock it is carried by the dust and is subsequently compressed with it, whereas in the fluid
-model it stays smooth.
-
+the compression term. The twin has no transfer. In the clock model,
+newly added dust is initially homogeneous on a clock slice and subsequently
+participates in compression. We treat the smooth twin as a sub-horizon
+benchmark. At a crossing of $w=-1$ a microscopic prescription would be
+needed for its dark-energy perturbations.
 For the histories fitted in this book, $\bar\varepsilon/\bar\rho_c$ lies between $0.95$ and $1$ for all
 $z>0.37$ and rises only in the last four billion years. While the ratio is below one there is less dust to
 compress, and $\delta\rho$ falls behind that of the twin, by up to $1.7\%$ at $z = 0.3$--$0.5$; once the

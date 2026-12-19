@@ -16,15 +16,15 @@ The idea that started the Dark Geometry programme was not mimetic gravity. It wa
 the intuition that the conformal mode of spacetime --- its local scale --- might
 be tied to information: to how much entanglement a region holds, compared with
 the most it could hold. This chapter takes that intuition seriously and asks what
-survives when it is made precise. The results summarised here are derived in full,
-with symbolic checks, in~\cite{Hertault2026a,Hertault2026b}.
+survives when it is made precise. The calculations are given at the end
+of the chapter. Related formulations appear in~\cite{Hertault2026a,Hertault2026b}.
 
 The answer has four parts. The simplest version, a pointwise law between the
 conformal factor and an entropy ratio, does not survive
-(Section~\ref{sec:info-pointwise}). What does survive is a theorem of general
-relativity: along the expansion of the universe, the ratio between the growth of
-the weighted energy of a comoving ball and the growth of its horizon entropy is
-fixed by the trace of the stress tensor
+(Section~\ref{sec:info-pointwise}). What survives is an identity in flat
+Friedmann cosmology. Follow a comoving ball and ask how its weighted energy
+changes per unit change in the area of its boundary, measured in units of
+$4G$. The answer involves the stress tensor's trace
 (Sections~\ref{sec:info-trace}--\ref{sec:info-equilibrium}). Reading that ratio as
 a fraction of entanglement requires a separate postulate, which is stated as a
 conjecture and whose weaknesses are listed. Applied to the dark clock, the ratio
@@ -33,8 +33,9 @@ that the data can test (Sections~\ref{sec:info-closure}--\ref{sec:info-secondlaw
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-The \emph{trace identity} of Section~\ref{sec:info-equilibrium} is a theorem: it
-follows from Einstein's equations and has been checked by computer algebra. The
+The \emph{trace identity} of Section~\ref{sec:info-equilibrium} follows
+from the specified weight, total conservation and the Einstein equations
+in a spatially flat Friedmann spacetime. The
 \emph{stationarity principle} that would turn it into a statement about
 entanglement, and the \emph{monotonicity} of Section~\ref{sec:info-secondlaw}, are
 conjectures$^\dag$. No result of Chapters~2--9 depends on this chapter.
@@ -46,34 +47,37 @@ conjectures$^\dag$. No result of Chapters~2--9 depends on this chapter.
 Four results, all established, make the intuition reasonable.
 
 \paragraph{Black-hole entropy.} A black hole carries an entropy proportional to the
-area of its horizon, $S_{\rm BH} = A/4G$~\cite{Bekenstein1973,Hawking1975}. The
-information content of a region of spacetime is bounded by an area, not a volume.
+area of its horizon, $S_{\rm BH}=A/(4G)$, in semiclassical Einstein
+gravity~\cite{Bekenstein1973,Hawking1975}. Extending this entropy to
+an arbitrary boundary requires an extra assumption.
 
-\paragraph{The area law of entanglement.} In any quantum field theory the vacuum
-entanglement entropy of a region scales with the area of its boundary,
+\paragraph{The area law of entanglement.} For smooth boundaries in many
+local field theories in $D>2$, the leading vacuum divergence scales as
 $S_{\rm ent} = \eta A/\epsilon^{D-2} + \dots$, where $\epsilon$ is an ultraviolet
-cutoff~\cite{Bombelli1986,Srednicki1993}. The coefficient is not universal and
-diverges as $\epsilon\to0$. If gravity is induced by the matter fields, the
-Bekenstein--Hawking entropy is itself entanglement entropy, with the cutoff
-identified with the Planck length~\cite{Jacobson1994}.
+cutoff~\cite{Bombelli1986,Srednicki1993}. Its coefficient depends on
+the fields and regulator. Induced gravity suggests a link between this
+term and the gravitational entropy~\cite{Jacobson1994}. A regulator
+alone does not establish equality.
 
-\paragraph{Ryu--Takayanagi.} In holographic theories, the entanglement entropy of a
-boundary region equals the area of the minimal bulk surface anchored on it,
-divided by $4G$~\cite{RT2006}. Spacetime connectivity in the bulk is tied to
+\paragraph{Ryu--Takayanagi.} For static holographic states with a
+classical Einstein bulk dual, the leading boundary entropy is the area
+of the homologous minimal surface divided by $4G$~\cite{RT2006}. Bulk connectivity is tied to
 entanglement on the boundary~\cite{VanRaamsdonk2010}.
 
-\paragraph{Tensor networks.} Networks such as MERA, built to represent the ground
-states of critical systems, reproduce the area law and have the discrete geometry
-of a hyperbolic space~\cite{Swingle2012}: an explicit, if schematic, example of
-geometry emerging from a pattern of entanglement.
+\paragraph{Tensor networks.} In a scale-invariant MERA the layers
+of coarse graining suggest a discrete hyperbolic geometry~\cite{Swingle2012}.
+For a critical chain the entropy of an interval can grow logarithmically
+with its length. The example illustrates how entanglement can encode
+geometry.
 
 \noindent
 And one more, which will turn out to be the key:
 
 \paragraph{Gravity as thermodynamics.} Einstein's equation can be derived from the
-Clausius relation $\delta Q = T\,dS$ applied to all local Rindler horizons, with
-$S\propto A$~\cite{Jacobson1995}, and from the stationarity of the entanglement
-entropy of small causal diamonds at fixed volume~\cite{Jacobson2016}.
+Clausius relation $\delta Q=T\,dS$ on local Rindler horizons under local
+equilibrium assumptions~\cite{Jacobson1995}. Entanglement equilibrium
+gives a related first-order argument for small balls at fixed volume,
+with further assumptions for nonconformal fields~\cite{Jacobson2016,CGM2016}.
 
 % -----------------------------------------------------------------------------
 \section{Why a pointwise law fails}\label{sec:info-pointwise}
@@ -94,18 +98,18 @@ prevent this from being a law of physics.
   $\Delta S \le \Delta\langle K\rangle$~\cite{Casini2008}, apply to differences from
   the vacuum, not to the total entropy, which the vacuum carries at zero energy.
 \item \textbf{The numerator is not scale-invariant.} With a physical cutoff the area
-  term scales as $e^{2\sigma}$ under a rescaling of the metric. Treating $S_{\rm ent}$
-  as a quantity of conformal weight zero, which \eqref{eq:pointwise} implicitly
-  does, is not justified; only relative entropies and other UV-finite quantities
-  are conformally invariant.
-\item \textbf{The ratio does not compose simply.} For independent regions, entropies
-  add and Bekenstein bounds add: the ratio of the union is a weighted average of the
-  two ratios, not their product. No algebraic structure on the ratio follows from
-  composition.
-\item \textbf{The left-hand side is not a scalar.} With $\det\hat g = -1$,
-  $e^{4\sigma} = \sqrt{-g}$ is a density. Equating it to a scalar is invariant only
-  under volume-preserving diffeomorphisms: the relation has the structure of
-  unimodular gravity, with a prescribed volume form~\cite{BarvinskyKamenshchik2017}.
+  term scales as $e^{2\sigma}$ under a uniform metric rescaling in four
+  dimensions. One must specify how the region, state, regulator and
+  reference energy change. UV finiteness alone does not imply invariance.
+\item \textbf{Composition requires extra data.} Entropies add for a
+  product state. Even if one adds two separately assigned bounds,
+  the resulting ratio is a weighted average. The bound for a larger
+  enclosing region depends on its own size.
+\item \textbf{The volume element needs a reference.} The quotient of
+  two volume densities is a scalar if both transform. Setting
+  $\det\hat g=-1$ in fixed coordinates and dropping the reference
+  leaves $\sqrt{-g}$, a density. A covariant ratio requires a reference
+  metric or volume form~\cite{BarvinskyKamenshchik2017}.
 \end{enumerate}
 
 \noindent
@@ -140,8 +144,8 @@ does not make $\Lambda$ the constant mode of $\sigma$, a point taken up in the
 next section. It does tell us where to look:
 
 \begin{keyresult}
-A statement that constrains the conformal mode beyond general relativity must be a
-statement about the trace. Anything else over-determines Einstein's equation.
+A variation of scale probes the trace of the metric equations. In this
+chapter we ask what information it gives about the undetermined constant.
 \end{keyresult}
 
 \noindent
@@ -158,7 +162,7 @@ family, which exists in any Friedmann universe.
 
 % -----------------------------------------------------------------------------
 \Needspace{12\baselineskip}
-\section{A trace identity for comoving diamonds}\label{sec:info-equilibrium}
+\section{A trace identity for comoving balls}\label{sec:info-equilibrium}
 
 A homothety of the whole metric at fixed $\Lambda$ is not a symmetry: if $g$ solves
 the vacuum equation with $\Lambda$, then $b^2g$ solves it with $\Lambda/b^2$. There
@@ -172,67 +176,72 @@ be probed without leaving the solutions of Einstein's equations.
 
 \subsection{The weighted energy and its conformal weights}
 
-Consider a causal diamond in $D$ spacetime dimensions whose edge is a sphere of
-radius $\ell$ bounding a ball $B$ of volume $V$ and area $A$, and let $\zeta$ be the
-conformal Killing vector that preserves the diamond, normalised to unit surface
-gravity.
+Take a ball $B$ on a spatially flat slice in $D>2$ spacetime dimensions.
+Its proper radius is $\ell$, volume $V$ and boundary area $A$.
+When the two null tips lie within the conformal patch, the ball defines
+a complete causal diamond. The spatial integral below makes sense even
+when the patch ends before a tip is reached.
 
-\paragraph{The modular Hamiltonian.} For a conformal field theory in the vacuum, the
-modular Hamiltonian of a ball is local~\cite{HislopLongo1982,CHM2011}:
+\paragraph{The modular Hamiltonian.} For a Minkowski vacuum ball in a
+conformal field theory, the modular Hamiltonian has the following local
+stress-tensor form up to an additive constant~\cite{HislopLongo1982,CHM2011}:
 \begin{equation}
   K = 2\pi\int_B \frac{\ell^2 - r^2}{2\ell}\,T_{00}\,dV .
   \label{eq:modularK}
 \end{equation}
-The weight $(\ell^2-r^2)/2\ell$ is the norm of $\zeta$. The statement extends to the
-conformal vacuum of any conformally flat spacetime, for a diamond of any size, and
-Friedmann universes are conformally flat~\cite{CHM2011,JacobsonVisser2019}. $K$ is
-dimensionless --- it is a product $\beta E$ --- so the normalisation of time cancels
-in it.
+The weight is the norm of the diamond's conformal Killing vector on the
+central slice, normalised to unit surface gravity. A conformal map can
+transport the vacuum construction where the map and state are defined.
+State-independent terms drop out of vacuum-subtracted expectations.
+In units $\hbar=c=1$, $K$ is dimensionless.
 
 \paragraph{Definition.} For an arbitrary stress tensor, \eqref{eq:modularK} is taken
-as the \emph{definition} of the weighted energy of the ball, with $T_{00}$ the total
-energy density, vacuum included. It is $2\pi$ times the conformal Killing energy.
-For a conformal field it is the modular Hamiltonian. For other matter it is not
-known to be: for small balls this is an assumption~\cite{Jacobson2016,CGM2016,Speranza2016},
-and for cold matter in a large ball the modular weight is $2\pi(\ell - r)$ rather than
-$2\pi(\ell^2-r^2)/2\ell$~\cite{Hertault2026e}. The identity below is a statement
-about the weighted energy; how far it is a statement about modular Hamiltonians is
-a separate question, taken up in Section~\ref{sec:info-reading}.
+as the \emph{definition} of the weighted energy. We use the total
+rest-frame density $T_{\mu\nu}u^\mu u^\nu$, including vacuum energy,
+on a cosmic-time slice. This choice retains an absolute vacuum term
+that cancels from a modular energy difference. For massive fields the
+conformal kernel need not be the modular kernel, even approximately
+outside its domain of validity~\cite{Jacobson2016,CGM2016,Speranza2016,Hertault2026e}.
+Section~\ref{sec:info-reading} returns to that distinction.
 
 \paragraph{Weights.} Using $\langle r^2\rangle_B = (D-1)\ell^2/(D+1)$, a uniform density
 gives $K = 2\pi\rho V\ell/(D+1)$. What happens to $K$ when the ball is dilated,
 $\ell = e^\sigma\hat\ell$, depends on what is done with the fluid. If the ball is
 simply enlarged in the same homogeneous state, $\rho$ is constant and
-$dK/d\sigma = DK$ for every fluid. If the fluid is transported adiabatically,
-$d\rho/d\sigma = -(D-1)(\rho+p)$, then $K\propto e^{[1-(D-1)w]\sigma}$: the weight is
-$D$ for the vacuum, $1$ for dust and $0$ for radiation, and summing over components
+$dK/d\sigma=DK$ for every component. For a separately conserved fluid
+$d\rho/d\sigma=-(D-1)(\rho+p)$, hence
+$d\ln K/d\sigma=1-(D-1)w$ when $K>0$. A constant $w$ gives a power law.
+The weights are $D$ for vacuum, $1$ for dust and $0$ for radiation.
+Using conservation for the total fluid gives
 \begin{equation}
   \frac{dK}{d\sigma} = \frac{2\pi\ell V}{D+1}\big(\rho - (D-1)p\big)
   = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big).
   \label{eq:dKdsigma}
 \end{equation}
 The two prescriptions agree for the vacuum and for no other equation of state. The
-appearance of the trace is a property of adiabatic transport, not of the dilatation
-alone; it needs only the conservation of the \emph{total} stress tensor, whatever
-the exchanges of energy between components.
+appearance of the trace follows from conservation of the
+\emph{total} stress tensor along the expanding flow. The components
+can exchange energy.
 
 \subsection{The identity}
 
 In a spatially flat Friedmann universe, on a slice of constant cosmic time, the
 flat-ball formula $K = 2\pi\rho V\ell/(D+1)$ holds exactly for a comoving ball of any
-proper radius $\ell = a\chi_0$, and the Bekenstein--Hawking entropy of its edge is
-$S_{\rm BH} = A/4G$.
+proper radius $\ell=a\chi_0$. Write $S_{\rm BH}=A/(4G)$ for the
+geometric area variable. A generic comoving sphere is not a horizon.
+We include any constant $\Lambda$ on the matter side as vacuum energy.
 
 \begin{theorem}[Trace identity]\label{thm:tracelaw}
 Along the flow of a comoving ball in a spatially flat Friedmann solution of
-Einstein's equations in $D$ dimensions,
+Einstein's equations in $D>2$ dimensions, on an interval with $H\ne0$,
 \begin{equation}
   \mathcal{I}\equiv\frac{dK}{dS_{\rm BH}}
   = \frac{8\pi G\,\ell^2\,(-T^\mu{}_\mu)}{(D-2)(D^2-1)}
   = \frac{R\,\ell^2}{2(D^2-1)},
   \label{eq:tracelaw}
 \end{equation}
-for any size $\ell$ of the ball and any matter content. In four dimensions
+for any radius within the flat slice and any homogeneous isotropic
+source obeying total conservation. In four dimensions
 $\mathcal{I} = R\ell^2/30$.
 \end{theorem}
 
@@ -260,8 +269,8 @@ potential of the dark clock do.
 
 \paragraph{3. Radiation does not contribute.} A component with $p = \rho/(D-1)$ that
 is separately conserved has a constant $K$ along the flow. This is conditional on
-adiabatic transport, which the flow provides, and it concerns a classical traceless
-fluid: the trace anomaly of quantum fields in a curved background is a separate
+the continuity equation for that component and concerns a classical
+traceless fluid. The trace anomaly of quantum fields in a curved background is a separate
 contribution to $T^\mu{}_\mu$, which enters like any other.
 
 \paragraph{4. The Hubble radius.} In four dimensions $R = 6(\dot H + 2H^2)$, and for
@@ -271,10 +280,17 @@ the comoving ball that has the Hubble radius at a given time, $\ell = 1/H$,
   = \frac{1-q}{5},
   \label{eq:I-w}
 \end{equation}
-with $q$ the deceleration parameter: $0$ for radiation, $1/10$ for dust and $2/5$
-for de Sitter space. From here on, $\mathcal{I}$ without further specification
-denotes this \emph{trace ratio of the Hubble diamond}
+with $q$ the deceleration parameter. The values of $\mathcal I$ are
+$0$ for radiation, $1/10$ for dust and $2/5$ for de Sitter space.
+Here and below the \emph{Hubble diamond} denotes the ball selected
+by this instantaneous radius, whether or not both tips exist
 (Figure~\ref{fig:app-I}).
+
+The order of operations matters. Differentiate at fixed $\chi_0$,
+then insert $\ell=1/H$ for $H>0$. Following the moving Hubble sphere
+instead would give $K=S_{\rm BH}/5$ by Friedmann's equation and hence
+$dK/dS_{\rm BH}=1/5$ wherever its area changes. In exact de Sitter
+space the moving sphere has constant area and that derivative is undefined.
 
 \medskip
 \noindent
@@ -294,19 +310,20 @@ as the total entropy of the static patch. None is supplied here.
 \paragraph{Not a preferred diamond.} De Sitter space of radius $L$ admits flat and
 closed slicings, and the identity can be read on each
 (Table~\ref{tab:dS-families}). In the flat slicing $\mathcal{I} = \tfrac25(\ell/L)^2$,
-which reaches $2/5$ when the ball fills the horizon. In the closed slicing, at the
-moment of time symmetry, $\mathcal{I}$ rises from the same small-ball value to $2$
-on the horizon and equals $1$ at $\ell = 0.956\,L$. The families agree for small
-balls and separate at the curvature scale; none places the value one on the
-horizon. The only ratio that does is the Smarr ratio of Jacobson and
-Visser~\cite{JacobsonVisser2019},
+which reaches $2/5$ at $\ell=L$. In the closed slicing we take the
+limit along comoving balls as the expansion rate tends to zero at
+time symmetry. The limiting ratio rises from the same small-ball
+asymptote to $2$ on the horizon and equals $1$ at $\ell=0.956\,L$.
+A third operation displaces the edge within the time-symmetric slice.
+The geometric Smarr relation of Jacobson and Visser~\cite{JacobsonVisser2019}
+gives a different ratio,
 \begin{equation}
   \mathcal{I}_{\rm S}\equiv\frac{2K_\Lambda}{(D-2)\,S_{\rm BH}},
 \end{equation}
-which equals one exactly on the horizon of the static patch, for every $\Lambda$: in
-four dimensions the weighted vacuum energy of the static patch equals its
-Gibbons--Hawking entropy. It is an identity for a family of solutions in which
-$\Lambda$ scales as $\ell^{-2}$, and it involves no entanglement entropy.
+equal to one on the static-patch horizon. In four dimensions $K_\Lambda$
+there equals the Gibbons--Hawking entropy. This identity holds at
+each $L$. It uses the values of the two quantities, without taking
+a time derivative or postulating stationarity.
 
 \begin{table}[t]
 \centering\small
@@ -316,11 +333,11 @@ value one, and its value for a ball that fills the horizon.}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{llcc}
 \toprule
-Family & Status & $\ell/L$ at ratio $1$ & ratio at $\ell = L$\\
+Family & Operation & $\ell/L$ at ratio $1$ & ratio at $\ell = L$\\
 \midrule
-comoving ball, flat slicing & on-shell & none (formally $1.581$) & $2/5$\\
-comoving ball, closed slicing & on-shell & $0.956$ & $2$\\
-edge displaced in the static patch$^\dag$ & on-shell & $0.877$ & none\\
+flat comoving & derivative & $1.581$ (formal) & $2/5$\\
+closed comoving & limit & $0.956$ & $2$\\
+static patch & edge derivative & $0.877$ & divergent\\
 \midrule
 Smarr ratio $\mathcal{I}_{\rm S}$ & identity & $1$ & $1$\\
 \bottomrule
@@ -328,7 +345,7 @@ Smarr ratio $\mathcal{I}_{\rm S}$ & identity & $1$ & $1$\\
 \end{table}
 
 % -----------------------------------------------------------------------------
-\section{From the identity to entanglement$^\dag$}\label{sec:info-reading}
+\section{From the identity to entanglement\texorpdfstring{$^\dag$}{†}}\label{sec:info-reading}
 
 The identity involves the Bekenstein--Hawking entropy as a geometric quantity. A
 statement about entanglement needs a hypothesis on the entanglement entropy itself.
@@ -337,24 +354,25 @@ has conformal weight $D-2$. Write
 \begin{equation}
   I\equiv 4G\eta ,\qquad S_{\rm ent} = I\,S_{\rm BH}\quad\text{for a pure area law.}
 \end{equation}
-$I = 1$ is the induced-gravity case, where all of the Bekenstein--Hawking entropy is
-entanglement entropy~\cite{Jacobson1994}; $I<1$ means that the entanglement is below
-saturation.
+$I=1$ would match the entire area term to the gravitational entropy,
+as envisaged in some induced-gravity interpretations~\cite{Jacobson1994}.
+The area law by itself supplies no upper bound $I\le1$.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!60,boxrule=0.6pt,
   title={\bfseries Principle$^\dag$ (stationarity along the cosmic flow)}]
-Along the flow of a comoving ball, with a pure area law $S_{\rm ent} = I\,A/4G$
-whose coefficient is constant along the flow, the functional
+At a candidate equilibrium event on a comoving trajectory, assume a
+pure area law $S_{\rm ent}=I\,A/(4G)$ with constant $I>0$ and require
+the following functional to be stationary with respect to $\ln a$.
 \[
   \Phi = K - S_{\rm ent}
 \]
-is stationary.
+Thus $d\Phi/d\ln a=0$ at that event.
 \end{tcolorbox}
 
 \noindent
-By Theorem~\ref{thm:tracelaw} the principle is equivalent to $I = \mathcal{I}$: for
-a given $I$ it selects the comoving balls, and the times, at which the trace ratio
-takes that value. In the flat slicing,
+Where $H\ne0$ the condition is equivalent to $I=\mathcal I$ at that
+event. Imposing it along the entire trajectory would require a constant
+trace ratio for that same ball. In the flat slicing we have
 \begin{equation}
   (D-2)\,S_{\rm ent} = \frac{2\pi\ell V}{D+1}\,\big(-T^\mu{}_\mu\big),
   \qquad
@@ -372,10 +390,11 @@ for a flat ball (Section~\ref{sec:info-trace}). $\Phi$ resembles the free confor
 energy of Jacobson and Visser~\cite{JacobsonVisser2019}, but it is a different
 object.
 
-\paragraph{What follows from it.} For a pure vacuum with positive energy density,
-$\Phi = k\,e^{D\sigma} - s\,e^{(D-2)\sigma}$ has a unique stationary point, a minimum.
-With dust the uniqueness is lost: in four dimensions a second stationary point, a
-local maximum, appears in the range dominated by dust
+\paragraph{What follows from it.} On the unrestricted flat family with
+positive vacuum density, $\Phi=k\,e^{D\sigma}-s\,e^{(D-2)\sigma}$
+has a unique minimum. In four dimensions adding a small amount of
+dust can produce a second stationary point, a local maximum.
+For sufficiently large dust abundance both extrema disappear
 (Section~\ref{app:trace-eq}). For the vacuum, \eqref{eq:I-trace} gives
 \begin{equation}
   \rho_\Lambda = \frac{(D-2)(D^2-1)}{8\pi G D}\,\frac{I}{\ell^2}
@@ -383,23 +402,24 @@ local maximum, appears in the range dominated by dust
 \end{equation}
 This is the form $\rho_\Lambda\propto 1/(G\ell^2)$ proposed by Cohen, Kaplan and
 Nelson~\cite{CKN1999} and used in holographic dark energy~\cite{Li2004},
-$\rho_\Lambda = 3c^2/(8\pi G\ell^2)$ with $c^2 = 5I/2$. In those works $\ell$ is
-identified with a definite cosmological length. Here it is not fixed, so the
-relation is a statement about $\Lambda\ell^2$ and the coefficient depends on the
+$\rho_\Lambda=3c^2/(8\pi G\ell^2)$ with $c^2=5I/2$. The present
+argument supplies no independent infrared length. It constrains
+$\Lambda\ell^2$, and its coefficient depends on the
 weight function. In the same way, if $\ell_{\rm sat}$ is the stationary radius for
 $I = 1$ at the same vacuum density,
 \begin{equation}
   \Big(\frac{\ell}{\ell_{\rm sat}}\Big)^2 = I .
   \label{eq:e2sigma}
 \end{equation}
-Taking the diamond with $I = 1$ as the reference, $\ell = e^\sigma\ell_{\rm sat}$,
-this reads $e^{2\sigma} = I$. That form is a normalisation convention, not a law for
+Writing $\sigma_{\rm ref}=\ln(\ell/\ell_{\rm sat})$, this becomes
+$e^{2\sigma_{\rm ref}}=I$. This is a normalisation convention, not a law for
 a field $\sigma(x)$, and in the flat slicing of de Sitter space the reference lies
 outside the range $\ell\le L$. The exponent $2$ is the difference between the weight
 of the vacuum ($D$) and that of the area ($D-2$): this is what remains of the
 intuition \eqref{eq:pointwise} once the weights are treated correctly. In de Sitter
 space the stationary point with $I = 1$ depends on the family along which the
-principle is imposed (Table~\ref{tab:dS-families}), and never sits on the horizon.
+principle is imposed (Table~\ref{tab:dS-families}). None of the three
+variations in the table gives stationarity at $I=1$ on the horizon.
 
 \paragraph{What does not support it.} Reading $\mathcal{I}$ as the fraction
 $S_{\rm ent}/S_{\rm BH}$ of the total entanglement entropy is not supported by
@@ -407,35 +427,43 @@ computations of that entropy. For a comoving sphere in a Friedmann background th
 leading term is an area law with a cutoff fixed in physical units, with corrections
 that depend on $H\ell$~\cite{MaldacenaPimentel2013,GiataganasTetradis2021}: its
 coefficient is a constant of the theory and does not follow $w_{\rm tot}$. With a
-constant $I$ the principle then holds only for balls of one particular size at each
-time, $\ell^2 = 2(D^2-1)I/R$.
+constant positive $I$ the principle can select only
+$\ell^2=2(D^2-1)I/R$ at an epoch with $R>0$, provided that size
+lies in the chosen domain. There is no positive solution for $R\le0$.
 
-\paragraph{A better-supported reading.} Let $\sigma_\ell$ be the vacuum state of the
-ball and $\hat K$ its modular Hamiltonian with the vacuum value subtracted. For any
-state $\rho_\ell$,
+\paragraph{What relative entropy can tell us.} For a regulated ball
+let $\sigma_\ell$ be the reference state, $\rho_\ell$ the state of
+interest and $\hat K=-\ln\sigma_\ell$. With finite relative entropy,
+write $\Delta$ for subtraction of the reference value. Then
 \begin{equation}
-  \langle\hat K\rangle_{\rho_\ell}
-  = S(\rho_\ell\|\sigma_\ell) + S(\rho_\ell) - S(\sigma_\ell)
+ \Delta\langle\hat K\rangle =
+ S(\rho_\ell\|\sigma_\ell)+\Delta S_\ell .
 \end{equation}
-exactly. Macroscopic matter carries an entropy of order one per particle and a
-weighted energy much larger, so $\langle\hat K\rangle$ is dominated by the relative
-entropy, in agreement with Casini's form of the Bekenstein bound~\cite{Casini2008}.
-If the expansion is adiabatic, the identity reads
+To apply this exact identity along a differentiable family we must
+first identify the matter part $K-K_\Lambda$ with the subtracted
+modular energy. Under that additional assumption,
 \begin{equation}
-  \mathcal{I}\;dS_{\rm BH} = d\big[S(\rho_\ell\|\sigma_\ell) + K_\Lambda\big]:
+ \mathcal I\,dS_{\rm BH}
+ =dS(\rho_\ell\|\sigma_\ell)+d\Delta S_\ell+dK_\Lambda .
 \end{equation}
-the trace ratio is the growth of the distinguishability of the content of the
-diamond from its vacuum, plus the growth of the vacuum term, per unit of horizon
-entropy. This holds to the extent that $K$ is the modular energy, which is
-established for conformal fields. For cold matter in a large ball, if the dust of a
-Friedmann universe responds with the weight $2\pi(\ell-r)$, which has not been
-derived on an evolving background, the dust term is multiplied by $5/4$ and the
-ratio at the Hubble radius becomes
-$(1-3w_{\rm tot})/10 + \Omega_{\rm m}/40$~\cite{Hertault2026e}. The identity itself
-does not depend on this: it concerns the conformal Killing energy.
+Here $K_\Lambda$ is the separately assigned vacuum term.
+Only if $d\Delta S_\ell=0$ (or is negligible at the accuracy sought)
+does the shorter expression follow. Conservation of the mean stress
+tensor and constant thermodynamic entropy per comoving volume do
+not guarantee this property for a reduced quantum state.
+
+For cold matter in a large ball, suppose an incoherent population
+contributes additively with weight $2\pi(\ell-r)$~\cite{Hertault2026e}.
+In three spatial dimensions the average of $\ell-r$ is $\ell/4$,
+compared with $\ell/5$ for the conformal kernel. For separately
+conserved dust this would multiply its contribution by $5/4$ and add
+$\Omega_{\rm m}/40$ to the Hubble-scale ratio. With exchanging dust
+a differently weighted source need not cancel its partner.
+The triangular weight on an evolving background remains a hypothesis.
+The theorem retains its original kernel.
 
 % -----------------------------------------------------------------------------
-\section{The dark clock in the variable $\mathcal{I}$}\label{sec:info-closure}
+\section{The dark clock in the variable \texorpdfstring{$\mathcal{I}$}{I}}\label{sec:info-closure}
 
 In the dark clock (Chapter~\ref{ch:clock}) the potential $V(t)$ is a free function.
 The trace ratio of the Hubble diamond offers a second way to write it. The clock
@@ -447,28 +475,29 @@ solved by
   3\varepsilon = (4 - 10\,\mathcal{I})\,\rho_{\rm tot} - 3\rho_b - 4\rho_r ,
   \label{eq:V-closure}
 \end{equation}
-while the expansion obeys $d(1/H)/dt = 2 - 5\,\mathcal{I}$. This is a change of
-variable, from the function $V(t)$ to the function $\mathcal{I}(t)$. It does not
-predict $\Lambda$, and it adds no information by itself. Its use is that conditions
-on the clock become simple statements about one dimensionless number between $0$
-and $2/5$.
+while $d(1/H)/dt=2-5\,\mathcal I$. Reconstructing $V$ from
+$\mathcal I(t)$ also requires an initial expansion rate and the baryon
+and radiation normalisations. This change of variable alone supplies
+no new dynamics. On the nonnegative branch it gives useful bounds.
 
 \begin{itemize}
 \item \textbf{No phantom.} $\mathcal{I}\le2/5$ is $w_{\rm tot}\ge-1$, that is
   $\dot H\le0$.
 \item \textbf{Positive dust.} $\varepsilon\ge0$ is the stronger condition
-  $\mathcal{I}\le\tfrac25 - \tfrac{3}{10}\Omega_b - \tfrac25\Omega_r$, which is
-  $0.385$ today. The two are different: a universe with $\Omega_b = 0.05$ and
-  $\mathcal{I} = 0.39$ has $w_{\rm tot}>-1$ and $\varepsilon/\rho_{\rm tot} = -1/60$.
+  $\mathcal{I}\le\tfrac25 - \tfrac{3}{10}\Omega_b - \tfrac25\Omega_r$.
+  For example, with $\Omega_b=0.05$ and $\Omega_r=0$ the upper
+  limit is $0.385$. At $\mathcal I=0.39$ we have $w_{\rm tot}>-1$
+  but $\varepsilon/\rho_{\rm tot}=-1/60$.
 \item \textbf{Positive potential.} $V\ge0$ is $\mathcal{I}\ge(1-\Omega_r)/10$.
 \item \textbf{The cosmic history.} $\mathcal{I} = 0.076$ at recombination, $0.100$
   in the matter era, $0.167$ at $z = 1$ and $0.309$ today in the best-fitting
   $\Lambda$CDM model; $0.275$ today for our best-fitting CPL background; $2/5$ in de
   Sitter space (Table~\ref{tab:I-history}).
-\item \textbf{The radiation era.} There $\mathcal{I} = 2V/[5(\rho_r + V)]$: a small
-  ratio means a small potential compared with radiation. It does not exclude an
-  early potential; the limits on early dark-clock mechanisms come from the data
-  (Chapter~\ref{ch:limits}).
+\item \textbf{The radiation era.} Only when the dust and baryon terms
+  can be dropped in both numerator and denominator does
+  $\mathcal I\simeq2V/[5(\rho_r+V)]$. Even a small dust contribution
+  can dominate the trace. A small ratio alone cannot rule out an
+  early potential (Chapter~\ref{ch:limits}).
 \item \textbf{A constant ratio.} If $\mathcal{I}$ were constant, $w_{\rm tot}$ would be
   constant and $H^2\propto a^{10\mathcal{I} - 4}$: a single power law, which cannot
   describe a universe that passes from matter to dark-energy domination.
@@ -486,20 +515,20 @@ Negative redshift is the future, extrapolated.}
 $z$ & $1100$ & $10$ & $2$ & $1$ & $0.783$ & $0.5$ & $0.2$ & $0$ & $-0.5$\\
 \midrule
 $\Lambda$CDM & $0.076$ & $0.100$ & $0.123$ & $0.167$ & $0.186$ & $0.221$ & $0.271$ & $0.309$ & $0.384$\\
-CPL & $0.076$ & $0.100$ & $0.122$ & $0.173$ & $0.194$ & $0.228$ & $0.263$ & $0.275$ & $0.177$\\
+CPL & $0.076$ & $0.100$ & $0.122$ & $0.173$ & $0.194$ & $0.227$ & $0.262$ & $0.275$ & $0.177$\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \noindent
-One identification should be avoided. The mimetic metric is $g = P\tilde g$ with
-$P$ the norm of the clock gradient in the auxiliary metric, and one could be tempted
-to set $P = \mathcal{I}$. But $P$ is a Weyl gauge: any positive function can be
-reached by rescaling $\tilde g$, and nothing physical depends on it. The trace ratio
-is a property of the physical metric alone.
+One identification should be avoided. In $g=P\tilde g$,
+$P=-\tilde g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi>0$.
+Under $\tilde g\to\omega^2\tilde g$, $P\to\omega^{-2}P$. Setting
+$P=\mathcal I$ where $\mathcal I>0$ merely fixes this Weyl freedom.
+At $\mathcal I=0$ it would give a degenerate metric.
 
 % -----------------------------------------------------------------------------
-\section{A monotonicity conjecture$^\dag$, and the data}\label{sec:info-secondlaw}
+\section{A monotonicity conjecture\texorpdfstring{$^\dag$}{†}, and the data}\label{sec:info-secondlaw}
 
 The identity turns any expansion history into a function $\mathcal{I}(t)$. In
 $\Lambda$CDM that function only rises: from $0$ in the radiation era to $1/10$ in the
@@ -513,15 +542,14 @@ matter era and towards $2/5$. This suggests a conjecture:
 \end{equation}
 The total equation of state of the universe never increases. Equivalently, the
 logarithm of the Hubble distance $D_H = 1/H$ is a concave function of $\ln(1+z)$, a
-form that can be tested directly on radial BAO distances. If $\mathcal{I}$ measured
-an entropy, this would be a second law; since that reading is itself a conjecture
-(Section~\ref{sec:info-reading}), we state the monotonicity on its own and ask what
-the data say.
+form that can be tested directly on radial BAO distances. Even an entropy
+interpretation of the ratio would require a separate argument for
+monotonicity. The radius selects a different comoving ball at each epoch.
 
 \paragraph{The test.} The conjecture was confronted with DESI DR2 BAO, Pantheon+ and
-Planck distance priors, with the dark-energy density free at four spline nodes, so
-that no parametric form is imposed. Because the answer could depend on the spline,
-three families were used: a reference (natural spline, nodes at $z = 0.5$, $1$,
+Planck distance priors, with four free spline values of the dark-energy
+density. To assess sensitivity to this finite parametrisation we used
+a reference spline (natural at $z=0$, nodes at $z=0.5$, $1$,
 $1.5$, $2.5$), the same with shifted nodes, and a spline with a different boundary
 condition (Table~\ref{tab:monotone}).
 
@@ -541,14 +569,15 @@ cost of monotonicity & $0.02$ & $0.69$ & $0$\\
 monotone fraction of the posterior & $0.38$ & $0.18$ & $0.70$\\
 median relative drop of $\mathcal{I}$, other samples & $6.0\%$ & $11.1\%$ & $0.8\%$\\
 redshift of the drop & $0.80$ & $0.71$ & $0.64$\\
-$\mathcal{I}$ today & $0.295\pm0.011$ & $0.301$ & $0.318\pm0.026$\\
+$\mathcal{I}$ today & $0.295\pm0.011$ & $0.301\pm0.012$ & $0.318\pm0.026$\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{itemize}
-\item Imposing monotonicity costs between $0$ and $0.69$ in $\chi^2$: the preference
-  of the data for a dynamical dark energy is obtained without violating it.
+\item Imposing the sampled inequalities costs between $0$ and $0.69$
+  in $\chi^2$. The three families retain their improvement over the
+  constant-density fit within that tolerance.
 \item The fraction of posterior samples that are monotone ranges from $0.18$ to
   $0.70$. It depends mainly on the spline and is not a degree of support.
 \item Where $\mathcal{I}$ does decrease, the redshift of the drop follows the nodes
@@ -583,8 +612,8 @@ rising $w_{\rm tot}$, at any redshift.
 by the difference between surface and bulk degrees of freedom of the Hubble sphere,
 with the bulk counted by the active gravitational mass
 $\rho + 3p$~\cite{Padmanabhan2012}. The trace ratio involves $\rho - 3p$ instead, and
-a comoving ball instead of the Hubble sphere. The two statements are both
-consequences of Einstein's equations and neither implies the other.
+a comoving ball selected at one instant. The two expressions probe
+different combinations of density and pressure.
 
 % -----------------------------------------------------------------------------
 \section{What is derived, what is assumed}\label{sec:info-status}
@@ -594,17 +623,18 @@ consequences of Einstein's equations and neither implies the other.
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{@{}lp{0.70\textwidth}@{}}
 \toprule
-\textbf{Derived} & from Einstein's equations and the conservation of the total
-stress tensor: the trace identity~\eqref{eq:tracelaw} for comoving balls of any
-size; the absence of a contribution of radiation; $(1-3w_{\rm tot})/10$ at the Hubble
-radius; the values in the slicings of de Sitter space; the invariance under
-$(\Lambda,\ell)\to(\Lambda/b^2,b\ell)$; the change of variable~\eqref{eq:V-closure}
-and its bounds. From the first law of causal diamonds: the Smarr ratio, equal to
-one on the horizon.\\
+\textbf{Derived} & With the chosen weight, total conservation and
+Einstein gravity on flat Friedmann slices give \eqref{eq:tracelaw}.
+Separately conserved traceless radiation has constant $K$. Evaluation
+at $1/H$ gives $(1-3w_{\rm tot})/10$ and the change of variables
+\eqref{eq:V-closure}. The static-patch Smarr ratio is a separate
+geometric identity.\\
 \textbf{Assumed$^\dag$} & for the entanglement reading: the stationarity principle,
 with a pure area law of constant coefficient. For the relative-entropy reading:
-adiabatic expansion, and $K$ as the modular energy. For the late universe: the
-monotonicity conjecture.\\
+identification of the matter term with subtracted modular energy.
+Dropping $d\Delta S_\ell$ also requires it to vanish or be negligible.
+Dropping $d\Delta S_\ell$ needs a further assumption. For the late
+universe the monotonicity conjecture is tested separately.\\
 \textbf{Derived under the principle} & the stationarity condition~\eqref{eq:I-trace};
 uniqueness and minimum for a pure vacuum; the holographic form of $\rho_\Lambda$;
 the relation~\eqref{eq:e2sigma}.\\
@@ -616,13 +646,12 @@ modular Hamiltonian.\\
 \end{tabular}}
 \end{center}
 
-\paragraph{How it can fail.} (a) The identity cannot fail for a solution of
-Einstein's equations. (b) A computation of the entanglement entropy of a comoving
-ball whose variation along the flow differs from $dK$ refutes the stationarity
-principle for that ball; the area-law results quoted above already restrict it to
-one size at each time. (c) If the relevant entropy had zero conformal weight there
-would be no stationary point at all. (d) A measured rise of $w_{\rm tot}$ refutes the
-monotonicity conjecture.
+\paragraph{How it can fail.} The identity is conditional on its stated
+geometry, matter conservation and weight. A calculation giving
+$dS_{\rm ent}\ne dK$ at a proposed stationary event would rule out
+that event. In a pure positive vacuum, a scale-independent entropy
+cannot balance the increasing weighted energy. A measured rise of
+$w_{\rm tot}$ with cosmic time would refute the monotonicity conjecture.
 
 \begin{tcolorbox}[colback=yellow!4,colframe=orange!60!black,boxrule=0.6pt,
   title={\bfseries Box$^\ast$ --- Volume and area in four dimensions}]

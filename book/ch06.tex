@@ -16,10 +16,10 @@ The dark clock is defined by a single field whose gradient is a unit timelike ve
 one clock, one flow. In a galaxy or a cluster, dark matter does not flow in one
 stream; particles that fell in at different times pass through the same point with
 different velocities. This chapter shows that the single-clock description must fail
-there, locates exactly where, and estimates when.
+there, locates the outer fold in a radial model and estimates when crossing begins.
 
 % -----------------------------------------------------------------------------
-\section{Caustics are unavoidable}\label{sec:haloes-caustics}
+\section{When focusing is unavoidable}\label{sec:haloes-caustics}
 
 With $u_\mu = -\partial_\mu\varphi$ and $u^\mu u_\mu = -1$, the flow is geodesic and
 irrotational, whatever terms are added to the action, as long as the constraint holds.
@@ -28,57 +28,64 @@ Its expansion $\theta = \nabla_\mu u^\mu$ obeys the Raychaudhuri equation,
   \dot\theta = -\frac{\theta^2}{3} - \sigma_{\mu\nu}\sigma^{\mu\nu}
   - R_{\mu\nu}u^\mu u^\nu ,
 \end{equation}
-with no vorticity term. Two conditions are needed for focusing: the flow must be
-converging at some event, $\theta(\tau_0)<0$, and $R_{\mu\nu}u^\mu u^\nu\ge0$ must hold
-along it afterwards. Then $\dot\theta\le-\theta^2/3$ and $\theta\to-\infty$ before
-$\tau_0 + 3/|\theta(\tau_0)|$: neighbouring flow lines cross in finite proper time. At
-that point the clock takes two values, and $\Box\varphi = -\theta$ diverges. A recent
-analysis reaches the same bound~\cite{Gorji2025}.
+with no vorticity term. Two conditions suffice for focusing. The flow
+must be converging, $\theta(\tau_0)<0$, and $R_{\mu\nu}u^\mu u^\nu\ge0$
+must persist along it. Then $\dot\theta\le-\theta^2/3$. If the geodesics
+extend that far, the congruence focuses no later than
+$\tau_0+3/|\theta(\tau_0)|$. The smooth description breaks down and
+$\Box\varphi=-\theta$ diverges. After crossing, distinct velocities
+cannot all be gradients of one smooth scalar~\cite{Gorji2025}.
 
 The second condition is not automatic. In the dark clock
 \begin{equation}
   R_{\mu\nu}u^\mu u^\nu = \tfrac12\big(\varepsilon + \rho_{\rm m} + 3p_{\rm m}\big) - V ,
 \end{equation}
 so a positive $V$ can make this term negative even though all energy densities are
-positive: an expanding region dominated by $V$ does not focus. The statement
-applies to regions that have turned around and in which the local matter density
-exceeds $2V$, which is the case of every collapsing overdensity long before it
-virialises.
+positive. In the pressureless case the sufficient curvature condition
+is $\varepsilon+\rho_{\rm m}\ge 2V$ throughout the interval.
+A negative curvature contraction removes the guarantee of focusing.
+Shear can still drive collapse.
 
-For such regions there are only three ways out.
+Some possible responses are to
 \begin{enumerate}
-\item Make $R_{\mu\nu}u^\mu u^\nu<0$ locally --- an effective negative energy. This is
-  what higher-curvature terms do, and it is the origin of the instabilities of such
-  terms.
+\item Change the dynamics so that $R_{\mu\nu}u^\mu u^\nu$ becomes
+  sufficiently negative. Positive vacuum energy itself illustrates why
+  this need not require negative energy density.
 \item Give up a unit-norm gradient flow, as in higher-derivative disformal extensions
   or two-field models.
 \item Give up single-streaming: several clocks, or a wave-like completion.
 \end{enumerate}
-\emph{Book Four} of this series (\emph{Quanta of Space}) explores a fourth way, which changes nothing in the action. Keep one clock,
-but read the constraint in the sense of weak solutions, as one reads the distance function of Riemannian geometry, and select the
-maximal solution: the cosmological time, the maximal proper time since the initial singularity. It is a Lipschitz time function, defined
-everywhere, with Cauchy level sets. Where flow lines cross it takes the larger value, and the lines that cease to be maximising end on a set
-of measure zero, where their dust sticks, as in the adhesion model. In flat space this choice is the one selected by the vanishing-viscosity
-limit of the clock equation. A covariant derivation, and the stress-energy of the sticky layer, are open.
+\emph{Book Four} of this series (\emph{Quanta of Space}) explores a
+weak interpretation of the constraint. Cosmological time assigns to an
+event the supremum of the lengths of past-directed causal curves from
+it. Under regularity assumptions it is a locally Lipschitz time
+function~\cite{AGH1998}. Finiteness and regularity require hypotheses on
+the spacetime. Selecting a time value where several curves maximise
+proper time leaves the dust dynamics unresolved. Sticking, by analogy
+with the adhesion model, would require a prescription for the stress
+tensor and a check of conservation at the interface.
 
 \paragraph{A higher-derivative term does not prevent homogeneous collapse.} With an
 added term $(\gamma/2)(\Box\varphi)^2$, the induced pressure in a homogeneous region is
-$p_\gamma = -\gamma(\dot\theta + \theta^2/2)$. For a closed region of curvature $k$ the
-dynamics becomes
+$p_\gamma=-\gamma(\dot\theta+\theta^2/2)$. For a homogeneous closed
+dust region of curvature $k>0$, with $V=0$ and no other pressure,
+the spatial equation becomes
 \begin{equation}
   \Big(2\frac{\ddot a}{a} + H^2\Big)\Big(1 - \frac{3\gamma}{2}\Big) + \frac{k}{a^2} = 0,
 \end{equation}
-that of dust with an effective curvature $k/(1-3\gamma/2)$: collapse to $a=0$ always
-occurs for $0<\gamma<2/3$. The $\gamma$ term acts only on gradients, like a sound speed,
-and can delay caustics only for perturbations below its Jeans length.
+the dust equation with effective curvature $k/(1-3\gamma/2)$. Its
+contracting branch still reaches $a=0$ for $0<\gamma<2/3$. A change
+in linear wave propagation does not guarantee a regular collapse.
 
 % -----------------------------------------------------------------------------
 \section{Where the clock becomes multivalued}\label{sec:haloes-where}
 
-\paragraph{Self-similar radial infall.} Until shells cross, the dark-clock dust and
-CDM have exactly the same dynamics. The first caustic forms when the innermost shell
-reaches the centre, at a linear overdensity $\delta_{\rm lin}\approx1.69$ --- the
-familiar threshold of spherical collapse. To locate the outer caustic we use the
+\paragraph{Self-similar radial infall.} Before shell crossing, irrotational CDM
+and the clock with constant potential obey the same dust equations for
+matched initial data. The familiar $\delta_{\rm lin}\simeq1.686$ is the
+threshold for collapse of a homogeneous sphere in Einstein--de Sitter.
+In general the first caustic depends on the initial profile.
+To locate the outer caustic we use the
 self-similar secondary infall onto a point seed in an Einstein--de Sitter
 universe~\cite{FillmoreGoldreich1984,Bertschinger1985}, in which every shell follows
 the same trajectory in units of the current turnaround radius $r_{\rm ta}$. At a
@@ -100,13 +107,13 @@ This radius is of the order of the \emph{splashback radius} of simulated CDM hal
 $0.8$ to $1.5\,R_{200m}$ depending on the accretion rate~\cite{More2015}. The number
 applies to radial self-similar infall. Real haloes accrete anisotropically and on
 non-radial orbits, and the position of their outer caustic requires simulations.
-What carries over is that the clock is multivalued wherever shells have crossed.
+The obstruction in the clock model is the coexistence of different
+velocities at the same event.
 
 \begin{keyresult}
-In a spherical self-similar halo the clock is multivalued everywhere inside
-$0.36\,r_{\rm ta}$, a radius of the order of the splashback radius, from the moment
-the halo forms. ``$\varphi$ is cosmic time'' holds only where streams have not
-crossed.
+In radial self-similar infall the outer fold lies near $0.36\,r_{\rm ta}$.
+The collisionless solution has multiple streams inside that surface.
+A single smooth clock cannot represent all of them.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
@@ -142,33 +149,31 @@ $\gamma = 10^{-9}$ ($c_s = 6.7$\,km/s) & 9.6 & 6.2 & 2.3\\
 \end{tabular}}
 \end{table}
 
-The result depends on the cutoff: the $50\%$ level moves from $z = 4.5$ to $15$ and
-$24$ as $k_{\max}$ goes from $10^2$ to $10^6$ and $10^9$\,Mpc$^{-1}$. The minimal dark
-clock has \emph{no} physical small-scale cutoff: no thermal velocity and no free
-streaming. The only cutoff is set by the end of inflation, at scales far smaller than
-$10^{9}$\,Mpc$^{-1}$. The single-clock description therefore fails early on small
-scales, the earlier the smaller the scale considered. A higher-derivative term
-postpones this, but does not prevent it.
+The $50\%$ level moves from $z=4.5$ to $15$ and $24$ as $k_{\max}$
+goes from $10^2$ to $10^6$ and $10^9$\,Mpc$^{-1}$. The minimal
+equations supply no thermal free-streaming scale. Extrapolating the
+primordial spectrum and the effective theory to these wavenumbers is a
+choice. The entries with $\gamma$ illustrate how pressure can delay
+crossing. A scale-dependent growth law makes an instantaneous
+threshold only a proxy for a first-passage probability.
 
 % -----------------------------------------------------------------------------
 \section{What this means}\label{sec:haloes-meaning}
 
 \begin{itemize}
 \item \textbf{The dark clock is an effective description.} It describes cold dark
-  matter in the single-stream regime: on large scales and outside haloes. Inside haloes
-  it is, at best, ordinary multi-stream CDM, and its single-clock interpretation is lost.
+  matter while the velocity is single-valued. The collisionless
+  continuation inside haloes is an additional physical prescription.
 \item \textbf{The large-scale results stand.} The background and the linear growth
   (Chapters~\ref{ch:expansion} and~\ref{ch:growth}) involve only the single-stream
   regime. The cluster abundance (Chapter~\ref{ch:clusters}) rests in addition on the
   hypothesis that the exchange stays uniform per proper volume after shell crossing.
-\item \textbf{Anything built on $\Box\varphi$ inside haloes fails.} $\Box\varphi$
-  diverges on every caustic --- many surfaces per halo --- and is not defined in
-  the multi-stream regime. Screening mechanisms or couplings that rely on it cannot work
-  in bound systems.
-\item \textbf{The dark matter has no vorticity outside haloes.} Because the clock flow is
-  irrotational, large-scale dark-matter flows are potential flows, consistent with the
-  CMB bound on vector modes~\cite{Saadeh2016}. Vorticity can arise only after shell
-  crossing.
+\item \textbf{Couplings to $\Box\varphi$ need a prescription.} This
+  quantity can diverge on approach to a caustic. Extrapolating a
+  smooth-flow coupling through that surface requires a completion.
+\item \textbf{The smooth clock flow is irrotational.} Coarse-grained
+  multi-stream velocities can carry vorticity. A constraint on cosmic
+  anisotropy~\cite{Saadeh2016} is a separate test.
 \end{itemize}
 
 \noindent

@@ -9,9 +9,8 @@
 \medskip
 
 \noindent
-This section derives the results of this chapter: why the clock must become
-multivalued, when a spherical region collapses, where the outer caustic of a growing halo
-lies, and how the onset of shell crossing is estimated.
+This section derives the conditions for focusing and follows a radial
+model through spherical collapse. It then estimates the onset of crossing.
 
 % -----------------------------------------------------------------------------
 \subsection{The focusing theorem for the clock}\label{app:focusing}
@@ -24,29 +23,28 @@ Raychaudhuri equation
   - R_{\mu\nu}u^\mu u^\nu .
 \]
 For the clock, $u_\mu = -\partial_\mu\varphi$ is a gradient, so $\omega_{\mu\nu} = 0$ identically.
-The shear term is non-negative. Einstein's equations give
+The shear contraction $\sigma_{\mu\nu}\sigma^{\mu\nu}$ is nonnegative. Einstein's equations give
 $R_{\mu\nu}u^\mu u^\nu = T_{\mu\nu}u^\mu u^\nu + \frac12 T$, which equals $\frac12(\rho + 3p)$ for a
 fluid at rest relative to $u$; for dust, baryons and a positive potential,
-$\frac12(\varepsilon + \rho_b - 2V)$. A positive potential can make this negative: an expanding
-region dominated by $V$ does not focus. In a region that has turned around the potential soon
-becomes negligible against the local density ($V\sim\rho_{\rm crit}$, while
-$\varepsilon\gtrsim200\rho_{\rm crit}$ in a halo), so $R_{\mu\nu}u^\mu u^\nu\ge0$ and
+$\frac12(\varepsilon+\rho_b-2V)$. Suppose this contraction is
+nonnegative along the converging congruence. Then
 \[
   \dot\theta\le-\tfrac13\theta^2 \quad\Longrightarrow\quad
   \frac{d}{d\tau}\Big(\frac1\theta\Big)\ge\frac13 .
 \]
 If $\theta(\tau_0) = \theta_0<0$, integrating gives $1/\theta(\tau)\ge1/\theta_0 + (\tau - \tau_0)/3$.
-The right-hand side reaches $0$ at $\tau = \tau_0 + 3/|\theta_0|$, so $1/\theta$ must reach $0$
-from below no later than that: $\theta\to-\infty$ in finite proper time. Since
-$\Box\varphi = -\theta$, the clock's d'Alembertian diverges, and neighbouring flow lines intersect.
-Any converging region of the clock in which the matter density exceeds $2V$ develops a caustic.
+The bound reaches zero at $\tau_0+3/|\theta_0|$. Negative $\theta$
+cannot remain finite up to that time if the geodesic continues.
+At a focal point the Jacobian of the flow vanishes and
+$\Box\varphi=-\theta$ diverges. The curvature condition must persist
+throughout the argument.
 
 % -----------------------------------------------------------------------------
 \subsection{Spherical collapse}\label{app:tophat}
 
 \subsubsection{The cycloid}
 
-Before shells cross, a spherical shell of the clock's dust moves exactly like a CDM shell:
+For pressureless matter with $V=0$ and no radiation, before shell crossing,
 $\ddot r = -GM/r^2$ with constant enclosed mass $M$. For a bound shell, the solution is the
 cycloid
 \begin{equation}
@@ -74,9 +72,9 @@ equal to $1.062$ at turnaround and
 \begin{equation}
   \delta_c = \frac{3}{20}(12\pi)^{2/3}\approx1.686
 \end{equation}
-at collapse. When the linear density contrast of a region reaches $\delta_c$, its centre has
-formed a caustic. This is the threshold quoted in Chapter~\ref{ch:haloes}. For the clock it means
-more than in CDM: it is the moment the single-clock description fails at that point.
+at formal collapse of this uniform sphere. This is a benchmark for
+the collapse threshold, distinct from the first fold of a general
+inhomogeneous flow.
 
 % -----------------------------------------------------------------------------
 \subsection{Secondary infall and the outer caustic}\label{app:bertschinger}
@@ -101,11 +99,13 @@ $\xi = \ln(t/t_{\rm ta})$ the time since that shell turned around. Every shell f
 trajectory $\lambda(\xi)$, which obeys
 \begin{equation}
   \begin{gathered}
-  \lambda'' + \tfrac79\lambda' - \tfrac{8}{81}\lambda = -\tfrac29\,\frac{M(\lambda)}{\lambda^2},\\
+  \lambda''+\tfrac79\lambda'-\tfrac8{81}\lambda
+  =-\tfrac29\,\frac{\operatorname{sgn}(\lambda)M(|\lambda|)}{|\lambda|^2},\\
   \lambda(0) = 1,\qquad\lambda'(0) = -\tfrac89,\qquad M(1) = \Big(\frac{3\pi}{4}\Big)^2,
   \end{gathered}
 \end{equation}
-where $M(\lambda)/\lambda^3$ is the mean interior density in units of the background. The mass profile
+for signed $\lambda\ne0$, with a sign change at passage through the centre.
+Here $M(|\lambda|)/|\lambda|^3$ is the mean density in background units. The mass profile
 is itself determined by the trajectory, and the two are iterated to a fixed point. At a fixed time,
 shells that turned around earlier sit at larger $\xi$, so $\lambda(\xi)$ is also the position of a shell
 as a function of its Lagrangian label. The caustics are the local maxima of $|\lambda(\xi)|$: folds of
@@ -149,14 +149,15 @@ simulations.
 
 In the Zel'dovich approximation, a fluid element starting at Lagrangian position $\vec q$ moves to
 $\vec x = \vec q - D(t)\nabla_q\psi(\vec q)$, where $\psi$ is the linear displacement potential
-and $D$ the growth factor. The density is
+and $D$ the growth factor. For conserved, initially uniform mass in
+Lagrangian coordinates, before crossing the density is
 \[
   \rho = \frac{\bar\rho}{(1 - D\lambda_1)(1 - D\lambda_2)(1 - D\lambda_3)},
 \]
 where $\lambda_1\ge\lambda_2\ge\lambda_3$ are the eigenvalues of the deformation tensor
-$\partial_i\partial_j\psi$. The element first crosses a caustic when $D\lambda_1 = 1$. For the
-clock, this is where the map $\vec q\to\vec x$ ceases to be one-to-one, and $\varphi$ ceases to be
-a single-valued function of $\vec x$.
+$\partial_i\partial_j\psi$. For increasing $D$ a positive $\lambda_1$
+gives a first local singularity at $D\lambda_1=1$. At that point the
+Jacobian vanishes. Beyond the fold a single velocity no longer suffices.
 
 \subsubsection{The Doroshkevich distribution}
 
@@ -170,8 +171,9 @@ For a Gaussian random field, the joint distribution of the ordered eigenvalues i
 \]
 with $I_1 = \lambda_1 + \lambda_2 + \lambda_3$, $I_2 = \lambda_1\lambda_2 + \lambda_2\lambda_3 + \lambda_1\lambda_3$,
 and $\sigma$ the r.m.s.\ linear density contrast at the smoothing scale. A classic result is
-$P(\lambda_1>0) = 0.92$: $92\%$ of the matter eventually collapses along at least one axis. The
-probability that an element has undergone a first crossing by redshift $z$ is then
+$P(\lambda_1>0)\simeq0.92$. This is the limiting crossing probability
+only if $D$ grows without bound. In an accelerating universe growth can
+freeze out. For monotone, scale-independent growth the probability by $z$ is
 $P(\lambda_1>1/D(z))$, with $\sigma$ computed from the linear power spectrum up to the cutoff
 $k_{\max}$. Sampling $2\times10^6$ elements reproduces $P(\lambda_1>0) = 0.920$ and gives
 Table~\ref{tab:multistream}. This is an estimate of when shell crossing starts for a field smoothed
@@ -180,14 +182,13 @@ does not follow once streams have crossed.
 
 \subsubsection{Why the cutoff matters so much}
 
-Without a cutoff, $\sigma$ grows logarithmically as $k_{\max}\to\infty$ (the CDM power spectrum
-falls as $k^{-3}\ln^2k$ at large $k$). The smallest structures therefore collapse first, and the
-redshift of first crossing depends on how far the spectrum extends. Thermal relics have a
-free-streaming cutoff; the clock, which has no velocity dispersion, has none except the scale of
-the end of inflation. This is why the first-crossing probability of the minimal clock reaches
-one half already at $z\approx24$ for $k_{\max} = 10^9$\,Mpc$^{-1}$, against $z = 4.5$ for
-$k_{\max} = 10^2$\,Mpc$^{-1}$, and why a higher-derivative term, which provides a Jeans scale
-(Chapter~\ref{ch:cutoff}), is the natural regulator.
+For a scale-invariant primordial spectrum the CDM asymptote
+$P(k)\propto k^{-3}\ln^2(k/k_*)$ gives
+$\sigma^2\propto\ln^3(k_{\max}/k_*)$ to leading order. With a constant
+red tilt $n_s<1$, the large-$k$ integral instead behaves as
+$\int k^{n_s-2}\ln^2(k/k_*)\,dk$ and converges, possibly very slowly.
+The quoted crossing times depend on the finite cutoff and the assumed
+primordial spectrum. The minimal clock itself supplies no thermal cutoff.
 
 % -----------------------------------------------------------------------------
 \subsection{The higher-derivative term in a homogeneous region}\label{app:gamma-collapse}
@@ -199,11 +200,11 @@ pressure
   p_\gamma = -\gamma\Big(\dot\theta + \frac{\theta^2}{2}\Big),
 \]
 which follows from the minisuperspace variation of Section~\ref{app:gamma} with curvature included.
-The spatial equation $2\ddot a/a + H^2 + k/a^2 = -p_{\rm tot}$ becomes
+For zero potential and no other pressure, $2\ddot a/a+H^2+k/a^2=-p_{\rm tot}$ becomes
 \[
   \Big(2\frac{\ddot a}{a} + H^2\Big)\Big(1 - \frac{3\gamma}{2}\Big) + \frac{k}{a^2} = 0,
 \]
 the equation of a dust universe with curvature $k/(1 - 3\gamma/2)$. A closed region ($k>0$)
-still collapses to $a = 0$ for any $0<\gamma<2/3$. The term only resists \emph{gradients}, which is
-why it delays caustics for perturbations smaller than its Jeans length but cannot prevent the
-collapse of a halo.
+still collapses on its contracting branch for $0<\gamma<2/3$. This
+homogeneous example alone suffices to show that the term provides no
+general protection against focusing.

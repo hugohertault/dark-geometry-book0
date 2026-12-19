@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+% ============================================================
+%  Kindle front. Build with pdfLaTeX twice.
+%  Then run pdftoppm -jpeg -jpegopt quality=96 -singlefile -scale-to-x 1707 -scale-to-y 2560 Book0_Kindle.pdf Book0_Kindle_front
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{mathpazo}
+\usepackage{xcolor}
+
+% Colors — warm background, dark blue + gold accents
+\definecolor{deepblue}{RGB}{13,27,42}
+\definecolor{midblue}{RGB}{26,58,107}
+\definecolor{gold}{RGB}{198,140,60}
+\definecolor{lightgold}{RGB}{210,155,75}
+\definecolor{dimgold}{RGB}{160,110,45}
+\definecolor{silver}{RGB}{100,95,88}
+\definecolor{lightsilver}{RGB}{150,142,132}
+\definecolor{bgwarm}{RGB}{255,241,228}
+\definecolor{faintblue}{RGB}{255,238,222}
+\definecolor{ruleblue}{RGB}{200,175,148}
+
+\pagestyle{empty}
+
+\begin{document}
+\noindent%
+\begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},x=1cm,y=1cm]
+
+% ---- Front panel (centimetres) ----
+\pgfmathsetmacro{\PW}{6*2.54}
+\pgfmathsetmacro{\PH}{9*2.54}
+\pgfmathsetmacro{\FCX}{\PW/2}
+\pgfmathsetmacro{\FL}{1.3}
+\pgfmathsetmacro{\FR}{\PW-1.3}
+
+% BACKGROUND — warm white
+% ==========================================================================
+\fill[bgwarm] (0,0) rectangle (\PW,\PH);
+
+% ==========================================================================
+% FRONT COVER
+% ==========================================================================
+
+% Top double rule
+\draw[deepblue, line width=1.4pt] (\FL,{0.925*\PH}) -- (\FR,{0.925*\PH});
+\draw[gold, line width=0.5pt]     (\FL,{0.918*\PH}) -- (\FR,{0.918*\PH});
+
+% ---- TITLE ----
+\node[text=deepblue, font=\fontsize{36}{46}\selectfont\bfseries,
+      text width=13cm, align=center]
+  at (\FCX, {0.815*\PH}) {\textsc{Behind the}\\\textsc{Horizon}};
+
+% Series line
+\draw[gold, line width=0.5pt] ({\FCX-3.8},{0.738*\PH}) -- ({\FCX+3.8},{0.738*\PH});
+\node[text=midblue, font=\fontsize{17}{20}\selectfont\itshape]
+  at (\FCX, {0.713*\PH}) {Dark Geometry};
+\draw[gold, line width=0.5pt] ({\FCX-3.8},{0.688*\PH}) -- ({\FCX+3.8},{0.688*\PH});
+
+% Book Zero label
+\node[text=silver, font=\fontsize{9}{11}\selectfont\scshape]
+  at (\FCX, {0.663*\PH}) {Book Zero $\cdot$ The Dark Clock: One Field, Two Regimes};
+
+% ---- Central equation ----
+\node[text=deepblue, font=\fontsize{22}{26}\selectfont]
+  at (\FCX, {0.575*\PH})
+  {$\displaystyle g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi = -1$};
+
+% Derivation chain
+\node[text=midblue, font=\fontsize{11}{14}\selectfont]
+  at (\FCX, {0.484*\PH})
+  {$\rho_\varphi = \varepsilon + V \qquad p_\varphi = -V$};
+
+% Thin rule
+\draw[ruleblue, line width=0.4pt]
+  ({\FCX-4.2},{0.435*\PH}) -- ({\FCX+4.2},{0.435*\PH});
+
+% Tagline
+\node[text=silver, font=\fontsize{9.5}{12}\selectfont\itshape,
+      text width=11cm, align=center]
+  at (\FCX, {0.390*\PH})
+  {Can one constrained field act as a cosmic clock\\[2pt]
+   and account for both dark matter and dark energy?};
+
+% Thin rule
+\draw[ruleblue, line width=0.4pt]
+  ({\FCX-4.2},{0.345*\PH}) -- ({\FCX+4.2},{0.345*\PH});
+
+% Key numbers
+\node[text=dimgold, font=\fontsize{8.5}{11}\selectfont\itshape,
+      text width=10.5cm, align=center]
+  at (\FCX, {0.285*\PH})
+  {$\Lambda$CDM expansion for constant potential $\cdot$ an apparent phantom crossing\\[2pt]
+   a cluster deficit of about $3\%$ in a spherical-collapse estimate};
+
+% ---- Author ----
+\draw[gold, line width=0.5pt]
+  ({\FCX-2.8},{0.195*\PH}) -- ({\FCX+2.8},{0.195*\PH});
+\node[text=deepblue, font=\fontsize{16}{19}\selectfont\bfseries]
+  at (\FCX, {0.148*\PH}) {Hugo Hertault};
+\node[text=silver, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\FCX, {0.113*\PH}) {Tahiti, French Polynesia};
+
+% Bottom double rule
+\draw[gold, line width=0.5pt]  (\FL,{0.068*\PH}) -- (\FR,{0.068*\PH});
+\draw[deepblue, line width=1.4pt] (\FL,{0.060*\PH}) -- (\FR,{0.060*\PH});
+
+% ==========================================================================
+\end{tikzpicture}
+\end{document}

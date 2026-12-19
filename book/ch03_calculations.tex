@@ -28,9 +28,11 @@ units of $H^2$ (that is, $8\pi G/3$ is absorbed), the system is
 with $\rho_r\propto a^{-4}$ (photons and three massless neutrino species,
 $N_{\rm eff} = 3.044$) and $\rho_b\propto a^{-3}$. It is integrated in $\ln a$ from
 $a = 10^{-8}$, where $t = 1/(2H)$ (radiation era), to $a = 1$ with a second-order
-predictor--corrector scheme on $4000$ steps. The initial value of $y$ is the
-early-universe dark-matter density $\omega_c$, which the CMB fixes; the potential is
-negligible at early times for all the families considered, so $y$ is constant there.
+predictor--corrector scheme on $4000$ steps for the late-time models.
+Initially $y=\omega_c/\mathcal D^2$ in the distance units of
+Appendix~\ref{app:methods}. The inverse-square model needs a different
+initial condition, given below. In the analytic examples that follow
+we return to $8\pi G=1$ and $3H^2=\rho_{\rm tot}$.
 
 Three checks are performed. A constant potential returns the $\Lambda$CDM $\chi^2$ to
 $0.02$. A potential linear in $t$ in a matter era reproduces the analytic solution below
@@ -44,19 +46,22 @@ standard result to $1\%$.
 
 When the dust dominates and $a\propto t^{2/3}$, the exact integral
 $a^3\varepsilon = \mathcal{C} - \int a^3\dot V dt$ can be evaluated for any power law
-$V = V_0(t/t_0)^n$:
+$V=V_0(t/t_0)^n$ with $n\ne-2$:
 \[
   \varepsilon(t) = \frac{\mathcal{C}}{t^2} - \frac{n}{n+2}\,V_0\Big(\frac{t}{t_0}\Big)^{n}.
 \]
-For $n>0$ the potential grows and drains the dust; the drain is a fixed fraction
+For $n=-2$, direct integration instead gives
+$t^2\varepsilon=C+2V_0t_0^2\ln(t/t_i)$ on the prescribed matter background.
+For $n>0$ the potential grows and drains the dust. The drain is a fixed fraction
 $n/(n+2)$ of the potential itself. Since the potential is subdominant during the matter era,
 the effect on the dust is small until $V$ becomes comparable to $\varepsilon$.
 
-\paragraph{The quadratic potential.} $V = \frac12m^2\varphi^2$ is the case $n = 2$:
-$\varepsilon = \mathcal{C}/t^2 - m^2t^2/4$ (checked). The dust becomes negative at
-$t = (4\mathcal{C})^{1/4}/m^{1/2}$. A negative dust density is unphysical, and the fit drives
-the model into that region to produce acceleration: this is why the quadratic potential fails
-($\Delta\chi^2 = +986$ with $\varepsilon<0$, Table~\ref{tab:exp-pot}).
+\paragraph{The quadratic potential.} For $V=m^2\varphi^2/2$, the clock
+has dimensions of time and $m$ has dimensions of inverse time squared.
+The matter-era estimate gives $\varepsilon=\mathcal C/t^2-m^2t^2/4$
+(checked). Formally this vanishes at $t=(4\mathcal C)^{1/4}/m^{1/2}$.
+By then matter domination has broken down. The evidence for negative
+dust in Table~\ref{tab:exp-pot} comes from the numerical fit.
 
 \subsubsection{The scale-free potential}
 
@@ -74,46 +79,49 @@ time,
 \]
 This is the general property of a potential without a scale: whenever $a\propto t^p$, the ratio
 $V/\rho_{\rm tot} = \alpha/p^2$ is constant, $4\alpha$ in the radiation era and $9\alpha/4$ in the
-matter era. The dark energy is the same fraction of the total at all epochs of a given era and
-cannot become dominant only recently. Acceleration ($p>1$) would require a dark-energy fraction
-above $1/3$ already at recombination, which the CMB forbids; and without acceleration the
-supernovae are not fitted.
+matter era. These are limiting estimates. On the expanding power-law
+branch, $p>1$ would require $\alpha>1/3$, already inconsistent with
+a conventional radiation era and nonnegative densities.
 
 In the radiation era the exchange equation has the solution
 $a^3\varepsilon = K + a^3\varepsilon_p$, where the particular part is negative,
 $\varepsilon_p/\rho_{\rm tot} = -16\alpha$, and $K$ is the integration constant that sets the amount
 of dust. The fit starts on this solution at $a = 10^{-6}$, adjusts $K$ and $h$ for each $\alpha$, and
 evaluates the CMB priors with the physical dust density at recombination. The profile gives
-$\Delta\chi^2>+5\times10^3$ for every $\alpha>0$, with a minimum of $+5.8\times10^3$ near
-$\alpha = 5\times10^{-3}$ where the dust is negative in the radiation era; as $\alpha\to0$ the fit
-returns to the dust-only universe. The dark-energy scale must therefore enter the potential as
-a parameter. The same conclusion holds for any vacuum energy that tracks $H^2$
-(Chapter~\ref{ch:limits}).
+$\Delta\chi^2>5\times10^3$ over the positive values scanned, with a minimum
+near $\alpha=5\times10^{-3}$, where the early dust is negative. Indeed,
+$\dot\varepsilon+3\varepsilon/(2t)=6\alpha/t^3$ gives
+$\varepsilon=K/a^3-12\alpha/t^2$ in radiation domination. For any
+$\alpha>0$ the negative particular solution dominates sufficiently early
+if this era extends to $t=0$.
 
 \subsubsection{The exponential potential}
 
 For $V = V_0e^{-\varphi/\tau}$ with $\tau\approx9/H_0$, the potential decreases slowly
 over the age of the universe ($e^{-t_0/\tau}\approx0.9$). It feeds the dust slightly, which an
 observer assuming CDM reads as quintessence with $w(0)\approx-0.97$. The fit improves on
-$\Lambda$CDM by only $\Delta\chi^2 = -1.0$: a monotonically decreasing potential cannot produce
-the phantom-then-quintessence behaviour that the data prefer. That behaviour requires $V$ first to
-grow and then to decrease, that is, a maximum.
+$\Lambda$CDM by only $\Delta\chi^2=-1.0$. With the same initial comoving
+dust abundance as the reference, a decreasing potential produces a
+surplus of dust throughout. It cannot first create a deficit and then
+erase it as the reconstructed example does.
 
 % -----------------------------------------------------------------------------
 \subsection{The cosine potential}\label{app:exp-cosine}
 
 \subsubsection{Best fit}
 
-The simplest potential with a maximum is
-$V = V_0[1 + \cos(\varphi/f + \theta)]$, the potential of a pseudo-Nambu--Goldstone field
-with its minimum at $V = 0$. Its best fit (Table~\ref{tab:exp-pot}) is
+A simple potential with a maximum is
+$V=V_0[1+\cos(\varphi/f+\theta)]$. Its shape is familiar from axion
+models. Here the unit-gradient constraint fixes the motion of the field.
+Its best fit (Table~\ref{tab:exp-pot}) is
 \[
 \begin{gathered}
-  \omega_c = 0.1205,\quad V_0 = 0.380\,\rho_{\rm crit},\\
-  f = 0.390\,H_0^{-1},\quad \theta = -1.381,\qquad \chi^2 = 1415.35,
+  \omega_c = 0.1204665,\quad V_0 = 0.380500\,\rho_{\rm crit,ref},\\
+  f = 0.389622\,H_{\rm ref}^{-1},\quad \theta = -1.380823,\qquad \chi^2 = 1415.35,
 \end{gathered}
 \]
-with $\rho_{\rm crit}$ and $H_0$ evaluated at $h = 0.68$. The derived Hubble constant is
+with $\rho_{\rm crit,ref}$ and $H_{\rm ref}$ evaluated at $h = 0.68$.
+Extra digits give the integration inputs. The derived Hubble constant is
 $h = 0.677$ and the age of the universe is $13.71$\,Gyr. In units of the critical density of the
 fit itself, $V_0 = (0.384\pm0.013)\,\rho_{\rm crit,0}$, $f = (0.39\pm0.08)\,H_0^{-1}$,
 $\theta = -1.38\pm0.31$ and $\omega_c = 0.1205\pm0.0008$, with uncertainties from the Hessian of
@@ -122,7 +130,7 @@ between $V_0$ and $f$, $-0.93$ between $V_0$ and $\theta$, $+0.96$ between $f$ a
 
 \subsubsection{History}
 
-The potential is maximal when $\varphi/f + \theta = 0$, at $t_* = -\theta f = 0.538\,H_0^{-1}$,
+The first maximum occurs when $\varphi/f+\theta=0$, at $t_*=-\theta f\simeq0.538\,H_{\rm ref}^{-1}$,
 that is $t_* = 7.74$\,Gyr, or $z = 0.63$. Before that moment it grows and draws energy from
 the dust; after it, the potential decreases and returns the energy. Table~\ref{tab:app-cos}
 lists the quantities an observer would infer.
@@ -138,29 +146,29 @@ by an observer who assumes CDM; $w_\varphi$ is that of the total dark fluid.}
 \toprule
 $z$ & $\varepsilon/\rho_c$ & $w_{\rm DE}$ & $w_\varphi$ & $\Omega_{\rm dark}$\\
 \midrule
-2    & 0.992 & $-1.10$ & $-0.09$ & 0.853\\
-1    & 0.966 & $-1.11$ & $-0.27$ & 0.876\\
-0.63 & 0.954 & $-1.09$ & $-0.35$ & 0.89\\
-0.5  & 0.958 & $-1.05$ & $-0.47$ & 0.907\\
-0.3  & 1.006 & $-1.00$ & $-0.56$ & 0.924\\
-0    & 1.454 & $-0.83$ & $-0.60$ & 0.951\\
+2    & 0.992 & $-1.101$ & $-0.085$ & 0.853\\
+1    & 0.966 & $-1.105$ & $-0.269$ & 0.876\\
+0.63 & 0.954 & $-1.074$ & $-0.414$ & 0.897\\
+0.5  & 0.958 & $-1.051$ & $-0.473$ & 0.907\\
+0.3  & 1.006 & $-0.995$ & $-0.557$ & 0.924\\
+0    & 1.454 & $-0.827$ & $-0.598$ & 0.951\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 Three moments should be distinguished. The flow reverses at $z = 0.63$, where $\dot V = 0$ and
 the dust is most depleted ($4.6\%$ below CDM). The apparent crossing of $w = -1$ occurs later,
-at $z\approx0.33$, where the dust has recovered its CDM value, $\varepsilon = \rho_c$
+at $z\simeq0.314$, where the dust has recovered its CDM value, $\varepsilon = \rho_c$
 (Section~\ref{app:wapp}). Today the dust holds $45\%$ more energy than a conserved CDM with
 the same early abundance, and the apparent $w_{\rm DE}(0) = -0.83$ is close to the value
-$w_0 = -0.85\pm0.05$ of the CPL fit. Throughout the fitted past the dust is positive (its minimum
-is $0.37$ of the total density) and the total dark fluid has $-1<w_\varphi<0$.
+$w_0=-0.85\pm0.05$ of the CPL fit. Over the past the dust is positive
+and $-1<w_\varphi<0$. Today $\varepsilon/\rho_{\rm tot}=0.382$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig9_cosine}
 \caption{The cosine benchmark. (a) The potential peaks at $z = 0.63$ (dotted line), where the energy flow
-reverses. (b) The dust is depleted by up to $4.6\%$ before the reversal and enriched afterwards. (c) The
+reverses. (b) The dust is depleted by up to $4.6\%$ and recovers its reference abundance near $z=0.31$. (c) The
 equation of state inferred by an observer who assumes CDM crosses $w = -1$; the total dark fluid does not.}
 \label{fig:app-cos}
 \end{figure}
@@ -169,11 +177,11 @@ equation of state inferred by an observer who assumes CDM crosses $w = -1$; the 
 
 The positivity of the dust is established for the fitted past only. Continued into the
 future, the potential, of period $2\pi f = 35$\,Gyr, keeps falling: acceleration ends about
-$6$\,Gyr from now, and $V$ reaches its minimum, $V = 0$, at $t = (\pi - \theta)f = 25.3$\,Gyr.
+$6$\,Gyr from now, and $V$ reaches its first subsequent minimum, $V = 0$, at $t = (\pi - \theta)f = 25.3$\,Gyr.
 When the potential rises again it draws on a dust that has been diluted in the meantime, and
 $\varepsilon$ reaches zero at $a = 2.25$, about $17.5$\,Gyr from now. Beyond that point the
 potential would have to differ from the cosine. This extrapolation is conditional and does not
-affect the fit of the past; no observation can test it. It illustrates two things: ``dark
+affect the fit of the past. It illustrates two things: ``dark
 energy'' in the clock is not necessarily permanent, and a potential fitted to the past is not
 thereby a consistent model of the whole future.
 
@@ -191,7 +199,7 @@ $\theta$, was not computed.
 
 The reconstruction of Chapter~\ref{ch:expansion} proceeds in three steps.
 \begin{enumerate}
-\item Take the CPL fit, $(h,\omega_c,w_0,w_a)$, and compute
+\item Take the CPL fit, $(h,\omega_c,w_0,w_a)=(0.67760,0.12083,-0.84942,-0.56058)$, and compute
   $\rho_{\rm DE}(a) = \rho_{\rm DE,0}\,a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)}$ and
   $w(a) = w_0 + w_a(1-a)$.
 \item Set $V(a) = -w\rho_{\rm DE}$ and $\varepsilon(a) = \rho_c + (1+w)\rho_{\rm DE}$, and convert

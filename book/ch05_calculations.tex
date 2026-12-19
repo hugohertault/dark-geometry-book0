@@ -34,8 +34,9 @@ single fact is the whole mechanism.
 
 \subsubsection{The equation of motion}
 
-The radial acceleration of the shell follows from the Raychaudhuri equation, or equivalently from
-Newton's law with the active mass $\rho + 3p$. The clock contributes $\varepsilon + V - 3V = \varepsilon - 2V$, so
+For a shear-free spherical top hat with homogeneous vacuum and
+radiation, the radial acceleration follows from the Raychaudhuri
+equation with active density $\rho+3p$. The clock contributes $\varepsilon + V - 3V = \varepsilon - 2V$, so
 the potential acts as a repulsion $+Vr$, as a cosmological constant would. With radiation,
 \begin{equation}
   \ddot r = -\frac{m_{\rm old} + m_{\rm inj}}{2r^2} + V(t)\,r - \rho_r(t)\,r .
@@ -49,24 +50,29 @@ The shell starts at $a_i = 10^{-2}$ on the growing mode: it contains the backgro
 $\delta_i$, with $r_i = a_i$ and $\dot r_i = H_ir_i(1 - \delta_i/3)$. It is followed until $r$ falls below
 $10^{-3}r_i$, which defines collapse. For each collapse redshift, $\delta_i$ is found by root-finding. In an
 Einstein--de Sitter universe the extrapolated linear threshold obtained this way is $1.7076$, $1.6886$ and
-$1.6866$ for $a_i = 10^{-2}$, $10^{-3}$ and $10^{-4}$, converging to the exact $1.6865$; the residual at
-$a_i = 10^{-2}$ is common to all models and cancels in ratios. At fixed threshold, changing the background
-amounts to rescaling the amplitude of fluctuations by the ratio of the required $\delta_i$ to its
-$\Lambda$CDM value. The mass of a halo is the total mass inside the shell at collapse,
+$1.6866$ for $a_i = 10^{-2}$, $10^{-3}$ and $10^{-4}$, converging to the exact $1.6865$.
+Ratios may reduce a common initialisation bias. Perfect cancellation is
+not guaranteed. At fixed reference threshold the effective fluctuation
+amplitude scales as $\delta_i^{\Lambda{\rm CDM}}/\delta_i$. The mass of a halo is
 $m_{\rm old} + m_{\rm inj}$.
 
 % -----------------------------------------------------------------------------
 \subsection{Why the effect is small and has a definite sign}\label{app:cl-estimate}
 
-Compare the mass gained by a collapsing region with that of an average region of the same initial mass.
-The average region has proper volume $\bar{\mathcal V} = a^3x^3$ (comoving radius $x$), the collapsing one
-$\mathcal V = \bar{\mathcal V}/(1 + \delta_{\rm nl})$, where $\delta_{\rm nl}$ is its non-linear overdensity. So
+Compare regions of equal initial mass. Write $M$ and $\bar M$ for their
+current dust masses including baryons, and $1+\delta_{\rm nl}=
+(M/\mathcal V)/(\bar M/\bar{\mathcal V})$. At equal clock time and
+where $\dot V\ne0$, the ratio of exchange rates is
 \[
-  \frac{\dot m_{\rm inj}}{\dot{\bar m}_{\rm inj}} = \frac{1}{1 + \delta_{\rm nl}} .
+  \frac{\dot m_{\rm inj}}{\dot{\bar m}_{\rm inj}}
+  =\frac{\mathcal V}{\bar{\mathcal V}}
+  =\frac{M/\bar M}{1+\delta_{\rm nl}} .
 \]
-While the region is still close to the Hubble flow it exchanges energy like the cosmic average. After
-turnaround, $1 + \delta_{\rm nl}\ge9\pi^2/16\approx5.6$ (Section~\ref{app:tophat}), so it exchanges less than $18\%$ of
-the average; once virialised, with $1 + \delta_{\rm nl}\sim200$, less than $1\%$.
+The fractional rates per unit current mass have ratio
+$1/(1+\delta_{\rm nl})$. At the Einstein--de Sitter turnaround
+overdensity $9\pi^2/16$ this factor would be about $0.18$, and at
+overdensity $200$ about $0.005$. These are illustrations. The numerical
+evolution uses the radius itself, without fixing the mass ratio.
 
 In the dark-clock reconstruction of the CPL fit, the potential first \emph{drains} the dust (until $z\approx0.8$) and then
 \emph{refills} it. A proto-cluster loses dust during the draining phase, when it is still large, and
@@ -107,8 +113,10 @@ four redshifts.
 
 \subsubsection{Counts}
 
-The thresholds are converted into an effective amplitude of fluctuations,
-$\sigma_8^{\rm eff} = 0.811\,\delta_i^{\Lambda{\rm CDM}}/\delta_i$, and the masses rescaled by $1 + m_{\rm inj}/m_{\rm old}$.
+Relative to a reference spectrum normalised today, the effective
+amplitude is $\sigma_{8,0}^{\rm eff}=0.811\,\delta_i^{\Lambda{\rm CDM}}(z_c)/\delta_i(z_c)$.
+The reference growth to $z_c$ must still be included when computing
+$\sigma(M,z_c)$. The masses are rescaled by $1+m_{\rm inj}/m_{\rm old}$.
 The Sheth--Tormen mass function,
 \[
   \frac{dn}{d\ln M} = \frac{\bar\rho_m}{M}\,f(\nu)\,\Big|\frac{d\ln\sigma}{d\ln M}\Big|,
@@ -116,9 +124,10 @@ The Sheth--Tormen mass function,
 \[
   f(\nu) = A\sqrt{\frac{2a}{\pi}}\,\nu\,e^{-a\nu^2/2}\big[1 + (a\nu^2)^{-p}\big],
 \]
-with $\nu = 1.686/\sigma(M)$, $a = 0.707$, $p = 0.3$, $A = 0.3222$ and an Eisenstein--Hu spectrum, gives the
-cumulative abundance above a mass threshold. The absolute normalisation uses the shape of the $\Lambda$CDM
-spectrum and its growth, which cancel to first order in ratios between models.
+with $\nu = 1.686/\sigma(M,z_c)$, $a = 0.707$, $p = 0.3$, $A = 0.3222$ and an Eisenstein--Hu spectrum, gives the
+cumulative abundance above a mass threshold. The estimates use a common
+$\Lambda$CDM spectrum and growth as reference. The sensitivity to that
+choice need not cancel in the steep tail.
 Table~\ref{tab:app-counts} lists the ratio of each dark-clock model to its twin, both at the same $H(z)$.
 
 \begin{table}[tbp]
@@ -157,14 +166,14 @@ illustration of why the labels must not be taken literally.
 \subsection{Limitations}\label{app:cl-limits}
 
 \begin{itemize}
-\item \textbf{Spherical symmetry.} Real clusters accrete along filaments and merge. Ellipsoidal collapse
-  changes the thresholds by amounts larger than the effect computed here, but it changes them in the
-  same way for both models; the \emph{ratio} is expected to be more robust than either count.
+\item \textbf{Spherical symmetry.} Real clusters accrete along filaments
+  and merge. Ellipsoidal collapse can shift the thresholds. The extent
+  to which this cancels in ratios remains to be tested.
 \item \textbf{Mass definition.} Masses are total collapsed masses. Observational masses ($M_{500c}$, $M_{200m}$)
   differ, and the ratio should be recomputed for each definition.
-\item \textbf{Multi-streaming.} Inside the cluster the clock is multivalued (Chapter~\ref{ch:haloes}), and
-  uniform injection after shell crossing is a hypothesis. If each stream carries its own clock, the
-  correction is of order $|\Phi|/c^2\sim10^{-5}$ (Chapter~\ref{ch:clusters}).
+\item \textbf{Multi-streaming.} Uniform total injection after shell crossing
+  is an assumption. Small offsets between the proper times of the streams
+  do not determine their source weights (Section~\ref{sec:clusters-robust}).
 \item \textbf{Observables.} The abundance is a theoretical mass function, without selection or scatter
   between mass and observable.
 \item \textbf{Calibration.} An $N$-body simulation that includes uniform injection per proper volume is

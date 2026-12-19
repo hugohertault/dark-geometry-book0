@@ -29,13 +29,11 @@ Everything else --- the Hubble constant, the age of the universe, the dark-energ
 fraction --- is derived from these, given a flat geometry and a cosmological
 constant $\Lambda$.
 
-With these six numbers the model fits the temperature and polarisation
-anisotropies of the cosmic microwave background (CMB) to the per-mil level, the
-baryon acoustic oscillation (BAO) scale in the distribution of galaxies, the
-luminosity distances of type Ia supernovae, the abundances of the light elements~\cite{Planck2018},
-the statistics of weak gravitational lensing, and the growth of large-scale
-structure. No other model in physics accounts for so wide a range of data with
-so few parameters.
+With these six numbers the model describes the microwave background
+(CMB) temperature and polarisation spectra, the baryon acoustic
+oscillation (BAO) scale, supernova distances and much of the growth of
+structure. Planck determines the angular acoustic scale to better than
+a part in a thousand~\cite{Planck2018}. Precision varies across the spectra.
 
 The price of this economy is that two of its ingredients are placeholders. The
 cold dark matter (CDM) is a pressureless, collisionless component that interacts
@@ -46,33 +44,30 @@ $5\%$.
 
 % -----------------------------------------------------------------------------
 \Needspace{12\baselineskip}
-\section{What $\Lambda$CDM does not say}
+\section{What \texorpdfstring{$\Lambda$}{Lambda}CDM does not say}
 
 \subsection{What dark matter is}
 
-Every piece of evidence for dark matter is gravitational: rotation curves,
-cluster dynamics, lensing, the acoustic peaks of the CMB, the growth of
-structure. None of it tells us what dark matter is made of. Four decades of
-direct-detection experiments, collider searches and indirect searches for
-annihilation products have found no particle. The most sensitive xenon
-experiments now exclude weakly interacting massive particles with
-spin-independent cross-sections of order $10^{-48}$\,cm$^2$ near $30$--$40$\,GeV,
-deep in the region once considered most natural. This does not exclude a
-particle --- many candidates remain --- but it removes the presumption that one
-is about to be found.
+The evidence from rotation curves, cluster dynamics, lensing, the
+acoustic peaks of the CMB and structure growth is gravitational.
+It tells us a great deal about the behaviour of dark matter. Its
+microscopic identity remains open. Laboratory and astrophysical
+searches constrain specific interactions, leaving many possible
+particle candidates.
 
-\subsection{Why $\Lambda$ has the value it has}
+\subsection{Why \texorpdfstring{$\Lambda$}{Lambda} has the value it has}
 
 The observed dark-energy density is
 \begin{equation}
   \rho_\Lambda \simeq (2.3\ \mathrm{meV})^4 ,
 \end{equation}
-about $10^{-122}$ in Planck units. Quantum field theory gives no reason for
-this value. Every massive field contributes a vacuum energy of order its mass to
-the fourth power; the electron alone contributes some $10^{33}$ times the
-observed value, and the contributions must cancel to that precision for no
-known reason. This is the cosmological-constant problem~\cite{Weinberg1989}. It is a problem about
-the \emph{value} of $\Lambda$, and it is distinct from the question of whether
+of order $10^{-123}$ in units of the unreduced Planck density.
+As a dimensional comparison, $m_e^4/\rho_\Lambda\sim 10^{33}$.
+The separate vacuum contributions depend on the renormalisation
+prescription. Explaining why the physical sum remains small in the
+presence of much larger mass scales is the cosmological-constant
+problem~\cite{Weinberg1989}. It concerns the \emph{value} of $\Lambda$,
+and is distinct from the question of whether
 dark energy is a constant at all.
 
 \subsection{Why now}
@@ -101,15 +96,15 @@ decade. They have not all fared the same way, and it is worth sorting them.
 \midrule
 Dynamical dark energy & DESI DR2 BAO combined with the CMB and supernovae
 prefers $w_0 > -1$, $w_a < 0$ at $2.8$--$4.2\sigma$, depending on the supernova
-sample & \textbf{Yes} --- the main new fact\\
+sample & \textbf{Yes} --- the model-dependent indication\\
 Hubble constant $H_0$ & Local distance ladder $73.0 \pm 1.0$\,km/s/Mpc~\cite{Riess2022} versus
 $67$--$68$ from the CMB and BAO, about $5\sigma$ & \textbf{Yes}\\
 Clustering amplitude $S_8$ & Earlier weak-lensing surveys found $S_8$ lower than
 the CMB at $2$--$3\sigma$; KiDS-Legacy finds $S_8 = 0.815^{+0.016}_{-0.021}$, in
-agreement with Planck~\cite{KiDS2025} & \textbf{Largely resolved}\\
-Cusp--core, missing satellites, too-big-to-fail & Largely accounted for by
-baryonic feedback, reionisation and improved satellite counts in simulations
-that include baryons~\cite{Bullock2017} & \textbf{Mostly not a CDM problem}\\
+agreement with Planck~\cite{KiDS2025} & \textbf{Survey dependent}\\
+Cusp--core, missing satellites, too-big-to-fail & Baryonic feedback, reionisation
+and satellite selection affect these comparisons~\cite{Bullock2017}
+& \textbf{Model dependent}\\
 Massive galaxies at $z > 10$ & Debated; depends on stellar-mass estimates and
 star-formation efficiency & \textbf{Undecided}\\
 \bottomrule
@@ -121,30 +116,29 @@ Two items in Table~\ref{tab:tensions2026} matter for this book.
 
 \paragraph{The DESI signal.} The second data release of the Dark Energy
 Spectroscopic Instrument (DESI DR2)~\cite{DESI2025} measures the BAO scale at seven redshifts
-with sub-percent precision. On its own it is consistent with a cosmological
-constant. Combined with the CMB and with supernovae it prefers a dark energy
-whose equation of state evolves, in the common CPL parametrisation
+with precision that varies by bin. On their own the BAO are compatible
+with a cosmological constant. Combined with the CMB and supernovae, they favour
+an evolving equation of state in the common CPL parametrisation
 $w(a) = w_0 + w_a(1-a)$, with $w_0 > -1$ today and $w < -1$ in the past. Taken at
-face value this history \emph{crosses} the phantom divide $w = -1$. A single
-canonical scalar field cannot do this without instabilities; a phantom field
-($w < -1$) has a negative kinetic energy and is unstable. Whether or not the
-signal survives future data, it raises a sharp theoretical question: what kind
-of dark sector could produce an apparent crossing of $w=-1$ without pathology?
-The dark clock gives a simple answer to that question (Chapter~\ref{ch:clock}).
+face value this history \emph{crosses} the phantom divide $w=-1$.
+A minimally coupled canonical scalar with positive density obeys
+$\rho+p=\dot\phi^2\ge0$. A wrong-sign kinetic term introduces a ghost,
+but an inferred $w<-1$ need not come from such a term. Can the apparent
+crossing arise through exchange between dust and vacuum?
+Chapter~\ref{ch:clock} gives an example.
 
 In the analysis that accompanies this book (DESI DR2 BAO~\cite{DESI2025}, Pantheon+ supernovae
 with $z > 0.01$~\cite{Brout2022}, Planck 2018 distance priors~\cite{Chen2019}), $\Lambda$CDM gives
 $\chi^2 = 1422.0$ and the CPL model gives $\chi^2 = 1413.5$: an improvement
 of $\Delta\chi^2 = -8.5$ for two additional parameters. The distance priors summarise the
-microwave background by the distance to recombination and the sound horizon; they are
-adequate for a model that changes only the late universe, and they carry no information
-from CMB lensing.
+CMB geometry and baryon density under early-universe assumptions.
+They approximate late distance constraints and omit a separate test of
+the model's lensing spectrum.
 
-\paragraph{The Hubble tension.} The tension between local and early-universe
-determinations of $H_0$ has survived every check of the distance ladder so far.
-It is not addressed by the dark clock in its minimal form, and we say so here,
-at the start, so that the reader is not waiting for a resolution that will not
-come. Chapter~9 reports what was tried and why it fails.
+\paragraph{The Hubble tension.} The gap between the SH0ES distance
+ladder and early-universe inferences depends on the calibrations and
+models compared. Chapter~9 explains why the minimal examples studied
+here leave a substantial gap.
 
 % -----------------------------------------------------------------------------
 \section{Why look to geometry}
@@ -160,27 +154,25 @@ Among the ten components of the metric, one has a distinguished role. Writing
 \end{equation}
 separates the \emph{causal structure} --- light cones and angles, carried by
 $\hat g_{\mu\nu}$ --- from the \emph{scales} --- lengths, durations, volumes,
-carried by the conformal factor $\Omega$. This conformal mode is unusual in two
-ways, both shown in Chapter~\ref{ch:clock}. Its kinetic term in the
-Einstein--Hilbert action has the wrong sign~\cite{GHP1978}, opposite to that of every ordinary
-field. And in general relativity it does not propagate at all: it is fixed,
-point by point, by the trace of Einstein's equations, that is, by the local
-matter content.
+carried by the conformal factor $\Omega$ once a representative $\hat g$
+has been chosen. In the Einstein--Hilbert action the conformal kinetic
+term has the opposite sign to that of a conventional scalar~\cite{GHP1978}.
+In general relativity the constraints leave two local gravitational wave
+polarisations. There is no independent scalar wave associated with
+$\Omega$. The trace equation constrains the scalar curvature, which
+contains derivatives of the metric. It does not specify $\Omega$ algebraically.
 
-The conformal mode is therefore a degree of freedom that geometry has but does
-not use dynamically. That makes it a natural candidate for a hidden sector:
-change the rule that fixes it, and something new must appear in the equations.
-Chapter~\ref{ch:clock} shows that this something is, precisely, a pressureless
-dust and a vacuum energy.
+Chapter~\ref{ch:clock} changes the theory by tying a conformal rescaling
+to a constrained scalar. Its multiplier gives a dust term. A potential
+for the scalar adds a vacuum term.
 
 % -----------------------------------------------------------------------------
 \section{The Dark Geometry hypothesis}
 
 \begin{keyresult}
-\textbf{Dark Geometry hypothesis.} Dark matter and dark energy are two regimes of
-a single degree of freedom of spacetime geometry: the conformal mode of the
-metric, promoted from a variable slaved to the matter content to a \emph{field}
-in its own right.
+\textbf{Dark Geometry hypothesis.} A single constrained scalar tied to
+the conformal factor in a mimetic extension of general relativity could
+account for both the clustering and the smooth parts of the dark sector.
 \end{keyresult}
 
 \noindent
@@ -201,7 +193,7 @@ the book is organised around them.
   title={\bfseries Why call it a clock}]
 The realisation developed in this book is a scalar field $\varphi$ that, by
 construction, satisfies $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi = -1$.
-In a homogeneous universe this means $\varphi = t$: the field \emph{is} cosmic
+On the increasing homogeneous branch we may set $\varphi=t$, the cosmic
 proper time. Around a cosmological background it has no wave-like excitations
 --- its perturbations are those of a dust with zero sound speed --- and it does
 not couple directly to ordinary matter. It is not a particle in any useful
@@ -213,7 +205,7 @@ sense; what it does is keep time. We call it the \textbf{dark clock}.
 
 Chapter~\ref{ch:clock} builds the dark clock from the conformal mode and derives
 its equations. Chapters~3 to~5 confront it with the expansion history, the growth
-of structure and the abundance of galaxy clusters, where it has its one
+of structure and the abundance of galaxy clusters, a possible
 distinctive signature. Chapters~6 to~8 follow it into galactic haloes, where it
 meets its first limit. Chapter~9 reports the attempts to explain the value of
 $\Lambda$ and to resolve the Hubble tension, and why they fail. Chapter~10

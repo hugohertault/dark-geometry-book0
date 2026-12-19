@@ -98,7 +98,7 @@ weak to separate the two, an average, $D_V = (zD_M^2D_H)^{1/3}$, is quoted.
 The Dark Energy Spectroscopic Instrument (DESI) has mapped the positions of tens of millions of
 galaxies and quasars. Its second data release (DR2), published in 2025, gives BAO measurements
 at seven effective redshifts between $0.3$ and $2.3$~\cite{DESI2025}. Combined with the CMB and
-supernovae, it prefers a dark energy that changes with time over a cosmological constant, at a
+supernovae, it favours the CPL parametrisation over a cosmological constant, at a reported
 significance between $2.8\sigma$ and $4.2\sigma$ depending on the supernova sample. This is the signal
 that Chapter~\ref{ch:expansion} reads as an energy exchange.
 
@@ -115,12 +115,13 @@ at recombination, $\theta_* = r_s/D_M(z_*)$, is measured by Planck to better tha
 
 \subsection{Compressed information}
 
-The full CMB spectrum constrains early-universe physics in great detail. For models that, like the
-dark clock in this book, change only the late universe, almost all of its information about the
-expansion is carried by three numbers: the acoustic scale $\ell_A = \pi D_M(z_*)/r_s$, the shift
-parameter $R = \sqrt{\Omega_mH_0^2}\,D_M(z_*)$, and the baryon density $\omega_b = \Omega_bh^2$. These
-\emph{distance priors} are used in Chapters~\ref{ch:expansion} to~\ref{ch:clusters}. Chapter~\ref{ch:limits}
-uses a full Boltzmann code where early physics changes.
+For models close to the assumed early universe we can summarise part
+of the CMB information by the acoustic scale $\ell_A=\pi D_M(z_*)/r_s(z_*)$,
+shift parameter $R=\sqrt{\Omega_mH_0^2}\,D_M(z_*)$ in units $c=1$, and
+baryon density $\omega_b=\Omega_b h^2$. These \emph{distance priors}
+are used in Chapters~\ref{ch:expansion} to~\ref{ch:clusters}.
+They do not test all effects on the spectra. Chapter~\ref{ch:limits}
+illustrates the difference for a well in the early potential.
 
 % -----------------------------------------------------------------------------
 \section{Growth, lensing and clusters}
@@ -128,55 +129,65 @@ uses a full Boltzmann code where early physics changes.
 Distances test the expansion. Structure tests gravity and the behaviour of dark matter. Three probes
 appear in this book.
 \begin{itemize}
-\item \textbf{Redshift-space distortions} measure how fast structures grow, through the peculiar
-  velocities of galaxies falling into overdensities. They give the combination $f\sigma_8(z)$, where
-  $f = d\ln\delta/d\ln a$ is the growth rate and $\sigma_8$ the amplitude of fluctuations.
-\item \textbf{Weak gravitational lensing} measures the distortion of the shapes of distant galaxies by
-  the matter in front of them. It gives $S_8 = \sigma_8\sqrt{\Omega_m/0.3}$.
+\item \textbf{Redshift-space distortions} probe peculiar velocities.
+  Under the usual continuity law the linear velocity signal gives
+  $f\sigma_8(z)$, with $f=d\ln\delta/d\ln a$ and $\sigma_8$ the density
+  fluctuation amplitude. Energy exchange can change this identification.
+\item \textbf{Weak gravitational lensing} probes the integrated deflection
+  of light. Fits often summarise the amplitude by the present-day
+  combination $S_8=\sigma_{8,0}\sqrt{\Omega_{m,0}/0.3}$.
 \item \textbf{Cluster counts} measure the number of the most massive bound objects, which is
   exponentially sensitive to the amplitude of fluctuations and to the growth history.
 \end{itemize}
-Chapter~\ref{ch:growth} shows that the growth rate of the dark clock differs by less than $1\%$ from that
-of a fluid dark energy with the same expansion, and Chapter~\ref{ch:clusters} that the abundance of massive
-clusters differs by about $3\%$. Weak lensing is not computed in this book.
+At six sample redshifts the velocity signals in Chapter~\ref{ch:growth}
+differ by less than $1\%$ between the clock and its matched uncoupled
+model. Chapter~\ref{ch:clusters} estimates a cluster abundance difference
+of about $3\%$ for the CPL reconstruction. We do not compute weak lensing.
 
 % -----------------------------------------------------------------------------
 \Needspace{12\baselineskip}
 \section{Comparing a model with data}
 
-\subsection{The $\chi^2$}
+\subsection{The \texorpdfstring{$\chi^2$}{chi-squared}}
 
 Each measurement $d_i$ has an uncertainty, and different measurements may be correlated; this is
 encoded in a covariance matrix $C_{ij}$. A model predicts values $m_i$. The goodness of fit is
 \begin{equation}
   \chi^2 = \sum_{ij}(d_i - m_i)\,(C^{-1})_{ij}\,(d_j - m_j).
 \end{equation}
-If the model is right and the errors are Gaussian, $\chi^2$ is about equal to the number of data
-points, with fluctuations of about the square root of twice that number. The likelihood of this book
-has about $1600$ data points, and $\Lambda$CDM gives $\chi^2 = 1422$: a good fit.
+For a correct linear model, Gaussian errors and known nonsingular
+covariance, the minimised statistic has mean $\nu$ and standard deviation
+$\sqrt{2\nu}$, where $\nu$ is the number of independent measurements
+minus the number of fitted independent coefficients. For a nonlinear
+fit or a compressed likelihood this calibration may be approximate.
 
 \subsection{Comparing models}
 
-What matters is not $\chi^2$ itself but the difference $\Delta\chi^2$ between two models fitted to the
-same data. A model with one more free parameter always fits at least as well, so the improvement
-must be weighed against the added freedom. Two rules of thumb are used.
+Compare fits on the same data with the same likelihood convention.
+Adding parameters to a nested model cannot worsen its best fit.
 \begin{itemize}
-\item For nested models, a $\Delta\chi^2$ of $-1$, $-4$, $-9$ for one added parameter corresponds to a
-  preference of about $1\sigma$, $2\sigma$, $3\sigma$.
-\item The Akaike information criterion, ${\rm AIC} = \chi^2 + 2k$ for $k$ parameters, penalises each
-  parameter by $2$. A difference of $-2$ is weak evidence, $-6$ is positive, $-10$ is strong.
+\item Under regularity conditions the likelihood-ratio statistic
+  $-\Delta\chi^2$ is asymptotically chi-squared under the simpler
+  model, with degrees of freedom equal to the number of added parameters.
+  For one parameter, $1,4,9$ correspond to roughly $1,2,3\sigma$.
+  A frequency undefined at zero amplitude violates these conditions.
+\item For fixed Gaussian covariance the Akaike information criterion
+  is $\mathrm{AIC}=\chi^2_{\min}+2k$ up to a common constant for $k$
+  parameters. Lower values are preferred. Differences do not give
+  detection significances.
 \end{itemize}
 The CPL model defined below improves on $\Lambda$CDM by $\Delta\chi^2 = -8.5$ with two more parameters
 ($\Delta{\rm AIC} = -4.5$); the dark clock's cosine potential by $-6.7$, also with two
 ($\Delta{\rm AIC} = -2.7$). Both are suggestive, neither decisive.
 
-\subsection{What ``$n\sigma$'' means}
+\subsection{What ``\texorpdfstring{$n\sigma$}{n sigma}'' means}
 
-A result ``at $3\sigma$'' is one that would arise by chance about $0.3\%$ of the time if the simpler
-model were true. Physicists usually require $5\sigma$ (a chance of about $3\times10^{-7}$) before
-claiming a discovery, because many analyses are performed and some will fluctuate. The tensions in
-Chapter~\ref{ch:problem} range from $2\sigma$ to $5\sigma$. When this book says a value is ``excluded at
-$8\sigma$'', it means that no plausible fluctuation could reconcile it with the data.
+For a standard normal variable, the probability of being at least
+$3\sigma$ from zero in either direction is about $0.27\%$. At
+$5\sigma$ the two-sided probability is about $5.7\times10^{-7}$,
+and the one-sided tail about $2.9\times10^{-7}$. Such probabilities
+depend on the null model and test, including how many alternatives
+were searched. They do not give the probability that a model is true.
 
 \subsection{Parametrising dark energy}
 
@@ -186,14 +197,14 @@ Because the nature of dark energy is unknown, its equation of state is often par
 \end{equation}
 the Chevallier--Polarski--Linder (CPL) form~\cite{ChevallierPolarski2001,Linder2003}. $\Lambda$ is $w_0 = -1$, $w_a = 0$. The data of this book prefer $w_0\approx-0.85$,
 $w_a\approx-0.6$, which means $w<-1$ in the past and $w>-1$ today: an apparent crossing of the
-``phantom divide'' $w = -1$. A single ordinary scalar field cannot cross it. Chapter~\ref{ch:clock} shows
+``phantom divide'' $w = -1$. A single minimally coupled canonical scalar cannot cross it. Chapter~\ref{ch:clock} shows
 why the dark clock does not need to: the crossing is apparent, the result of assuming that dark matter
-is exactly cold dark matter.
+is separately conserved pressureless matter.
 
 \begin{keyresult}
 \textbf{What to retain.} Supernovae measure relative luminosity distances, BAO measure distances in units
-of the sound horizon, and the CMB fixes the sound horizon and the distance to recombination. Together
-they measure $H(z)$. Models are compared by their $\Delta\chi^2$, corrected for the number of parameters.
-The DESI signal for evolving dark energy is at the $3$--$4\sigma$ level and is the main observational
-motivation of this book.
+of the sound horizon, and the CMB helps calibrate it under early-universe
+assumptions. Together they constrain $H(z)$. In CPL fits combining DESI DR2,
+the CMB and supernovae, the reported preference over $\Lambda$CDM ranges
+from $2.8$ to $4.2\sigma$ depending on the supernova sample~\cite{DESI2025}.
 \end{keyresult}
