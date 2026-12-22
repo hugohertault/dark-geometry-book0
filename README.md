@@ -47,6 +47,7 @@ Figures 1 to 8 are produced by the companion analysis code.
 ## Links
 
 * This book on Zenodo (all versions): [doi:10.5281/zenodo.25508673](https://doi.org/10.5281/zenodo.25508673)
+* Paperback edition: ISBN 9798155550426
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 * Companion code: [github.com/hugohertault/dark-clock](https://github.com/hugohertault/dark-clock)
