@@ -36,7 +36,7 @@ for file in *_checks.py; do python3 "$file" || exit 1; done
 
 The eight `*_checks.py` scripts work without the external analysis package. The last one, `k_checks.py`, integrates the cosine history with two solvers, reconstructs CPL, checks linear velocities and spherical collapse, and evaluates trace and causal-volume relations. It runs fixed-parameter tests. Repeating the cosmological fits, spectrum likelihoods and chains requires the corresponding data and external analysis software.
 
-`f_growth.py` and `make_fig_extra.py` use the companion code, the Python package `darkclock`, archived on Zenodo at [doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864). Set `DARKCLOCK_PATH` to the folder that contains the package:
+`f_growth.py` and `make_fig_extra.py` use the companion code, the Python package `darkclock`, at [github.com/hugohertault/dark-clock](https://github.com/hugohertault/dark-clock). Set `DARKCLOCK_PATH` to the folder that contains the package:
 
 ```sh
 DARKCLOCK_PATH=/path/to/dark-clock python3 make_fig_extra.py
@@ -49,7 +49,7 @@ Figures 1 to 8 are produced by the companion analysis code.
 * This book on Zenodo (all versions): [doi:10.5281/zenodo.25508673](https://doi.org/10.5281/zenodo.25508673)
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
-* Companion code: [doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864)
+* Companion code: [github.com/hugohertault/dark-clock](https://github.com/hugohertault/dark-clock)
 
 ## Licence
 

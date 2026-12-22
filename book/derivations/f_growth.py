@@ -1,5 +1,5 @@
 import os, sys
-# The companion code (package `darkclock`) is archived on Zenodo, doi:10.5281/zenodo.24877864.
+# The companion code (package `darkclock`) is at https://github.com/hugohertault/dark-clock.
 # Point DARKCLOCK_PATH at the folder that contains the package (default: ../../dark-clock).
 sys.path.insert(0, os.environ.get('DARKCLOCK_PATH', os.path.join(os.path.dirname(__file__), '..', '..', 'dark-clock')))
 FIGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'figs')
